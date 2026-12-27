@@ -22,6 +22,7 @@ def rates():
         "SU2": (3, 1, 1, F(1, 2), F(7, 12), F(1, 2)),
         "SU3": (8, 2, 2, F(1, 5), F(9, 40), F(1, 5)),
         "USp4": (10, 2, 1, F(2, 11), F(21, 110), F(1, 6)),
+        "USp6": (21, 3, 1, F(1, 11), F(43, 462), F(1, 12)),
         "SO4": (6, 2, 1, F(2, 7), F(13, 42), F(1, 4)),
         "G2": (14, 2, 1, F(2, 15), F(29, 210), F(1, 8)),
         "SU4": (15, 3, 2, F(2, 17), F(32, 255), F(1, 9)),
@@ -62,6 +63,117 @@ def rates():
                     check(max(costs) == costs[-1 if p < D else 0], "dominant block")
         print(group, "D", D, "trace powers p=D,2D,inf", F(2, D), mid, end,
               "full inf", full)
+
+
+def exact_walk():
+    """Enumerate all endpoint decisions using rational orthogonal projections."""
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y))
+
+    def add(x, a, y):
+        return tuple(u+a*v for u, v in zip(x, y))
+
+    vectors = [(F(3, 5), F(4, 5), F(0)), (F(0), F(1), F(0)),
+               (F(1, 2), F(0), F(1, 2)), (F(0), F(0), F(1)),
+               (F(1), F(0), F(0))]
+    n = len(vectors)
+    units = [tuple(F(i == j) for i in range(n)) for j in range(n)]
+    zero = (F(0),)*3
+
+    def project(pivot, alive):
+        # Carry the site coefficients with each projected vector.
+        basis = []
+        for i in [j for j in alive if j != pivot]+[pivot]:
+            r, d = vectors[i], units[i]
+            for v, w in basis:
+                a = -dot(r, v)/dot(v, v)
+                r, d = add(r, a, v), add(d, a, w)
+            if i == pivot:
+                assert d[i] == 1 and all(dot(r, vectors[j]) == 0 for j in alive if j != i)
+                return r, d
+            if r != zero:
+                basis.append((r, d))
+
+    def branches(x, mass, phases, partial=zero, steps=0):
+        alive = [i for i, a in enumerate(x) if 0 < a < 1]
+        if not alive:
+            yield x, mass, phases
+            return
+        pivot = alive[0]
+        r, d = project(pivot, alive)
+        limits = [(edge-a)/b for a, b in zip(x, d) if b for edge in (0, 1)]
+        lo = max(t for t in limits if t < 0)
+        hi = min(t for t in limits if t > 0)
+        for step, prob in [(lo, hi/(hi-lo)), (hi, -lo/(hi-lo))]:
+            y = add(x, step, d)
+            assert all(0 <= a <= 1 for a in y)
+            v = add(partial, step, r)
+            if y[pivot] in (0, 1):
+                assert dot(v, v) <= 1 and all(dot(v, w) == 0 for w, _ in phases)
+                assert all(dot(v, w) == 0 for a, w in zip(y, vectors) if 0 < a < 1)
+                yield from branches(y, mass*prob, phases+[(v, steps+1)])
+            else:
+                yield from branches(y, mass*prob, phases, v, steps+1)
+
+    leaves = 0
+    longest = 0
+    for nums in [(7, 2, 4, 5, 3), (1, 8, 3, 1, 7), (4, 4, 4, 4, 4)]:
+        a = tuple(F(v, 9) for v in nums)
+        paths = list(branches(a, F(1), []))
+        leaves += len(paths)
+        assert sum(m for _, m, _ in paths) == 1
+        assert all(sum(m*b[i] for b, m, _ in paths) == a[i] for i in range(n))
+        for b, _, phases in paths:
+            longest = max(longest, *(k for _, k in phases))
+            assert all(v in (0, 1) for v in b)
+            total = zero
+            for x, y, v in zip(a, b, vectors):
+                total = add(total, y-x, v)
+            assert total == tuple(sum(v[j] for v, _ in phases) for j in range(3))
+            for u in vectors:
+                assert sum(dot(v, u)**2 for v, _ in phases) <= dot(u, u)
+    assert leaves == 92 and longest > 1
+    print("PASS exact walk leaves", leaves, "longest phase", longest)
+
+
+def critical_cells():
+    # h varies by 16, so quarter-integer powers still give dyadic ratios.
+    for D, s in [(3, F(1)), (3, F(3, 2)), (3, F(2)), (6, F(2)),
+                 (8, F(2)), (10, F(2)), (14, F(2))]:
+        B = (D+s)/2
+        pc = D/(B-1)
+        assert (pc == 2) == (s == 2)
+        for offset in (-1, 0, 1):
+            p = pc + F(offset, 4)/(B-1)
+            costs = []
+            for i in range(33):
+                # Base-two logarithms of H, eta, h, amplitude and displacement.
+                H, eta, h = -128, -128*B, -128+4*i
+                amplitude = eta-B*h
+                v = amplitude+h
+                assert amplitude <= 0 and eta <= v <= H
+                power = D*h+p*v
+                assert power == pc*eta+(p-pc)*v
+                costs.append(F(2)**int(power-(D+p)*H))
+                assert power-(D+p)*H == -offset*i
+            ratio = F(2)**(-offset)
+            expected = (1-ratio**33)/(1-ratio) if offset else 33
+            assert sum(costs) == expected
+    for r, m in [(1, 1), (2, 2), (2, 4), (3, 9), (5, 13), (8, 8)]:
+        D = r+2*m
+        H = F(1, 2**40)
+        eta = H**D
+        N = 19/eta
+        for i in range(1, 20):
+            t = H*4**i
+            h = H*H/t
+            cells = (t/h)**r
+            count = N*h**r*t**(2*m)
+            assert count == N*eta*(t/H)**(D-2*r)
+            assert count*cells == N*t**D
+            assert cells*t**(2*m)*h**(2*r+2*m) == eta**2
+            assert t**D*h**D == eta**2
+    print("PASS exact critical sums and moving sample counts")
 
 
 def subsets(indices):
@@ -150,9 +262,9 @@ def quotas(d, singleton):
                     totals[k][A] = totals[k].get(A, 0) + (-1)**len(I)*amp
     if d >= 3 and not singleton:
         check(multi > 0, "no double transfer exercised")
-    short_ratio = max(short[j]/count[j] for j in live)
+    short_ratio = max(F(short[j], count[j]) for j in live)
     if d == 4 and not singleton:
-        check(short_ratio >= .5, "one-step budget negative control")
+        check(short_ratio >= F(1, 2), "one-step budget negative control")
     peak = 0.
     for mask in indices:
         for freq in (1, 10**24+19):
@@ -201,9 +313,9 @@ def envelopes():
         check(3*c2/4 > cb/2+8/2+2, "far frequencies")
         check(c3 > cb+(1+d*c2)/4+2, "net replacement")
         c4 = 10*d*c3
-        c5 = sqrt(20*(c4+10))
-        ratio = exp(c4-c5*c5/20)
-        check(4*ratio/(1-ratio) < 1, "infinite subgaussian union")
+        c5 = 2*(c4+10)
+        ratio = exp(c4-c5/2)
+        check(4*exp(.25)*ratio/(1-ratio) < 1, "infinite walk union")
     print("PASS detail envelopes and illustrative net budgets")
 
 
@@ -216,6 +328,18 @@ def spectral_checks():
         for j, b in enumerate(basis):
             gram = 2 * sum(x*y for x, y in zip(a, b)) / size
             check(abs(gram - (i == j)) < 1e-12, "character Gram matrix")
+    # SU(2) with F=d. The sine transform of (1+eps*chi_d)*sin(theta)
+    # gives all character moments in the dyadic shell [R,2R).
+    for R in (4, 16):
+        d = R+1
+        eps = 1/(2*d)
+        eta = eps/R**1.5
+        density = [s+eps*t for s, t in zip(basis[0], basis[d-1])]
+        moments = [2*math.fsum(x*y for x, y in zip(density, row))/size
+                   for row in basis[R-1:2*R-1]]
+        energy = math.fsum(c*c for c in moments)
+        check(abs(energy/(eta**2*R**3)-1) < 1e-12, "dyadic energy saturation")
+        check(abs(moments[d-R])/d > eta, "operator bound negative control")
     coeff = {n: F((-1)**n*n, 256) for n in range(2, 34)}
     energy = sum(c*c/(n*n-1) for n, c in coeff.items())
     pairing = 0.
@@ -247,13 +371,18 @@ def spectral_checks():
             check(B == F(5, 2), "borderline energy")
         else:
             check((1+3/s)/B == 2/s, "orbital crossing")
-    print("PASS spectral identities, Weyl walls and orbital regimes")
+    print("PASS spectral identities, dyadic energy, Weyl walls and orbital regimes")
 
 
 def signs_and_geometry():
     left, right = [1], [1]
     for level in range(11):
         check(len(left) == 2**level and set(left) <= {-1, 1}, "sign support")
+        # All Fourier coefficients of the complementary norm identity.
+        for lag in range(len(left)):
+            coeff = sum(left[i]*left[i-lag]+right[i]*right[i-lag]
+                        for i in range(lag, len(left)))
+            assert coeff == (0 if lag else 2**(level+1))
         for j in range(37):
             t = 2*pi*j/37
             z = complex(cos(t), sin(t))
@@ -408,8 +537,11 @@ def product_quota():
     joint = ((3, 1), (1, 3))
     assert sum((-1)**(i+j)*joint[i][j] for i, j in product(range(2), repeat=2)) == 4
     assert all(sum(row) == 4 for row in joint)
-    for C in (1, 97, 10**6):
-        assert F(1, 4)+F(C+2, 2*(C+2))+2*F(1, 16) == F(7, 8)
+    # Scale a zero-mass non-product perturbation independently of quota floors.
+    for count in (99, 100, 101):
+        augmented = [F(count, 4)+sign*3 for sign in (1, -1, -1, 1)]
+        assert sum(augmented) == count and min(augmented) >= F(3*count, 16)
+        assert sum(sign*m for sign, m in zip((1, -1, -1, 1), augmented)) == 12
     print("SU2 x SU2 quota total, live", total, live)
 
 
@@ -423,19 +555,22 @@ def endpoints():
     for b in (3, 5, 7):
         assert abs(math.sin((2*n+1)*math.pi/b)/math.sin(math.pi/b)-1) < 1e-12
     assert (-1)**(2*n)*(2*n+1) == 2*n+1
-    # O(2) determinant gives a two-point quotient with unit separation.
+    # Two components at unit separation, including exact balance and both signs.
     for j in range(1, 8):
         eta = F(1, 2**j)
-        delta = eta/2
-        assert (F(1, 2)+delta)-(F(1, 2)-delta) == eta
-        # Enumerate feasible integer couplings with common denominator 2/eta.
-        half = 2**j
-        costs = []
-        for stay in range(half+1):
-            cross1, cross2 = half+1-stay, half-stay
-            if cross1 <= half:
-                costs.append(F(cross1+cross2, 2*half))
-        assert min(costs) == delta and all(cost > 0 for cost in costs)
+        half = 2**(j+1)
+        for excess in range(-2, 3):
+            first = half+excess
+            tau = F(first-(2*half-first), 2*half)
+            assert abs(tau) <= eta
+            # The first diagonal entry determines the entire coupling.
+            costs = []
+            for stay in range(half+1):
+                cross1, cross2 = first-stay, half-stay
+                if 0 <= cross1 <= half:
+                    costs.append(F(cross1+cross2, 2*half))
+            assert min(costs) == abs(tau)/2
+            assert all(cost > 0 for cost in costs) == (tau != 0)
     for D in (3, 6, 8, 10, 14):
         for p in (1, F(D, 2), D-1, D, 2*D):
             exponent = min(F(2, D), F(1, D)+F(1, p))
@@ -482,8 +617,13 @@ def kloosterman():
     cases = 0
     for q, n in [(2, 7), (2, 3), (3, 4), (5, 3), (7, 2), (11, 2)]:
         totals = [0j]*q
+        histogram = [0]*q
         for xs in product(range(1, q), repeat=n):
-            totals[math.prod(xs) % q] += cmath.exp(2j*math.pi*(sum(xs) % q)/q)
+            exponent = sum(xs) % q
+            histogram[exponent] += 1
+            totals[math.prod(xs) % q] += cmath.exp(2j*math.pi*exponent/q)
+        assert sum(histogram) == (q-1)**n and len(set(histogram[1:])) == 1
+        assert histogram[0]-histogram[1] == (-1)**n
         vals = [(-1)**(n-1)*v/q**((n-1)/2) for v in totals[1:]]
         assert abs(sum(vals)+q**(-(n-1)/2)) < 1e-11
         assert abs(sum(vals))/(q-1)/n <= math.sqrt(q)/(n*(q-1))
@@ -529,6 +669,72 @@ def joint_ranks():
     print("PASS SU3, USp4 and G2 single and joint character minors")
 
 
+def coefficient_minors():
+    # Differentiate prod(1-u_j z+z^2) by omitting one factor and multiplying by -z.
+    def jacobian(u):
+        rows = []
+        for j in range(len(u)):
+            coeff = [-1]
+            for i, x in enumerate(u):
+                if i != j:
+                    coeff = [a-x*b+c for a, b, c in zip(
+                        coeff+[0, 0], [0]+coeff+[0], [0, 0]+coeff)]
+            rows.append(coeff[:len(u)])
+        return rows
+
+    def det(matrix):
+        a = [list(map(F, row)) for row in matrix]
+        value = F(1)
+        for i, row in enumerate(a):
+            # Leading minors on these grids are Vandermondes as well.
+            value *= row[i]
+            if not row[i]:
+                return F(0)
+            for j in range(i+1, len(a)):
+                scale = a[j][i]/row[i]
+                a[j] = [x-scale*y for x, y in zip(a[j], row)]
+        return value
+
+    for g in range(1, 9):
+        u = [F(2*i-g, g) for i in range(g)]
+        matrix = jacobian(u)
+        for k in range(1, g+1):
+            vand = prod(u[j]-u[i] for j in range(k) for i in range(j))
+            assert abs(det([row[:k] for row in matrix[:k]])) == vand
+        if g > 1:
+            assert det(jacobian([u[1]]+u[1:])) == 0
+    for genera, rank, denominator in [((2, 3), 2, 33), ((2, 3), 5, 36),
+                                      ((2, 2), 4, 24), ((3,), 3, 24)]:
+        D = sum(g*(2*g+1) for g in genera)
+        assert D+rank == denominator and (1+F(rank, D))/(D+rank) == F(1, D)
+    print("PASS exact partial coefficient minors through genus eight and joint powers")
+
+
+def jacobian_traces():
+    # t includes the bad parameters only for the complete character-sum identity.
+    for q in (11, 13, 17):
+        residues = {x*x % q for x in range(1, q)}
+
+        def chi(x):
+            return 0 if x % q == 0 else (1 if x % q in residues else -1)
+
+        roots = [(0, 1, 2, 3), (1, 2, 3, 4), (0, 1, 2, 4, 5, 6)]
+        factors = [[chi(prod(x-a for a in s)) for x in range(q)] for s in roots]
+        traces = [[-sum(v*chi(x-t) for x, v in enumerate(f)) for t in range(q)]
+                  for f in factors]
+        good = set(range(q)).difference(*roots)
+        conductor = q-len(good)-1
+        for i, j in product(range(len(roots)), repeat=2):
+            f, g = factors[i], factors[j]
+            a, b = traces[i], traces[j]
+            assert sum(a) == 0
+            assert sum(x*y for x, y in zip(a, b)) == q*sum(x*y for x, y in zip(f, g))-sum(f)*sum(g)
+            assert all(a[t]**2 <= len(roots[i])**2*q for t in good)
+            if i != j:
+                assert sum(a[t]*b[t] for t in good)**2 <= (conductor*len(roots[i])*len(roots[j]))**2*q**3
+    print("PASS integer Jacobian trace sums with shared roots and repeated genera")
+
+
 def arithmetic_powers():
     g = 2
     D = g*(2*g+1)
@@ -551,6 +757,10 @@ if __name__ == "__main__":
     walls("USp4", base+[(1, 1), (2, 1)], 2, 1, 8, (10, 4, 2, 4, 6))
     walls("G2", base+[(1, 1), (2, 1), (3, 1), (3, 2)], 3, 1, 12, (14, 4, 2, 4, 8))
     profile()
+    critical_cells()
+    exact_walk()
+    coefficient_minors()
+    jacobian_traces()
     product_quota()
     endpoints()
     induction()

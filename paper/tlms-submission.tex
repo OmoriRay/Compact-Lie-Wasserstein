@@ -27,7 +27,7 @@ pdfauthor={omoriray}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title[Character moments and transport]{Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups}
 \author{omoriray}
-\date{December 27, 2026 (v1.1.1)}
+\date{December 28, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 60B15; Secondary 22E45, 49Q22, 11T23}
 \keywords{Wasserstein distance, characters, Kloosterman sums, Sato--Tate law}
 \begin{document}
@@ -36,13 +36,15 @@ We determine the worst Wasserstein distance to Haar measure under
 dimension-weighted character bounds on compact connected semisimple
 groups. Above spectral dimension two, one smooth law forces a sharp
 displacement tail at every relevant scale for every coupling.
-Fourier operator bounds give the same rates without centrality.
-For finite extensions we quantify the cost of unequal component masses.
-For normalized characters the critical order is the group dimension,
-and reciprocal tolerance is the sharp sample size even on products.
-For joint characters we identify the effective dimension and differential
-rank governing transport. Applications include hyper-Kloosterman sums
-and hyperelliptic Jacobians.
+Dyadic Fourier energy bounds suffice without centrality. We give
+uniform transitions at all critical orders and quantify the cost of
+unequal component masses on finite extensions. For normalized
+characters the critical order is the group dimension. Even on
+products, reciprocal tolerance is the sharp sample size for the
+entire displacement profile. For joint characters we identify the
+effective dimension and differential rank governing transport.
+Applications include hyper-Kloosterman sums and joint Frobenius
+coefficients of hyperelliptic Jacobians.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -53,9 +55,9 @@ fixed bi-invariant Riemannian metric. Write $K^\sharp$ for the set of
 conjugacy classes, with distance the minimum group distance between
 representatives. Write $\mu$ for projected Haar probability, $r$ for
 rank, $m$ for the number of positive roots and $D=r+2m$ for dimension.
-Throughout, $1\le p\le\infty$. For a fixed observation and sufficiently small $\eta$, one
-example realizes the simultaneous lower bounds independently of
-$p$, though comparison constants may depend on $p$.
+Throughout, $1\le p\le\infty$. In each simultaneous lower bound
+the example may depend on the observation and on $\eta$, but is
+the same for all $p$. Comparison constants may depend on $p$.
 For $\alpha\ge0$ and $0<\eta<1$ consider the probabilities satisfying
 \begin{equation}\label{moment}
  |\lambda(\overline{\chi_\omega})|\le\eta d_\omega^\alpha
@@ -120,23 +122,43 @@ Since $\log(H/h_0)=2D\log(1/\eta)/(s(D+s))$, for $\alpha=1$ the
 transition has width $\asymp1/\log(1/\eta)$ about $D$. This describes
 orders of magnitude without identifying a leading constant.
 
-Theorem~\ref{orb} and Proposition~\ref{profile} also hold on the
-group for arbitrary laws with the Fourier operator bound
+The two remaining transitions have different origins.
+Write $I_\gamma(u,v)=\int_u^v t^{\gamma-1}\,dt$ for $0<u<v$.
+\begin{proposition}[Transitions at and below spectral dimension two]\label{small}
+For $s<2$ take $0<\delta<p_*-2$. Uniformly for $|p-p_*|\le\delta$,
+\[
+ F_p^p\asymp\eta^{p_*}I_{p-p_*}(\eta,H).
+\]
+For $s=2$ and any fixed $\delta>0$, uniformly for $2\le p\le2+\delta$,
+\[
+ F_p^p\asymp\eta^2 I_{p-2}(\eta,H)
+ \asymp\eta^2 H^{p-2}\min\{L,1/(p-2)\},
+\]
+with the reciprocal interpreted as infinity at two. For $1\le p\le2$
+one has $F_p\asymp\eta\sqrt L$ uniformly. In each case one smooth
+example suffices for all the lower bounds, and the upper estimates
+on the displayed neighborhoods hold in a common coupling for each law.
+\end{proposition}
+
+Theorem~\ref{orb} and Propositions~\ref{profile} and~\ref{small}
+also hold on the group for arbitrary laws under the dyadic energy
+bound \eqref{dyadic}, in particular under the Fourier operator bound
 \eqref{op}. For a finite extension with identity component $K$,
-equal component masses preserve the rates. Unrestricted masses add
-a competing term $\eta^{1/p}$, including a constant at infinity
-(Proposition~\ref{components}).
+the additional cost is governed by the actual mass discrepancy on
+the component group (Proposition~\ref{components}).
 
 \begin{theorem}\label{sample}
 At $\alpha=1$, the least possible size of an equal-weight sample
 satisfying \eqref{moment} is $\asymp_K\eta^{-1}$. For every integer
-$N\ge C_K/\eta$ one such sample realizes all the lower bounds of
-Theorem~\ref{orb} for fixed orders simultaneously. Samples count
+$N\ge C_K/\eta$ one such sample forces the entire lower tail
+of Proposition~\ref{profile}, hence all the lower bounds of
+Theorem~\ref{orb} simultaneously. Samples count
 classes with repetition. At $\alpha=0$ even arbitrary positive weights
 on finite support are impossible.
 \end{theorem}
-The product construction uses the Gram--Schmidt walk \cite{BDGL}.
-Theorems~\ref{orb} and~\ref{images} are independent of this input.
+We prove the required concentration estimate for the Gram--Schmidt
+walk of \cite{BDGL} in Section~6. Theorems~\ref{orb} and~\ref{images}
+are independent of the rounding argument.
 
 \begin{theorem}\label{images}
 Let $\alpha=1$, so $s=B=D$. For any smooth invariant map to $\R^b$,
@@ -233,16 +255,19 @@ $N\ge42\eta^{-2}$ for small $\eta$. The angular powers and the two
 critical logarithms asked about in \cite[Section~9, Question~(3)]{Ra}
 are covered by \cite[Theorem~B]{MST}, with a sufficient empirical
 threshold $C\eta^{-1}L$ for the critical bounds. Theorem~\ref{sample}
-removes that loss for orbital costs and treats all fixed orders
-simultaneously on arbitrary semisimple products.
+removes that loss for orbital costs and retains every displacement
+scale on arbitrary semisimple products.
 
 \subsection{Methodology and AI Assistance Disclosure}
 omoriray is the sole author and takes full responsibility for this paper.
 OpenAI and Gemini assisted with mathematical research, drafting,
-internal adversarial auditing, and computational verification.
-The accompanying repository includes a standalone Python verification
-program and an automated Node.js consistency checker. The appendix
-describes the scope of the finite checks. No proof assistant was used.
+critical review of the proofs, and computational verification.
+The proofs combine Fourier estimates, transport flows, and multiscale
+rounding. Section~9 uses the cited monodromy and weight theorems.
+A standalone Python verification program tests the finite examples
+in Appendix~A. An automated Node.js consistency checker compares
+the two manuscripts and validates references and release metadata.
+No proof assistant was used.
 
 \section{Geometry and spectral estimates}
 We recall the structural inputs from compact Lie theory \cite{BtD}.
@@ -316,7 +341,7 @@ For an orthonormal frame the sum of $d\pi(E_i)^*d\pi(E_i)$ is
 $\Lambda_\omega I$. Each derivative therefore costs $O(F)$ and
 all differentiated expansions converge absolutely.
 
-\subsection{Operator moments}
+\subsection{Operator moments and dyadic energy}
 For a group probability, without any invariance requirement, suppose
 \begin{equation}\label{op}
  M_\pi=\int\pi(x)^*\,d\lambda(x),\qquad
@@ -335,11 +360,30 @@ the squared operator norm. Thus in \eqref{energy} use
 $d\operatorname{Tr}(M_\pi\pi(x))$ instead of $c_\omega\chi_\omega$
 and $d\norm{M_\pi}_{\rm HS}^2$ instead of $|c_\omega|^2$.
 Derivatives have the same cost by the Casimir calculation.
-All the upper estimates below in Section~3 therefore apply on the
-group itself, projecting only when desired. Conversely the central
-lifts of all class examples satisfy \eqref{op}, and projecting any
-coupling can only decrease displacement. This proves the group
-versions once the orbital estimates are established.
+
+In fact it suffices, for all dyadic $R\ge1$, that
+\begin{equation}\label{dyadic}
+ \sum_{\pi\ne1,\ R\le F_\pi<2R}d_\pi\norm{M_\pi}_{\rm HS}^2
+ \le\eta^2 R^s .
+\end{equation}
+Here $F_\pi$ is the shifted frequency of the highest weight of $\pi$.
+Equation~\eqref{op} implies \eqref{dyadic} up to a fixed factor by \eqref{shell}.
+Multiplication on either side by a bounded multiplier preserves the
+estimate up to its squared norm. For the uniform bound on the inverse
+transform of a shell, apply Cauchy--Schwarz to the trace pairing.
+The second factor is $(\sum d_\pi^2)^{1/2}\ll R^{D/2}$, giving
+$O(\eta R^B)$ before smoothing. A first derivative costs another
+$O(R)$. These are all the estimates needed in Section~3.
+Central examples at tolerance $c\eta$ give the matching lower
+bounds by projection for sufficiently small fixed $c$.
+
+The relaxation is strict even at $\alpha=1$. In an interior shell
+choose one highest weight with $d_\pi\asymp R^m$ and use the density
+$1+\epsilon\Re\chi_\pi$ with $\epsilon=\eta R^{D/2}$.
+Take $R\to\infty$ and $\eta$ small enough that $\epsilon d_\pi\le1/2$.
+Only $\pi$ and its dual contribute, with total energy at most
+$\epsilon^2$. Yet the operator norm at $\pi$ is at least
+$\epsilon/(2d_\pi)\gg\eta R^{r/2}$.
 
 \section{A common coupling}
 For a smooth probability density $g$ set $U=\nabla(-\Delta)^{-1}(g-1)$.
@@ -378,8 +422,9 @@ Differentiating tests along $y\exp(tX)$ gives flux $J_{t,i}=
 \]
 This vector flux is distinct from the Weyl denominator. Its kernels
 satisfy the same Laplacian bounds, hence their Fourier operator norms
-decay as $O_N((1+tF)^{-N})$ by unitarity. The preceding matrix estimate, applied to the flux
-multipliers and the scalar smoothing multiplier, gives
+decay as $O_N((1+tF)^{-N})$ by unitarity. At low frequency their
+zero integral gives the additional bound $O(tF)$ by the derivative
+estimate. Hence \eqref{dyadic} gives
 $\norm{J_t}_2^2+\norm{g_t-1}_2^2\ll\eta^2t^{-s}$.
 On $g_t\ge1/2$ use $|J_t|^2/g_t\le2|J_t|^2$, elsewhere use
 $|J_t|^2/g_t\le g_t\le2(1-g_t)^2$. Consequently
@@ -412,19 +457,103 @@ event is nonempty. Hence for $h_0=\eta^{2/s}$,
 \]
 Since $\eta^2=H^{D+s}$ this gives all three entries.
 
-For $s\le2$ and finite $p>2$, interpolation on the second path
-bounds its length by \[ C\int_0^{t_0}\eta^{2/p}t^{-s/p}\,dt
-\ll_p H^{1+D/p}. \] On the first path \eqref{vel} gives shell bounds
-$C_N\eta R^{B-1-D/p}(1+t_0R)^{-N}$. Their sum is
-$O_p(\max(\eta,H^{1+D/p}))$ unless $p=p_*$ and $s<2$.
-There, for $C\eta<v\ll H$, split at
+For $s<2$ and finite $p>2$, interpolation on the second path
+bounds its length by
+\[
+ C\int_0^{t_0}\eta^{2/p}t^{-s/p}\,dt\ll_p H^{1+D/p}.
+\]
+The constant is uniform near $p_*$. For the first path we estimate
+the distribution of $U$. For $C\eta<v\ll H$ split at
 $M=c(v/\eta)^{1/(B-1)}$. Small $c$ bounds the low part by $v/2$.
-The rest has norm $\ll\eta M^{s/2-1}$ in $L^2$, giving
+The rest has $L^2$ norm $\ll\eta M^{s/2-1}$ by \eqref{vel}, so
 \[
  dx\{|U|>v\}\ll(\eta/v)^2 M^{s-2}\ll(\eta/v)^{p_*}.
 \]
-Integration up to $CH$ gives $\norm U_{p_*}\ll\eta L^{1/p_*}$.
+Integrate to $CH$. Since $\eta^{p_*}=H^{D+p_*}$, the second
+path costs at most a constant times the last dyadic interval of
+$\eta^{p_*} I_{p-p_*}(\eta,H)$ after taking $p$th powers.
+The first interval absorbs $O(\eta^p)$. This proves the stated
+uniform upper bound and the fixed-order estimates for $p>2$.
 The uniform path bound handles infinity in every case.
+
+\subsection{Quadratic cancellation at the borderline}
+Let $s=2$. Integrating speed norms down to $\eta$ would give
+$O(\eta L)$ on the second path. We instead estimate its squared
+endpoint distance, keeping the same coupling. Work before removing
+the Haar mixture. Write $X_t$ for the position at radius $t$.
+Embed $K$ by a faithful unitary representation $\iota$ with the
+Euclidean matrix norm. Chord and group distances are comparable
+by compactness and local injectivity of the derivative. For a
+left-trivialized field $V$ write $DV(x)=d\iota_x V(x)$, identifying
+the tangent space by left translation. The inner product induced
+by $\iota$ in this frame is constant by unitarity.
+
+For $0<t\le u\le t_0$, put $Y_t=DJ_t(X_t)/g_t(X_t)$.
+We claim
+\begin{equation}\label{cross}
+ |\E\langle Y_t,Y_u\rangle|
+ \ll \eta^2 u^{-2}(1+\log(u/t)).
+\end{equation}
+First replace $Y_u$ by $DJ_u(X_t)$. The resulting expectation
+is the Haar pairing of $DJ_t$ with $DJ_u$. In the constant frame
+the shell estimate, using cancellation at $t$ and decay at $u$, gives
+\[
+ C_N\eta^2\sum_R R^2(tR)(1+uR)^{-N}\ll\eta^2t/u^3 .
+\]
+To bound the error let $M_u(x)$ be the supremum over $B(x,2u)$ of
+$|g_u-1|+|DJ_u|+u|\nabla(DJ_u)|$. Then
+$\norm{M_u}_2\ll\eta/u$. Indeed all fixed derivatives of order $j$
+of $g_u-1,J_u$ have $L^2$ norm $O_j(\eta u^{-1-j})$ by the same
+shell estimates. In scaled exponential coordinates bound the local
+supremum by the sum of the $L^2$ norms of derivatives through order
+$>D/2$ on a slightly larger ball. This follows by a smooth cutoff,
+Fourier inversion and Cauchy--Schwarz with integrable squared weight.
+Integrating the squared local estimates in the center cancels
+the volume normalization by Fubini.
+
+Set $M=M_u(X_u)$. The speed bound gives $d(X_t,X_u)\le u$ and
+$|Y_t|\ll1$. Where $M>1/2$ the replacement error in the pairing is
+$O(1+M)$, of expectation on this event $O(\norm{M_u}_2^2)$ since
+$g_u\le1+M_u$. Elsewhere it is bounded by
+\[
+ C\big(M^2+M d(X_t,X_u)/u\big).
+\]
+Here $g_u(X_u)$ lies between $1/2$ and $3/2$, and the distance has
+$L^2$ norm $\ll\eta\log(u/t)$ by integrating the speed norms.
+Cauchy--Schwarz proves \eqref{cross}.
+
+Integrate \eqref{cross} over $a\le t\le u\le t_0$ and double.
+The inner integral of $1+\log(u/t)$ is at most $2u$. Hence
+\[
+ \E d(X_a,X_{t_0})^2\ll\eta^2\log(t_0/a).
+\]
+For $\eta\le a\le t_0$ split the first field $U$ at
+$R=(a/\eta)^{2/D}$. By \eqref{vel} the low part contributes
+$O(a)$ to length pointwise. The high part has squared $L^2$ norm
+$\ll\eta^2(1+\log(t_0/a))$ by orthogonality, since
+$(a/\eta)^{2/D}H=(a/H)^{2/D}$.
+Here orthogonality follows by integration by parts on distinct
+spectral subspaces, also for matrix coefficients. The density along
+the first path is bounded below, so this also bounds the mean
+square of the integrated high-frequency speed. The final distance
+after radius $a$ is at most $a$. Consequently, for a fixed $C$,
+\[
+ \E (Z-Ca)_+^2\ll\eta^2(1+\log(t_0/a)),\qquad
+ \E Z^2\ll\eta^2 L,
+\]
+where the second inequality uses $a=\eta$. Both pass to the limit.
+Together with $Z\ll H$ these imply, for a suitable $C'$ and
+$0<v<C'H$,
+\[
+ \E[Z^2\1_{Z>v}]\ll\eta^2\min\{L,1+\log(C'H/v)\}.
+\]
+Indeed use $a=v/(2C)$ when in range, and the nearest endpoint
+otherwise. For $b=p-2>0$ integrate against $bv^{b-1}\,dv$.
+The two estimates give
+$\E Z^p\ll\eta^2(C'H)^b\min\{L,1+1/b\}$.
+Since $\log(H/\eta)\asymp L$, this proves the upper half of
+Proposition~\ref{small} at $s=2$ and all remaining fixed-order
+upper bounds.
 
 \section{Sharp orbital examples}
 \subsection{A multiplier adapted to all root walls}
@@ -549,9 +678,8 @@ bound and use Section~3 for the upper bound. The excess terms
 $h_0^p=\eta^2h_0^{p-s}$ and $O_\delta(\eta^2 H^{p-s})$ are
 absorbed by the first and last dyadic intervals in $[h_0,H]$,
 uniformly since $|p-s|\le\delta$ and $H/h_0\to\infty$.
-This proves Proposition~\ref{profile}. We retain the fixed-chart
-construction \eqref{blocks} for rounding, where only the fixed-order
-rates are asserted.
+This proves Proposition~\ref{profile}. Section~6 will use these
+moving blocks with $s=D$ and a fixed integer scale ratio.
 
 \subsection{Near the identity}
 Take a box $a+(0,1)^r$ far enough along an interior chamber ray that
@@ -566,16 +694,24 @@ its mass times $d_\omega$. The integral of $d(e,x)^p$ on this ball
 equals $W_p^p$, since the required atom must draw that much mass
 and the ball is the cheapest source. Here $W_\infty=cH$.
 
-For $s<2$ take all $h=2^jH$ up to a fixed small scale with
+For $s\le2$ take all $h=2^jH$ up to a fixed small scale with
 $A_h=\eta h^{-B}$. Radial disjointness and \eqref{mult} give
-admissibility. The cost is bounded below by
-$\eta^p\sum_h h^{D-p(B-1)}$. The largest, all, or smallest scales
-respectively give the three entries, with the smallest also giving
-the supremum bound.
+admissibility with a quarter budget after decreasing $c$.
+Let $P_*=D/(B-1)$, equal to $p_*$ for $s<2$ and to two for $s=2$.
+For bounded $p$ the constants in Lemma~\ref{tent} are uniform, so
+\[
+ W_p^p\gg\eta^p\sum_h h^{D-p(B-1)}
+ =\eta^{P_*}\sum_h(\eta h^{1-B})^{p-P_*}
+ \asymp\eta^{P_*}I_{p-P_*}(\eta,H).
+\]
+The arguments in the last sum descend geometrically from $H$ to
+a fixed multiple of $\eta$. This gives all three entries for $s<2$
+and the transition from above at $s=2$. The smallest cell also
+gives $W_\infty\gg H$.
 
 \subsection{The logarithm at order one}
 When $s=2$ the possibilities are $(r,\alpha)=(1,1/2),(2,0)$.
-In a fixed free box $Q$ away from the preceding identity cell choose
+In a fixed free box $Q$ away from the preceding identity cells choose
 nonzero real $\zeta\in C_c^\infty(Q)$. Let $\mathcal K_+$ consist of one representative
 of each pair $\{k,-k\}$ in $\Z^r\setminus\{0\}$. With independent
 symmetric signs set
@@ -632,7 +768,8 @@ set by differentiability at density points. Consequently
 \]
 Fix large $A$. Integration by parts gives gap $\gg\eta l$, hence
 $W_1\gg\eta\sqrt L$ by division by the Lipschitz bound. Monotonicity
-and the disjoint identity cell finish Theorem~\ref{orb}.
+and the disjoint identity cells finish Theorem~\ref{orb} and
+Proposition~\ref{small}.
 
 \subsection{Finite component groups}
 \begin{proposition}\label{components}
@@ -651,6 +788,20 @@ Under \eqref{op} on $G$, the worst distance to Haar is
 The same holds on $G^\sharp$ under \eqref{moment}, taking component
 masses on the central lift. In the balanced case the profile of
 Proposition~\ref{profile} also holds.
+
+More precisely, let $w$ be the component law and $u$ uniform on
+$\Gamma$. Use the minimum coset distance on $\Gamma$, and put
+$\Delta=\frac12\sum_g|w_g-u_g|$. On the group,
+\[
+ W_p(w,u)\le W_p(\lambda,\mu_G)
+ \le W_p(w,u)+C R_p(\eta).
+\]
+On classes use the projected quotient laws on $\Gamma^\sharp$.
+The quotient cost is comparable to $\Delta^{1/p}$ for finite $p$.
+At infinity it is zero for $\Delta=0$ and comparable to one otherwise.
+For every fixed $w$ satisfying
+the quotient operator bounds (central $w$ for the class assertion),
+the worst cost is comparable to $\max(R_p(\eta),\Delta^{1/p})$.
 \end{proposition}
 \begin{proof}
 Finite Fourier inversion on $\Gamma$ gives each component mass
@@ -665,17 +816,42 @@ $g\otimes\pi(k)v$. Hence the block from $1$ to $g$ in the mean
 of the unstarred matrices is precisely $w_g$ times the mean of
 $\pi$ for the translated conditional law. Taking adjoints preserves
 the bound. Divide by $w_g\gg1/l$ and couple each conditional law
-to translated Haar by Section~3. Changing the resulting weights
-to $1/l$ moves only $O_G(\eta)$ mass a bounded distance. Projecting
-gives the class upper bounds. Fixed factors in the tolerance
-change the rates by bounded factors and preserve the upper tail.
+to translated Haar by Section~3. The resulting law has Haar
+conditionals and weights $w$. Its distance to Haar on $G$ equals
+the quotient cost. Projection gives one inequality. For the other,
+lift each coupled pair of components by taking representatives
+realizing their minimum distance and multiplying both on the right
+by the same Haar element of $K$. The same argument applies to
+central quotient laws on classes by first choosing minimizing
+representatives in $\Gamma$ and simultaneously conjugating by a
+uniform element. This produces the prescribed central marginals.
+Project the lift to $G^\sharp$. Central weights have unchanged
+total variation on passing to classes. Matching the common part
+leaves exactly $\Delta$ to move, with distances bounded above and
+away from zero. This proves the comparisons, including the upper
+tail in the balanced case.
 
-For the balanced converse put the examples of Section~4 with
-tolerance $c\eta$ on $K$ and Haar conditionals elsewhere,
-with all weights $1/l$. Nontrivial quotient moments vanish. Any other irreducible $\Pi$ has no $K$-invariants
+The conditional estimate even allows \eqref{dyadic} on the
+nonquotient spectrum of $G$, keeping the finite quotient bound.
+Use the common Casimir of the $K$-constituents to define $F$,
+since conjugation preserves the metric and permutes these
+constituents transitively (each orbit spans a submodule).
+Indeed for the translated conditional Fourier matrices $M_{\pi,g}$,
+\[
+ w_g^2\sum_{F_\pi\sim R} d_\pi\norm{M_{\pi,g}}_{\rm HS}^2
+ \le\sum_{F_\Pi\sim R}d_\Pi\norm{M_\Pi}_{\rm HS}^2 ,
+\]
+omitting trivial and quotient types respectively. Bound each block
+by the full induced Hilbert--Schmidt norm squared and sum. By
+reciprocity the coefficient of $\norm{M_\Pi}_{\rm HS}^2$ is the
+dimension of the restriction, exactly $d_\Pi$.
+
+For any such prescribed $w$ put the examples of Section~4 with
+tolerance $c\eta$ on $K$ and Haar conditionals elsewhere.
+Quotient moments stay unchanged. Any other irreducible $\Pi$ has no $K$-invariants
 by normality. Each constituent $\pi$ of its restriction satisfies
 $d_\Pi/l\le d_\pi\le d_\Pi$ by induction reciprocity. Thus
-the direct sum bound on $K$, multiplied by $1/l$, gives \eqref{op}
+the direct sum bound on $K$, multiplied by $w_1$, gives \eqref{op}
 for small fixed $c$, also when $\alpha<1$.
 
 To retain the tests on $G^\sharp$, consider the effective finite
@@ -690,11 +866,17 @@ are disjoint, and different bands stay disjoint by radius.
 Copy each test to its translates, extending by zero outside $K$.
 The resulting invariant tests descend with bounded Lipschitz
 constant by the minimum-distance definition and component separation.
-Only the original sheet carries a perturbation, so gaps are multiplied
-by $1/l$ and support masses increase by at most a fixed factor.
+Compare first to the law with the same weights and Haar
+conditionals. Only the original sheet carries a perturbation, so
+gaps against this reference are multiplied
+by $w_1\asymp1/l$ and support masses increase by at most a fixed factor.
 This applies also to the truncated test at $s=2$. The same tail
 proof works with endpoints changed by fixed factors. Averaging
 the law by conjugation preserves these gaps and the operator bound.
+If $Q$ denotes the quotient cost, the triangle inequality now gives
+a lower bound $cR_p(\eta)-Q$ against Haar. Together with the
+projection bound $Q$ this gives the claimed maximum, even when a
+test against Haar directly might suffer cancellation.
 
 Finally $(1-\varepsilon)\mu_G+\varepsilon\mu_K$, with Haar
 probabilities and $\varepsilon=c_{\Gamma,\alpha}\eta$, has only
@@ -706,9 +888,13 @@ giving $W_p\gg\eta^{1/p}$ for $p<\infty$ and $W_\infty\gg1$.
 \end{proof}
 For $\alpha=1$ the unrestricted crossover is $p=D/2$ without
 a logarithm, since $\eta^{1/p}$ dominates even the critical rate
-at $D$. Examples include $\mathrm O(n)$ for $n\ge3$.
-The determinant obstruction also applies to $\mathrm O(2)$,
-whose circle component lies outside the proposition.
+at $D$. For $\mathrm O(n)$, $n\ge3$, write $\tau=\lambda(\det)$
+and $d_0$ for the distance between the two components. The exact
+quotient term is $d_0(|\tau|/2)^{1/p}$ for $\tau\ne0$ and zero
+otherwise. Haar conditionals attain it for every $|\tau|\le\eta$.
+At infinity every nonzero imbalance therefore costs exactly $d_0$
+for those conditionals. The determinant obstruction also applies
+to $\mathrm O(2)$, whose circle lies outside the proposition.
 
 \section{Counting samples and rounding on a simple group}
 \subsection{Obstructions and independent sampling}
@@ -766,8 +952,8 @@ giving $O(\exp(-cNA_h^2 h^D))$. The bounds
  Nn_jh_j^r\gg\eta^{-2+2r/(s+r)},\qquad NH^D\gg\eta^{-2+D/B}
 \]
 have strictly negative exponents and dominate the number $O(L)$
-of tests in the regular and single-cell cases. In the multiple-cell
-case $NA_h^2h^D\ge C h^{-s}$, so counting backwards from the largest
+of tests in the regular and single-cell cases. For $s\le2$ with
+multiple cells, $NA_h^2h^D\ge C h^{-s}$, so counting backwards from the largest
 scale gives total failure $O(\sum_{j\ge0}\exp(-cC2^{js}))$.
 The normalized Lipschitz witness at $s=2$ is bounded after centering
 and has failure $O(\exp(-cN\eta^2L))$. These estimates leave positive
@@ -916,9 +1102,10 @@ inequality. Descending characters are included.
 
 \section{Equal weights on products}
 We prove Theorem~\ref{sample} at $\alpha=1$ on the simply connected
-cover with $d$ simple factors. We need a particular input, with no
-claim of Proposition~\ref{simple} for arbitrary product laws.
-Throughout this section errors are in counts until division by $N$.
+cover with $d$ simple factors. We round a product reference measure
+plus localized perturbations of zero mass in each product shell.
+We make no claim of Proposition~\ref{simple} for arbitrary product
+laws. Errors in this section are in counts until division by $N$.
 
 \subsection{Strata and quotas}
 In factor $i$ surround each point of $Z_i$ by a small disjoint
@@ -936,17 +1123,11 @@ large fixed $b$ the ratio of successive tail masses is at most
 $\delta$, with $(1+\delta)^d-1\le1/4$. Successive shell masses
 have ratio at most $q=\delta/(1-\delta)<1$.
 
-Use the regular blocks of Section~4 in one product of singleton
-chains. Choose the chart and grid so every lift lies inside singleton
-boxes, possible by avoiding finitely many centers and grid boundaries
-and choosing the center neighborhoods small. Put the perturbation
-on just one sheet, with a smaller fixed amplitude to allow for
-projection multiplicity. Keep relative density in $[3/4,5/4]$
-and quarter moment budget on the cover. All remaining cells have
-product input. Allocate integer totals $N_c$ to the finitely many
-chain products by rounding down and distributing the remainder
-by largest fractions. Rescale each conditional law to that total.
-This costs $O_K(1)$ on bounded tests.
+First allocate the \emph{unperturbed} torus Weyl law $\nu$.
+Round $N$ times the masses of the finitely many chain products
+to integers $N_c$ by taking floors and distributing the remainder
+by largest fractions. Rescale the restriction of the law to each
+such total. This costs $O_K(1)$ on bounded tests.
 
 Fix a chain product. Write $\nu_j=\bigotimes_i\nu_{i,j_i}$ for
 multi-index $j$, $M_j$ for the scaled target mass there, and set
@@ -955,17 +1136,13 @@ multi-index $j$, $M_j$ for the scaled target mass there, and set
  n_j=\prod_i(1-\mathcal S_i)\widehat T_j,\qquad
  \mathcal S_i \widehat T_j=\widehat T_{j+e_i}
 \]
-with zero outside. The perturbed singleton has exact quota. Elsewhere
-if $T_j<1$ all descendants have zero quota. If $T_j\ge1$ then
+with zero outside. If $T_j<1$ all descendants have zero quota.
+If $T_j\ge1$ then
 $\widehat T_j\ge T_j/2$ and all other terms together in absolute value are
 at most $T_j((1+\delta)^d-1)$. Hence $n_j\ge T_j/4$ and
 $n_j\asymp M_j\asymp T_j$ there. The positive set is finite,
-downward closed and the sum telescopes to $N_c$.
-
-In the perturbed singleton $T_0=M_0=N_c=n_0$, so its quota
-error is exactly zero for every test, even though its conditional
-law need not factor. The following calculation concerns only
-the other chain products.
+downward closed and the sum telescopes to $N_c$. Also
+$|n_j-M_j|\le 2^d$ by expansion.
 
 For $f=\prod f_i$ a normalized character put $a_i(j)=\nu_{i,j}f_i$.
 On a center chain with nontrivial frequency, $v=R_i t_j$,
@@ -981,6 +1158,47 @@ the quota error on $f$ by
 $\norm{\widehat T-T}_\infty\prod_i\sum_{j\ge0}|a_i(j)-a_i(j-1)|\ll1$,
 extending by zero at negative indices and beyond finite chains.
 Exponential tail decay justifies truncation.
+
+\subsection{Inserting the moving blocks}
+Use common outer radii $t_j=t_{\max}b^{-j}$ in cube coordinates
+on the center chains. The central elements belong to $Z_i$.
+Choose a small cube $Q$ as in Section~4 along a regular chamber
+ray. After a fixed rescaling, in each factor the cube norm of
+every Weyl translate on $Q$ is strictly between $2/b$ and $1/2$.
+Indeed all factor projections of the ray are nonzero, and we may
+increase $b$ once after choosing the ray. Take $t_{\max}$ small.
+Thus $t_j Q$ and every sheet over its image downstairs are strictly
+inside product shells of index $(j,\ldots,j)$ around central tuples.
+There are only finitely many sheets per box. Their mutual distances
+at each scale are $\gg t_j$ after shrinking $Q$, by regularity
+and the finite kernel. Here and below use a local isometry metric
+on the cover.
+
+For $t=t_j\ge C_8H$ take $h=H^2/t$, with $C_8$ sufficiently large.
+Use the signed grid of Section~4 in $tQ$ with this $h$. Indeed
+$t^D=\eta^2h^{-D}$ and $t/h\ge C_8^2$. Successive $h$ have ratio
+$b$ and range from a fixed multiple of $h_0=H^2$ to a fixed
+multiple of $H$. Put the increments on just one sheet of the
+covering torus. Write their sum as $\sigma$, a signed measure.
+On the chosen sheet the unperturbed density is a fixed multiple
+of $J^2$, so we can fix the amplitude small enough that
+$|\sigma|\le\nu/8$ and the normalized moments cost at most
+$\eta/4$ on the cover. Weyl's character formula applies to each
+sheet without any invariance requirement on the input measure.
+Projection adds the unchanged sheets and retains the block gaps.
+
+Each shell $S$ meeting any of these sheets has $\nu(S)\asymp t^D$.
+Its quota is $N\nu(S)+O_K(1)$ and $N\nu(S)\gg N\eta$, so every
+such shell is live for $N\eta$ sufficiently large. Use as initial
+input on a product shell of index $j$ the measure
+\[
+ n_j\nu_j+N\sigma|_S.
+\]
+Every cell increment has integral zero. Thus the mass is still
+$n_j$ and the density relative to $n_j\nu_j$ lies in $[3/4,5/4]$
+on live shells. Adding the perturbation \emph{after} the quota
+calculation keeps its full coefficient $N$. In particular the
+summation by parts above never factors a perturbed conditional law.
 
 \subsection{Conditional polynomial bases}
 Rescale each shell to unit size. In one factor take $P_0$ to be
@@ -1030,6 +1248,9 @@ Apply the grid calculation \eqref{grid} at physical mesh
 $\asymp t_j2^{-n}$ and separation $\gg t_j$. For $v\le1$ use
 $k-r_i/2\ge1$, for $1\le v\le2^n$ use $u^{1/4}v^{-1/2}$,
 and above this use $O(2^{n/2}/v)$. These give \eqref{detail}.
+Here a singleton chain also has separation $\gg t_j$ from $Z_i$.
+If the mesh is comparable to $t_j$, there are boundedly many
+parents and the direct envelope bound suffices.
 
 \subsection{One product shell}
 \begin{lemma}\label{walk}
@@ -1048,16 +1269,42 @@ those with inactive factors replaced by one. A trivial active factor
 gives zero.
 \end{lemma}
 \begin{proof}
-We use the Gram--Schmidt walk theorem \cite[Theorem~1.3]{BDGL}.
-For finitely many Euclidean unit-ball vectors $v_x$ and fractions
-$a_x$, rounding to bits $b_x$ gives, for every fixed direction $u$,
+We prove the concentration estimate we need for the Gram--Schmidt
+walk \cite{BDGL}. Given finitely many Euclidean unit-ball vectors
+$v_i$ and fractions $a_i$, the walk rounds $a_i$ to bits $b_i$.
+For each fixed unit direction $u$ and $T>0$ we have
 \[
- \Pr\left(\left|\left\langle u,\sum_x(b_x-a_x)v_x\right\rangle\right|
- >T\norm u_2\right)\le2e^{-cT^2}.
+ \Pr\left(\left|\left\langle u,\sum_i(b_i-a_i)v_i\right\rangle\right|
+ >T\right)\le2\exp(1/4-T/2).
 \]
-Starting at $2a-1$ and dividing the error by two changes the
-subgaussian parameter from $\sqrt{40}$ to $\sqrt{10}$, so one
-can take $c=1/20$ for the unit-ball vectors.
+Start at $a$. Keep a fractional pivot $p$ until it freezes. Among
+the other fractional indices take coefficients so that a change
+of one in the pivot, accompanied by those changes, produces the
+residual $r$ of $v_p$ orthogonal to their span. This is possible
+by orthogonal projection, also for dependent vectors. Move on
+this line to either endpoint in the cube with probabilities giving
+mean increment zero. At least one index freezes. Choose a new pivot
+when needed, using a fixed rule throughout.
+
+During one pivot phase, the residuals $r_1,\ldots,r_n$ project the
+same vector onto increasing subspaces. With $r_0=0$ their differences
+are orthogonal. If $\delta_j$ is the pivot increment at step $j$,
+the phase displacement in vector space is
+\[
+ V=\sum_j\delta_j r_j
+  =\sum_i(r_i-r_{i-1})\sum_{j\ge i}\delta_j .
+\]
+The inner sums have magnitude at most one, so $\norm V\le1$.
+Moreover $V$ is in the span at entry and orthogonal to all
+vectors still fractional at exit. Thus successive phase
+displacements are pathwise orthogonal. Each has conditional mean
+zero at entry by summing the centered steps, padding by zeros up
+to the number of sites. For their scalar projections $X$ onto
+$u$ we have $\sum X^2\le1$ by Bessel. Since
+$e^{x-x^2}\le1+x$ for $|x|\le1/2$ by differentiation, iteration
+with $x=\pm X/2$ gives $\E\exp(\pm\sum X/2)\le e^{1/4}$.
+Markov proves the estimate. The stronger subgaussian conclusion
+of \cite[Theorem~1.3]{BDGL} is unnecessary.
 
 First truncate to $h\le H_1$. To handle boundaries use the compact
 space of infinite nested closed-cell addresses, taking products
@@ -1070,7 +1317,7 @@ is immediate). Freeze integer parts of the weights. Encode each
 site by all $\psi(x)(1+h)^{-d-2}$ including the constant. Bounded
 overlap and $O((1+h)^{d-1})$ multi-indices give bounded vector norm,
 so a fixed rescaling suffices. There are at most $C2^{Ch}$ coordinates
-per total level. Thresholds $C_5\sqrt{1+h}$ in the walk give the
+per total level. Thresholds $C_5(1+h)$ in the walk give the
 first bound. For the second, the testing direction has norm bounded
 by the tensor product of \eqref{detail} times $(1+h)^{d+2}$.
 Inactive averages have modulus at most one.
@@ -1112,10 +1359,10 @@ addresses to their physical points without changing any value.
 \end{proof}
 
 \subsection{Transferring errors}
-Process positive quotas by decreasing $\sum j_i$. The initial input
-is $n_j\nu_j$ except for the isolated perturbed product where we use
-its target conditional law. Apply Lemma~\ref{walk} to the current
-input including earlier transfers. For its error $e_j$ and $h>0$ form
+Visit live shells in decreasing order of $\sum_i j_i$.
+On each visit, apply Lemma~\ref{walk} to the initial input plus
+all transfers received so far. For the resulting error $e_j$
+and each $h>0$, form
 \[
  G_{j,l}=\sum_{\psi\text{ at }l}
  \frac{e_j(\psi)}{\nu_j(Q_\psi)}\psi .
@@ -1138,10 +1385,11 @@ there is at most one source, with
 $1\ll M_j\le q^{L_h}M_k$. Hence $1/n_k\ll q^{L_h}$. The total
 relative change to the base density is at most
 \[
- C\sum_{h\ge1}(1+h)^d2^{C_6h}q^{L_0+L_1h}<1/2
+ C\sum_{h\ge1}(1+h)^d2^{C_6h}q^{L_0+L_1h}<\epsilon
 \]
-by choosing $L_1$ large and then $L_0$ large. This proves positivity
-inductively. The perturbed product has no transfers.
+for any fixed $0<\epsilon<1/4$, by choosing $L_1$ large and then
+$L_0$ large. This proves positivity inductively. The walk constants
+are independent of the input density and of the chosen delay.
 
 The final error relative to the original quotas is the sum of local
 rounding errors and incoming corrections. Group each detail with
@@ -1152,44 +1400,63 @@ the inactive multiplier
  \left(a_i(j_i)-\1_{j_i\ge L_h}a_i(j_i-L_h)\right).
 \]
 In particular two eligible coordinates require the positive double
-transfer. Each bracket sums in absolute value over its index to
+transfer. This factorization uses the \emph{actual} local error after all
+incoming transfers. It follows by summing the signed measures,
+without any independence between shells. Each bracket sums in
+absolute value over its index to
 $O(L_h)$ by telescoping first differences. Each active weight sums
 to $O(1)$ by geometric decay on both sides of one. Enlarge the
 source sum of absolute bounds to the full index product. The total
 is at most $C\sum_{h\ge1}(1+h)^C2^{-h/4}L_h^d<\infty$.
-For the perturbed product the same estimate uses its singleton
-indices and the Weyl basis, regardless of input. We obtain
-$O_K(1/N)$ normalized moment error after division.
+Together with allocation and quota errors this gives $O_K(1/N)$
+normalized moment error relative to $\nu+\sigma$ after division.
+This is within the remaining budget for large $N\eta$.
 
 \subsection{Preserving the cost}
-In the regular chart consider a smooth unit-height bump of radius
-$\varrho$ and derivative $O(1/\varrho)$. At common depth
-$n=\lceil\log_2(1/\varrho)\rceil+C_7$ a product cell indicator expands
-in the conditional bases along its ancestor chains only. Coefficients
-are bounded by conditional integration, so its count error is
-$O((1+n)^C)$ by Lemma~\ref{walk}. The bump meets $O_{C_7}(1)$ cells.
-Approximate by constants with error $O(2^{-C_7})$ on their union,
-whose total marginal count is $O(N\varrho^r)+O_{C_7}((1+n)^C)$.
-Include the bounded chain allocation errors and all finitely many
-lifted charts. Since $D\ge3r$ and $\varrho\gg\eta^{2/D}$,
-$N\varrho^r\gg\eta^{-1+2r/D}$ dominates every power of $L$.
-Choosing $C_7$ first preserves each regular gap to any fixed small
-relative tolerance. Larger cutoffs control support masses.
-
-Finally move $\lceil c\eta N\rceil$ points to the identity. Each
-normalized moment changes by at most $2(c\eta+1/N)$, within budget
-as follows. Let $C_{\rm rnd}$ bound the combined count error
-from allocation, quotas, rounding, transfers and total repair.
-With $c=1/16$ and $N\eta\ge2(C_{\rm rnd}+2)$ each final moment
-in absolute value after normalization is at most
+Return to the notation $t,h$ of the moving blocks. Use one smooth
+unit-height bump from Lemma~\ref{tent} per grid cell, with derivative
+$O(1/h)$. Its integral gap before rounding in counts is at least
+$c_9 B_h$, where
 \[
- \eta/4+C_{\rm rnd}/N+2c\eta+2/N\le7\eta/8.
+ B_h=N h^r t^{2m}=N\eta(t/H)^{D-2r}.
 \]
-All constants are for the fixed group. Regular tests lose $O(\eta)=o(\varrho^r)$.
-At least half the required mass $c\eta$ must travel distance
-$\gg\eta^{1/D}$ by Haar ball volume. This supplies the high orders
-including infinity, while \eqref{blocks} supplies the rest. Projection
-keeps every descending character. Together with Section~5 this proves
+The same quantity bounds the sum of the reference masses in counts
+on all lifts of its support up to a constant. All these lifts lie
+in live shells. On each, changing $N\nu|_S$ to $n_j\nu_j$ costs
+$O_K(1)$ on the bump. Incoming transfers cost $O_K(\epsilon B_h)$
+by their relative density bound. Fix $\epsilon$ sufficiently small
+compared with $c_9$.
+
+In each lifted shell use common depth
+$n=\lceil\log_2(t/h)\rceil+C_7$. A product cell indicator expands
+in the conditional bases along its ancestor chains only. Indeed
+it belongs to the tensor projection space at depth $n$, and
+conditional integration bounds every coefficient by a constant.
+There are $O((1+n)^d)$ relevant basis elements by bounded branching.
+The walk therefore gives cell count error $O((1+n)^C)$, with
+membership read from the nested addresses. Only $O_{C_7}(1)$
+cells meet the bump, including boundary contacts. Their union
+has input mass $O(B_h)$ since all physical sides are
+$O(2^{-C_7}h)$ and the Weyl density is $O(t^{2m})$.
+Approximation by cell constants thus costs in total at most
+\[
+ C 2^{-C_7} B_h + C_{C_7}(1+n)^C
+\]
+in the comparison of the rounded and input integrals. The first
+constant is independent of $C_7$, by enclosing the union in a
+fixed multiple of the support ball. The same cell counts bound
+the empirical support mass, also for points on cell boundaries.
+
+Choose $C_7$ large, then $N\eta$ large. Since $D-2r\ge r>0$ and
+$t/h=(t/H)^2$, the power in $B_h$ dominates the polynomial in
+$1+\log(t/H)$ uniformly down to the last block. Thus each gap
+retains at least half its size and each support has combined mass
+$O(B_h/N)$ after normalization. Multiply the signed bumps by $h$
+and sum within a block. The gap is $\gg ht^D$ and the combined
+support mass is $O(t^D)$. The argument of Proposition~\ref{profile}
+now gives the whole lower tail, including both end gaps, on the
+quotient. Every descending character was controlled on the cover.
+The lower bound $N\gg H^{-D}=\eta^{-1}$ from Section~5 proves
 Theorem~\ref{sample}.
 
 \section{Transport in smooth coordinates}
@@ -1258,7 +1525,8 @@ bound on a half ellipsoid. For enlargements use the original lower
 bound and the upper bound $C\delta_\beta$ factor by factor.
 More generally a normalized ball of radius $\epsilon\le1$ centered
 in the original ellipsoid in $\Omega$ has chamber mass
-$\gg\epsilon^D M_i$. Use the enlargement margin, inscribe a ball
+$\gg\epsilon^D M_i$. More precisely, use a fixed small fraction
+of that radius to stay inside the enlargement margin. Inscribe a ball
 of radius $\gg\epsilon$ inside the cone and remove strips of width
 $c\epsilon$ in normalized coordinates. The volume contributes
 $\epsilon^r$ and the squared factors at worst $\epsilon^{2m}$.
@@ -1290,6 +1558,13 @@ factors global.
 Let $s_l=\sup b_l$. In coordinates $x_i+H_i u$ all fixed derivatives
 of the bump products are $O_\epsilon(b_l^{1-\epsilon})$ by exponential
 flatness, bounded changes of frame and the denominator bounds.
+Here one can take derivatives on the full torus even at a wall.
+The stabilizer preserves the bump. Distinct copies of that bump
+have disjoint interiors of support, since any chamber meeting the
+support is incident to its center, and folding back into $\Omega$
+uniquely determines that center. The cutoff bound follows by the
+product rule, as each derivative of $\theta$ costs only powers
+of $(1-|u|^2)^{-1}$ against its exponential.
 In particular $b_l^\epsilon$ is uniformly Lipschitz, and in normalized
 radius $c_\epsilon s_l^\epsilon$ around a maximum the product is
 $\gg_\epsilon s_l$. Thus $m_l\gg_\epsilon M_i s_l^{1+D\epsilon}$.
@@ -1523,7 +1798,14 @@ one. The amplitude and fixed parameter derivatives have uniformly
 integrable Fourier transforms by integration by parts. Off the
 stationary patch repeated integration by parts compensates any
 fixed number of parameter derivatives after removing the phase.
-The assertion on $G'$ follows from $dS(X_t)=1$ and normality.
+More explicitly, the local Gaussian multiplier in new coordinates
+is a constant times $\exp(\pm i|\zeta'|^2/(2|\xi|))$ in the dual
+variable $\zeta'$. Its sign is fixed on a cone and it is independent
+of $t$. Thus $A$ and every fixed number of its $t$ derivatives are
+bounded uniformly, including when the critical point leaves the
+amplitude support. The assertion on $G'$ follows from $dS(X_t)=1$
+and normality, since differentiation of the critical point gives
+only a tangential term.
 In rank one omit the tangential integration. Outside both normal
 cones the tangential gradient is bounded below, giving arbitrary
 decay by integration by parts.
@@ -1532,7 +1814,11 @@ For $z<c'$ integrate once in $u$ first, with large parameter
 $\ell/h$ and phase $\Phi(u)+(h/\ell)\xi\cdot X(t_j+\ell u,y)$.
 Its derivative is $\Phi'+O(z)$ and the reciprocal has bounded
 tangential derivatives. The prefactor $\ell$ becomes $O(h)$.
-Tangential estimation gives $Ch(1+|\xi|)^{-q}
+In this order of integration the differentiated amplitude includes
+$\psi'$ and $\psi$ times the derivative of the reciprocal. All
+their fixed $y$ derivatives are bounded since $X$ is smooth,
+$\ell$ is bounded and $z<c'$. Tangential estimation gives
+$Ch(1+|\xi|)^{-q}
 \ll\sqrt\ell\,h^{r/2}z^{-q}$.
 
 In the middle range inside either cone, the reduced phase
@@ -1627,6 +1913,29 @@ Choose the scalar intervals and the entire $S$-projection of this
 patch in separate subintervals. Give each construction half the
 moment budget by reducing amplitudes. The tests then retain their
 gaps and one smooth law works for every order for this fixed $T$.
+
+\begin{corollary}[A local sufficient condition]\label{localmap}
+At $\alpha=1$ let a smooth invariant $T$ have maximum rank $k>0$.
+Suppose that at a free regular point of rank $k$ a real linear
+coordinate $S$ of $T$ satisfies $P(dS)\ne0$, with $\nabla^2 S$
+definite on $\ker dS$ (vacuously in rank one). Then the three
+orders in Theorem~\ref{images} hold with $D'=D$, $k'=k$.
+\end{corollary}
+\begin{proof}
+All these conditions persist on a small patch. The scalar
+construction needs definiteness only on the level tangent space.
+Its restriction to each smaller fiber of $U$ is still definite.
+By Sard and compactness we can choose two separated subintervals
+of the local $S$ range consisting of global regular values, then
+a global regular value of $U$ in the local image above the second
+interval. The finite chart bounds therefore apply to all sheets.
+Use the first interval for Lemma~\ref{phase} and the second for
+localization if $k>1$. Section~7 gives the upper bounds.
+\end{proof}
+For instance the conclusion persists under sufficiently small
+invariant $C^2$ perturbations among smooth maps into $\R^k$ if
+the given map into $\R^k$ satisfies Corollary~\ref{localmap}.
+A nonzero minor and strict definiteness both persist there.
 
 \subsection{Single characters}
 A nonconstant real character has maximal rank one. For a single
@@ -1766,6 +2075,113 @@ $2g+1$ geometric punctures including infinity, giving the stated
 constant by Corollary~\ref{curve}.
 \end{proof}
 
+\begin{corollary}[Joint families on the same line]\label{joint}
+In odd characteristic take a fixed number $a\ge1$ of pairwise
+distinct monic squarefree polynomials $f_i$ of degrees $2g_i$,
+$g_i\ge1$. Observe the preceding Jacobians at the \emph{same} $t$.
+Optionally include one normalized Kloosterman class of rank
+$n\ge2$ at $t$. Let $E$ be the union of the geometric root sets,
+adjoining zero if the Kloosterman class is included. Put
+$U=\mathbb A^1-E$ and $\beta=0$ without that class, $\beta=1/n$
+with it. For nonempty $U(\F_q)$ the joint law satisfies
+\eqref{moment} at $\alpha=1$ on the product of the indicated
+groups with
+\[
+ \eta=\frac{(|E|-1+\beta)\sqrt q}{\#U(\F_q)} .
+\]
+The reference law is product Haar. The genera may repeat and the
+polynomials may share roots.
+\end{corollary}
+\begin{proof}
+We first check nontrivial inertia at \emph{every} geometric root
+of $f_i$. Write $\mathcal V$ for the rank $2g$ Jacobian system
+on its own open line, $j$ for that inclusion into $\mathbb A^1$.
+By \cite[Lemma~10.1.13]{KS} the drop $d_x$ in the dimension of
+inertia invariants is at most one, and nontrivial local monodromy
+is a unipotent pseudoreflection. To exclude the trivial alternative,
+add the stalks of $j_*\mathcal V$ at the missing points to the
+compactly supported Euler characteristic on the open line.
+Tameness gives
+\[
+ \chi_c(\mathbb A^1_{\overline{\F}_q},j_*\mathcal V)
+ =2g(1-2g)+\sum_{x:f_i(x)=0}(2g-d_x)
+ =2g-\sum_x d_x\le0 .
+\]
+Indeed $H_c^0$ vanishes by lissity on the dense open and absence
+of punctual sections of $j_*\mathcal V$. The skyscraper quotient
+by $j_!\mathcal V$ does not affect $H_c^2$, which vanishes by
+geometric monodromy. Thus all $2g$ drops equal one.
+
+On restriction to $U$ each geometric projection is still dense,
+since a connected finite etale cover stays connected on removing
+finitely many points from a smooth connected curve. In characteristic
+zero the Lie algebra of the joint Zariski closure therefore projects
+onto each simple Lie algebra. For two Jacobian systems a root in
+the symmetric difference gives nontrivial unipotent inertia in
+one and trivial inertia in the other. For a Jacobian paired with
+the Kloosterman system use any nonzero root. In either pair the
+Zariski closure of the powers of this element contains the line
+$(I+zN,I)$ up to permutation, since $N\ne0$ and $N^2=0$.
+Hence the pair Lie algebra contains a nonzero ideal on one side,
+so is the full pair by simplicity and surjectivity.
+
+For completeness, induct on the number of factors. The kernel
+of projection to the first factors is an ideal in the last simple
+factor. If zero, the algebra is the graph of a surjection from
+the preceding direct sum. Its summand images are commuting ideals,
+so exactly one maps onto the last factor, contradicting fullness
+of that pair. This proves equality of Lie algebras, hence of
+groups since the product is connected.
+
+The arithmetic containment and purity hold factorwise.
+The direct sum is faithful and tame away from infinity. There the
+optional summand is totally wild with Swan one
+\cite[Section~11.0.2]{Ka}. Each positive break contributes a
+positive integer to the Swan conductor by \cite[Section~1.9]{Ka},
+so its only break is $1/n$. Now apply Corollary~\ref{curve}
+with $|E|+1$ punctures.
+\end{proof}
+
+\begin{corollary}[Partial Frobenius coefficients]\label{partial}
+For the Jacobians of Corollary~\ref{joint} select in factor $i$
+the first $1\le k_i\le g_i$ nonconstant coefficients of
+$\det(I-z\theta_{i,t})$ in increasing degree. If the Kloosterman
+factor is present, include its defining trace. Set
+\[
+ D=\sum_i g_i(2g_i+1)+D_0,\qquad k=\sum_i k_i+k_0,
+\]
+where $(D_0,k_0)$ is $(0,0)$ in its absence, $(n(n+1)/2,1)$
+for even $n$ and $(n^2-1,2)$ for odd $n$. For fixed degrees the
+distance of this vector law to its product Haar image satisfies
+uniformly in the polynomials
+\[
+ W_p\ll_p
+ \begin{cases}
+ q^{-1/D}&p<D,\\
+ q^{-1/D}(\log q)^{1/D}&p=D,\\
+ q^{-(1+k/p)/(D+k)}&p>D.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+In genus $g$ the polynomial is
+$\prod_{j=1}^g(1-u_j z+z^2)$ with $u_j=2\cos\theta_j$.
+The coefficient of $z^l$, $l\le g$, is $(-1)^l e_l(u)$ plus
+a linear combination of lower elementary symmetric functions,
+by choosing the quadratic factors first. The full Jacobian in
+the $u_j$ is therefore a signed Vandermonde, invertible at
+distinct interior values. The first $k_i$ rows have rank $k_i$.
+These signed exterior-power characters include the defining trace
+up to sign. The product observation thus has faithful underlying
+family and rank $k$ by the independent torus coordinates.
+Use Theorem~\ref{images} and $\#U(\F_q)=q-O(1)$.
+\end{proof}
+For genera two and three without a Kloosterman factor, $D=31$.
+Corollary~\ref{partial} gives $W_\infty\ll q^{-1/33}$ for the
+trace pair and $W_\infty\ll q^{-1/36}$ for all five coefficients.
+With identical input polynomials the repeated classes would lie
+on the diagonal, which explains the distinctness assumption.
+
 \begin{corollary}[Abelian surfaces]
 For the preceding genus-two Jacobians, $K=\Sp(4)$ and $D=10$.
 Uniformly in the allowed quartic, the orbital upper bounds are
@@ -1787,8 +2203,8 @@ Apply Theorems~\ref{orb} and~\ref{images} with image ranks one and two.
 \end{proof}
 
 \begin{corollary}
-For a fixed object with nontrivial compact connected semisimple
-Sato--Tate group $K$, suppose its good-prime law through $X$ satisfies
+Let $\lambda_X$ be any class law on a fixed compact connected
+semisimple group for which
 $|\lambda_X\chi_\omega|\le C d_\omega X^{-1/2}\log^a(2XF)$ for
 all nontrivial weights with the same $C$, $a\ge0$.
 The distance upper bounds at $\alpha=1$ hold with
@@ -1800,8 +2216,8 @@ $\log(2XF)\le3\log(2X)+\log^+u$. The multiplier bound
 $C_N(1+u)^{-N}$ absorbs the excess logarithm, giving
 \eqref{moment} for the smoothed law only.
 The additional orbital or fixed Lipschitz image cost is $O(X^{-2})$.
-The implication assumes the stated uniform estimates.
-We make no inference from GRH alone.
+This deterministic smoothing implication makes no assertion
+that a good-prime law satisfies the input estimate.
 \end{proof}
 
 \clearpage
@@ -1823,12 +2239,22 @@ $10^{-11}$. The phase test uses $2^{15}$ midpoints for the integral
 of $\cos(Rx^2)$ on $[0,1]$ at $R=2^3,\ldots,2^9$, checking that
 the result times $\sqrt R$ lies between $0.3$ and $1$.
 
-Additional tests compare geometric sums with the continuous tail
-integral across the transition, check a two-component determinant
-quotient and induced dihedral matrices, and measure local Weyl mass
-powers in types $A_1^2,A_2,C_2,G_2$. They test differential ranks,
-the genus-two exponents and small prime-field trace sums. The tests use no monodromy inference or simulation of the
-Gram--Schmidt walk.
+On the same sine grid, the $\SU(2)$ examples with $R=4,16$ and
+$d=R+1$ saturate \eqref{dyadic} to relative tolerance $10^{-12}$
+while violating \eqref{op} at $\alpha=1$. Additional tests compare
+geometric sums with the continuous tail integral in 115 cases,
+check a two-component determinant quotient and induced dihedral
+matrices, and measure local Weyl mass powers in types
+$A_1^2,A_2,C_2,G_2$. Exact arithmetic checks the critical sums
+and moving cell counts. For three initial assignments of fractions
+to five sites the program enumerates all 92 terminal paths of the
+walk, checking the means, phase norms and orthogonality.
+
+The program compares symplectic coefficient minors with Vandermonde
+products through genus eight. It also checks joint exponents and
+prime-field trace sums, including Jacobian examples with shared
+roots and repeated genera over $\F_{11},\F_{13},\F_{17}$.
+The monodromy arguments in Section~9 are independent of these tests.
 
 Here are selected exact exponents of $\eta$ from the rational tests.
 The first three columns of powers concern the standard trace and
@@ -1839,6 +2265,7 @@ the last column concerns separating characters.
  \SU(2)&3&2/3&7/12&1/2&1/2\\
  \SU(3)&8&1/4&9/40&1/5&1/5\\
  \Sp(4)&10&1/5&21/110&2/11&1/6\\
+ \Sp(6)&21&2/21&43/462&1/11&1/12\\
  \SO(4)&6&1/3&13/42&2/7&1/4\\
  G_2&14&1/7&29/210&2/15&1/8
 \end{array}

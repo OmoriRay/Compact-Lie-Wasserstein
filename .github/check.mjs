@@ -5,12 +5,14 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '1.1.1';
-const date = '2026-12-27';
+const version = '2.0.0';
+const date = '2026-12-28';
+const longDate = new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const release = longDate + ' (v' + version + ')';
 const author = 'omoriray';
 const unfinished = /\b(?:draft|pending|placeholder)\b|to be confirmed|before submission|human sign-off/i;
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
-const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|destination with the same identifier|^!|\berror:/im;
+const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|Missing character:|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|destination with the same identifier|^!|\berror:/im;
 
 function inspect(path) {
   if (statSync(path).isDirectory()) {
@@ -23,14 +25,14 @@ function inspect(path) {
   assert.equal(bad, -1, path + ' invalid text byte at ' + bad);
   if (path.endsWith('.log')) assert.doesNotMatch(read(path), problems, path);
 }
-for (const path of ['paper', 'scripts', 'README.md', 'CITATION.cff', '.zenodo.json', '.github']) {
+for (const path of ['paper', 'scripts', 'README.md', 'CITATION.cff', '.zenodo.json', '.github', '.gitignore']) {
   inspect(path);
 }
 
 const main = read('paper/main.tex');
 const submission = read('paper/tlms-submission.tex');
 assert.ok(submission === main, 'Manuscripts must be identical');
-assert.ok(main.includes('\\date{December 27, 2026 (v' + version + ')}'));
+assert.ok(main.includes('\\date{' + release + '}'));
 assert.ok(main.includes('hypertexnames=false'));
 
 function keys(source, pattern) {
@@ -44,11 +46,12 @@ for (const source of [main, submission]) {
   const refs = keys(tex, /\\(?:eqref|ref|pageref|autoref|cref|Cref)\*?\{([^}]+)\}/g);
   assert.equal(new Set(labels).size, labels.length, 'Duplicate label');
   assert.equal(new Set(bib).size, bib.length, 'Duplicate bibliography key');
-  for (const key of ['Bo20', 'Bo21', 'BC', 'KU', 'Ra', 'MST', 'Ka', 'KS', 'KM']) {
+  for (const key of ['BDGL', 'Bo20', 'Bo21', 'BC', 'KU', 'Ra', 'MST', 'Ka', 'KS', 'KM']) {
     assert.ok(bib.includes(key), 'Missing reference ' + key);
   }
   for (const label of labels) assert.ok(refs.includes(label), 'Unused label ' + label);
-  for (const key of ['profile', 'op', 'components', 'images']) assert.ok(labels.includes(key));
+  for (const key of ['orb', 'profile', 'small', 'op', 'dyadic', 'cross', 'components', 'sample',
+    'walk', 'images', 'localmap', 'joint', 'partial']) assert.ok(labels.includes(key), 'Missing label ' + key);
   assert.ok(tex.includes('arXiv:2510.21380') && tex.includes('arXiv:2505.22059v2'));
   assert.ok(tex.includes('arXiv:2610.16169v2') && tex.includes('Theorem~11.4'));
   const disclosure = tex.indexOf('\\subsection{Methodology and AI Assistance Disclosure}');
@@ -74,7 +77,7 @@ for (const source of [main, submission]) {
 // Compare the printed rational exponents by cross multiplication.
 for (const [group, D, rank, k] of [
   ['\\SU(2)', 3, 1, 1], ['\\SU(3)', 8, 2, 2], ['\\Sp(4)', 10, 2, 1],
-  ['\\SO(4)', 6, 2, 1], ['G_2', 14, 2, 1],
+  ['\\Sp(6)', 21, 3, 1], ['\\SO(4)', 6, 2, 1], ['G_2', 14, 2, 1],
 ]) {
   const rows = main.split(/\r?\n/).map(s => s.trim()).filter(s => s.startsWith(group + '&'));
   assert.equal(rows.length, 1, 'Missing or repeated appendix row ' + group);
@@ -90,18 +93,24 @@ for (const [group, D, rank, k] of [
   });
 }
 const metadata = JSON.parse(read('.zenodo.json'));
+assert.equal(main.match(/\\title(?:\[[^\]]*\])?\{([^}]+)\}/)?.[1], metadata.title);
+assert.ok(main.includes('pdftitle={' + metadata.title + '}'));
 assert.equal(metadata.version, version);
 assert.equal(metadata.publication_date, date);
 assert.deepEqual(metadata.creators, [{ name: author }]);
 const cff = read('CITATION.cff');
 assert.ok(cff.includes('version: ' + version) && cff.includes('date-released: ' + date));
-assert.ok(cff.includes('title: "' + metadata.title + '"'));
+assert.deepEqual(cff.match(/^ *title: .*$/gm), ['title: "' + metadata.title + '"', '  title: "' + metadata.title + '"']);
 assert.deepEqual(cff.match(/^ *- .*$/gm), ['  - name: ' + author, '    - name: ' + author]);
-assert.ok(cff.includes('Preprint v' + version + ','));
-assert.ok(read('README.md').startsWith('# Compact-Lie-Wasserstein v' + version + '\n\n**' +
+assert.ok(cff.includes('Preprint v' + version + ', ' + longDate + '.'));
+const readme = read('README.md');
+assert.ok(readme.startsWith('# Compact-Lie-Wasserstein v' + version + '\n\n**' +
   metadata.title + '**\n\n' + author + ' | ' + date));
-assert.ok(read('.github/workflows/ci.yml').startsWith('# v' + version + ' | ' + date + ' | ' + author + '\n'));
-for (const text of [metadata.description, cff, read('README.md')]) {
+assert.ok(readme.includes(release));
+for (const path of ['.github/workflows/ci.yml', '.gitignore']) {
+  assert.ok(read(path).startsWith('# v' + version + ' | ' + date + ' | ' + author + '\n'), path);
+}
+for (const text of [metadata.description, cff, readme]) {
   assert.doesNotMatch(text.replace(/\s+/g, ' '), unfinished);
 }
 execFileSync('python', ['-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
