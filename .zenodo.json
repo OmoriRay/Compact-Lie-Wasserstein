@@ -1,0 +1,19 @@
+{
+  "title": "Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.1.1",
+  "publication_date": "2026-12-27",
+  "creators": [
+    {
+      "name": "omoriray"
+    }
+  ],
+  "description": "Sharp displacement tails and Wasserstein rates under character and Fourier operator bounds. We treat finite extensions, optimal equal-weight sample size and joint characters, with applications to hyper-Kloosterman sums and hyperelliptic Jacobians. omoriray is the sole responsible author. Section 1.2 discloses assistance from OpenAI and Gemini with mathematical research, drafting, internal adversarial auditing, and computational verification.",
+  "keywords": [
+    "Wasserstein distance",
+    "compact Lie groups",
+    "Sato-Tate law",
+    "Kloosterman sums"
+  ]
+}

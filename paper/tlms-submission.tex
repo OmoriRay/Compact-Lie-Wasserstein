@@ -1,0 +1,1941 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups},
+pdfauthor={omoriray}}
+\setlength{\emergencystretch}{2em}
+\setlength{\textwidth}{5.85in}
+\setlength{\textheight}{8.65in}
+\calclayout
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{USp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Character moments and transport]{Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups}
+\author{omoriray}
+\date{December 27, 2026 (v1.1.1)}
+\subjclass[2020]{Primary 60B15; Secondary 22E45, 49Q22, 11T23}
+\keywords{Wasserstein distance, characters, Kloosterman sums, Sato--Tate law}
+\begin{document}
+\begin{abstract}
+We determine the worst Wasserstein distance to Haar measure under
+dimension-weighted character bounds on compact connected semisimple
+groups. Above spectral dimension two, one smooth law forces a sharp
+displacement tail at every relevant scale for every coupling.
+Fourier operator bounds give the same rates without centrality.
+For finite extensions we quantify the cost of unequal component masses.
+For normalized characters the critical order is the group dimension,
+and reciprocal tolerance is the sharp sample size even on products.
+For joint characters we identify the effective dimension and differential
+rank governing transport. Applications include hyper-Kloosterman sums
+and hyperelliptic Jacobians.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction and results}
+Let $K$ be a nontrivial compact connected semisimple Lie group with a
+fixed bi-invariant Riemannian metric. Write $K^\sharp$ for the set of
+conjugacy classes, with distance the minimum group distance between
+representatives. Write $\mu$ for projected Haar probability, $r$ for
+rank, $m$ for the number of positive roots and $D=r+2m$ for dimension.
+Throughout, $1\le p\le\infty$. For a fixed observation and sufficiently small $\eta$, one
+example realizes the simultaneous lower bounds independently of
+$p$, though comparison constants may depend on $p$.
+For $\alpha\ge0$ and $0<\eta<1$ consider the probabilities satisfying
+\begin{equation}\label{moment}
+ |\lambda(\overline{\chi_\omega})|\le\eta d_\omega^\alpha
+ \qquad(\omega\ne0),
+\end{equation}
+where $\chi_\omega$ ranges over irreducible characters of dimension
+$d_\omega$. Let $F_p$ be the supremum of $W_p(\lambda,\mu)$ over this
+class. For finite $p$ we take the infimum of the $L^p$ norm of distance
+over all couplings \cite{Vi}. At $p=\infty$ we use the infimum of
+the essential supremum of distance.
+For a map $T$, $F_p^T$ uses the two image laws with Euclidean distance
+and a fresh infimum over their couplings.
+
+Our first question concerns the tail of the distance $Z$ in a coupling.
+Sorting on an interval gives a common optimizer for all orders. On a
+group we instead join a Poisson flow to a flow through decreasing
+smoothing radii. For the converse, the location of an oscillating
+block will depend on its wavelength, so that a single law tests the
+whole range of displacements.
+
+Set
+\[
+ s=r+2m\alpha,\quad B=(D+s)/2,\quad H=\eta^{1/B},
+ \quad L=\log(2/\eta),\quad 1/\infty=0 .
+\]
+All comparisons are as $\eta\downarrow0$, with constants allowed to
+depend on the group, metric, fixed order, exponent and fixed map.
+\begin{theorem}\label{orb}
+The following entries give $F_p$ up to constant factors. In the last
+row $r=1$, $D=3$ and $p_*=D/(B-1)>2$.
+\[
+\begin{array}{c|c|c|c}
+ &p<p_c&p=p_c&p>p_c\\ \hline
+ s>2,\ p_c=s&\eta^{2/s}&\eta^{2/s}L^{1/s}&H^{1+D/p}\\
+ s=2,\ p_c=2&\eta\sqrt L&\eta\sqrt L&H^{1+D/p}\\
+ s<2,\ p_c=p_*&\eta&\eta L^{1/p_*}&H^{1+D/p}
+\end{array}
+\]
+The lower bounds hold simultaneously for a smooth central density
+between $1/2$ and $3/2$.
+\end{theorem}
+Write $R_p(\eta)$ for the corresponding entry. There is a stronger
+statement in the first row.
+\begin{proposition}[Displacement profile]\label{profile}
+Let $s>2$ and $h_0=\eta^{2/s}$. Every admissible law admits a coupling
+with $Z\le CH$ and $\Pr(Z>a)\le C\min(1,\eta^2 a^{-s})$ for all $a>0$.
+For one smooth central density in $[1/2,3/2]$ every coupling satisfies
+\[
+ \Pr(Z>ca)\ge c'\eta^2a^{-s}\qquad(h_0\le a\le H).
+\]
+Uniformly for $|p-s|\le\delta$ with $0<\delta<s-1$ fixed,
+\[
+ F_p^p\asymp\eta^2
+ \begin{cases}
+ (H^{p-s}-h_0^{p-s})/(p-s)&p\ne s,\\
+ \log(H/h_0)&p=s .
+ \end{cases}
+\]
+\end{proposition}
+The two powers compete when $|p-s|\log(H/h_0)$ is of order one.
+Since $\log(H/h_0)=2D\log(1/\eta)/(s(D+s))$, for $\alpha=1$ the
+transition has width $\asymp1/\log(1/\eta)$ about $D$. This describes
+orders of magnitude without identifying a leading constant.
+
+Theorem~\ref{orb} and Proposition~\ref{profile} also hold on the
+group for arbitrary laws with the Fourier operator bound
+\eqref{op}. For a finite extension with identity component $K$,
+equal component masses preserve the rates. Unrestricted masses add
+a competing term $\eta^{1/p}$, including a constant at infinity
+(Proposition~\ref{components}).
+
+\begin{theorem}\label{sample}
+At $\alpha=1$, the least possible size of an equal-weight sample
+satisfying \eqref{moment} is $\asymp_K\eta^{-1}$. For every integer
+$N\ge C_K/\eta$ one such sample realizes all the lower bounds of
+Theorem~\ref{orb} for fixed orders simultaneously. Samples count
+classes with repetition. At $\alpha=0$ even arbitrary positive weights
+on finite support are impossible.
+\end{theorem}
+The product construction uses the Gram--Schmidt walk \cite{BDGL}.
+Theorems~\ref{orb} and~\ref{images} are independent of this input.
+
+\begin{theorem}\label{images}
+Let $\alpha=1$, so $s=B=D$. For any smooth invariant map to $\R^b$,
+put $k=\max_x\operatorname{rank}dT_x$ on the maximal torus. For $D<p\le\infty$,
+\[
+ F_p^T\ll Q_k,\qquad Q_k=\eta^{2(1+k/p)/(D+k)}.
+\]
+For the following observations the sharp orders above $D$ are
+\[
+\begin{array}{l|c}
+ \text{observation}&\text{order}\\ \hline
+ \text{orbital metric}&\eta^{1/D+1/p}\\
+ \text{finite separating character coordinates}&Q_r\\
+ \SU(n),\ n\ge3,\ \text{standard complex trace}&Q_2\\
+ \SU(2),\ \Sp(2g)\ (g\ge1),\ \SO(n)\ (n\ge3),\ \text{defining trace}&Q_1
+\end{array}
+\]
+The last two rows use the defining representations, with real
+trace in the last row.
+For every row the orders below and at $D$ are respectively
+$\eta^{2/D}$ and $\eta^{2/D}L^{1/D}$.
+
+More generally let $T$ collect the full characters of any finite
+family of finite-dimensional unitary representations $\rho_i$, taking
+real and imaginary parts. Put $G=K/\bigcap_i\ker\rho_i$, $D'=\dim G$
+and $k'=\max_x\operatorname{rank}dT_x$ on a maximal torus of $G$.
+If $D'=0$ the distance vanishes. Otherwise
+\[
+ F_p^T\asymp
+ \begin{cases}
+ \eta^{2/D'}&p<D',\\
+ \eta^{2/D'}L^{1/D'}&p=D',\\
+ \eta^{2(1+k'/p)/(D'+k')}&p>D'.
+ \end{cases}
+\]
+The lower bounds hold simultaneously in $p$ for each fixed family.
+A single nonconstant real-valued character has $k'=1$, and every
+non-real-valued character has $k'=2$.
+\end{theorem}
+For instance the trace of the first factor of $\SU(2)^2$ has
+worst $W_\infty\asymp\eta^{1/2}$ since $D'=3$. The compact $G_2$
+has dimension 14 and its faithful real seven-dimensional representation
+gives $W_\infty\asymp\eta^{2/15}$. The lower bounds require the
+specified observations. A constant smooth map has zero cost.
+
+\subsection{Comparison with previous estimates}
+Borda's compact group estimate \cite[Theorem~1]{Bo20} at order one
+and compact manifold estimate \cite[Theorem~5]{Bo21} at order two
+already yield the respective upper bounds. Borda and Cuenin
+\cite[Section~2.2, Theorems~4 and~5]{BC} give cutoff and heat
+inequalities on compact connected Lie groups for $1\le p<\infty$.
+Take normalized Haar as the first measure (lower density one),
+$q_0=\min(2,p')$, $1/p+1/p'=1$. For the central lift the Fourier
+difference at a nontrivial weight has Hilbert--Schmidt norm
+$|\lambda(\overline{\chi_\omega})|/\sqrt{d_\omega}$. With $F$
+the shifted frequency of Section~2, Theorem~4 thus gives
+\[
+ F_p\ll_p R^{-1}+\eta
+ \left(\sum_{\substack{\omega\ne0\\ F\ll R}}
+ d_\omega^{2+(\alpha-1)q_0} F^{-q_0}\right)^{1/q_0}.
+\]
+Theorem~5 with time $R^{-2}$ and ball lower bound zero gives the
+heat-weighted counterpart. For $p\le2$, \eqref{shell} recovers the
+upper bounds including $\eta\sqrt L$ at $s=2$. For $\alpha=1$ and
+$2<p<\infty$ the sum is of order $R^{D-q_0}$, so balancing gives
+$R=\eta^{-q_0/D}$ and the bound $\eta^{1/[D(1-1/p)]}$.
+This direct substitution gives a weaker bound
+than $\eta^{2/D}$ for $2<p<D$, $\eta^{2/D}L^{1/D}$ at $D$ and
+$\eta^{1/D+1/p}$ above $D$. For example at $D=p=3$ it gives
+$\eta^{1/2}$ in place of $\eta^{2/3}L^{1/3}$.
+Their separate torus endpoint result does not extend the scope
+of these two finite-order theorems.
+
+Kowalski and Untrau \cite[Section~4, Theorems~4.1 and~4.4, (15)--(16)]{KU}
+apply order-one smoothing to curve families with bounded complexity
+and common connected arithmetic and geometric monodromy. They obtain
+$W_1\ll q^{-1/D}$ for both the central group law and its trace,
+including the hyper-Kloosterman application in their Example~4.5(1).
+For even $n$ we use $\dim\Sp(n)=n(n+1)/2$, correcting the sign in
+that example. Section~9 gives explicit tolerances and higher-order
+image and orbital estimates.
+
+For $\SU(2)$ the orbital metric is angular up to scale, and the
+trace is $2\cos\theta$. Rahimi \cite[Theorems~B and~C]{Ra}
+gives all the trace upper bounds. His empirical examples force
+$\eta^{2/3}$ at order one and $\eta^{1/2+1/(2p)}$ for $p\ge2$,
+respectively. By monotonicity these match the trace bounds except
+for the logarithm at three. For angles
+his upper bounds match through order two and above six, with
+$\eta^{5/12+1/(2p)}L^{(p-2)/(4p)}$ for $2\le p\le6$. His angular
+lower bound is $\gg_p\eta^{1/3+1/p}$, and the trace $W_1$ example
+also forces angular cost $\gg\eta^{2/3}$. These examples allow
+$N\ge42\eta^{-2}$ for small $\eta$. The angular powers and the two
+critical logarithms asked about in \cite[Section~9, Question~(3)]{Ra}
+are covered by \cite[Theorem~B]{MST}, with a sufficient empirical
+threshold $C\eta^{-1}L$ for the critical bounds. Theorem~\ref{sample}
+removes that loss for orbital costs and treats all fixed orders
+simultaneously on arbitrary semisimple products.
+
+\subsection{Methodology and AI Assistance Disclosure}
+omoriray is the sole author and takes full responsibility for this paper.
+OpenAI and Gemini assisted with mathematical research, drafting,
+internal adversarial auditing, and computational verification.
+The accompanying repository includes a standalone Python verification
+program and an automated Node.js consistency checker. The appendix
+describes the scope of the finite checks. No proof assistant was used.
+
+\section{Geometry and spectral estimates}
+We recall the structural inputs from compact Lie theory \cite{BtD}.
+Conjugacy identifies $K^\sharp$ with the maximal torus modulo its
+Weyl group $W$, isometrically for the quotient metric. Indeed a
+shortest geodesic joining two orbits is normal to the first orbit.
+In left coordinates its initial velocity is fixed by the adjoint
+action of the starting point, by orthogonality to the image of
+$\mathrm{Ad}(x)-1$. The velocity belongs to a maximal torus of the
+identity centralizer, which contains $x$ since $x$ lies in a torus
+and is central in its own centralizer. Thus the whole segment
+lies in a common torus. The reverse distance inequality follows by
+restriction. An orbital law lifts to a central law by averaging each
+orbit. We use the same letter for the lift, writing $dx$ for Haar
+on the group. Projection decreases all costs.
+
+The simply connected cover is a product of simple groups with finite
+central kernel. Uniform lifting over that kernel kills all irreducibles
+nontrivial on it by Schur's lemma. The others descend unchanged.
+On the cover we may use a product of closed Weyl alcoves. Regularity
+means no vanishing root factor. For a single chart downstairs we also
+avoid nontrivial Weyl stabilizers and extra central identifications
+by choosing a generic point off finitely many proper affine sets.
+For example a half-turn in $\SO(3)$ is regular but fixed by inversion.
+
+Use metric angular coordinates on the Lie algebra of the torus,
+$\rho$ the half-sum of positive roots, $\nu=\omega+\rho$,
+$F=\max(1,|\omega+\rho|)$, and
+\[
+ J(x)=\prod_{\beta>0}2\sin(\beta(x)/2),\quad
+ P(\xi)=\prod_{\beta>0}\langle\xi,\beta^\vee\rangle,\quad
+ A_\nu(x)=\sum_{w\in W}\det(w)e^{i\langle w\nu,x\rangle}.
+\]
+Locally, with constant measure normalizations understood,
+\[
+ d\mu=c_K J^2\,dx_{\mathfrak t},\quad
+ i^mJ\chi_\omega=A_\nu,\quad d_\omega=P(\nu)/P(\rho),\quad
+ -\Delta\chi_\omega=\Lambda_\omega\chi_\omega,\quad
+ \Lambda_\omega=|\nu|^2-|\rho|^2.
+\]
+These are Weyl integration, the denominator, character and dimension
+formulas and the Casimir identity. For nonzero weights $\Lambda_\omega
+\asymp F^2$. For $b\ge0$ and large dyadic $R$,
+\begin{equation}\label{shell}
+ \sum_{F\sim R}d_\omega^b\asymp R^{r+mb},\qquad
+ \sum_{0<|\omega|\le R}\frac{d_\omega^{2\alpha}}{\Lambda_\omega}
+ \asymp\begin{cases}R^{s-2}&s>2,\\ \log R&s=2,\\1&s<2.\end{cases}
+\end{equation}
+Indeed the allowed lattice has finite index. An interior subcone
+contains $\asymp R^r$ points in the annulus by fundamental cell
+comparison, each with dimension $\asymp R^m$. Everywhere the upper
+bound $O(R^m)$ suffices. Summing dyadic shells proves the second
+estimate and gives tail $\asymp R^{s-2}$ when $s<2$.
+
+Let $\kappa_t$ be the law of $\exp(tX)$ for a smooth radial probability
+in the open unit ball of the Lie algebra. Below the injectivity radius
+its density $k_t$ is a rescaled bump divided by a smooth nonvanishing
+Jacobian, so $\norm{\Delta^j k_t}_1\ll_j t^{-2j}$. The scalar multiplier
+$a_\omega(t)=\kappa_t(\overline{\chi_\omega})/d_\omega$ is bounded by
+one and, by integration by parts, by $C_N(1+tF)^{-N}$ on nontrivial
+weights. With $c_\omega=\lambda(\overline{\chi_\omega})$ and
+$g_t\,dx=\lambda*\kappa_t$, Peter--Weyl orthogonality gives
+\begin{equation}\label{energy}
+ g_t-1=\sum_{\omega\ne0}c_\omega a_\omega(t)\chi_\omega,\qquad
+ \norm{\nabla(-\Delta)^{-1}(g_t-1)}_2^2
+ =\sum_{\omega\ne0}\frac{|c_\omega a_\omega(t)|^2}{\Lambda_\omega}.
+\end{equation}
+The central Fourier matrix is $(c_\omega/d_\omega)I$, so the two
+dimension factors from Plancherel and the matrix trace cancel.
+For an orthonormal frame the sum of $d\pi(E_i)^*d\pi(E_i)$ is
+$\Lambda_\omega I$. Each derivative therefore costs $O(F)$ and
+all differentiated expansions converge absolutely.
+
+\subsection{Operator moments}
+For a group probability, without any invariance requirement, suppose
+\begin{equation}\label{op}
+ M_\pi=\int\pi(x)^*\,d\lambda(x),\qquad
+ \norm{M_\pi}_{\rm op}\le\eta d_\pi^{\alpha-1}\quad(\pi\ne1).
+\end{equation}
+For central laws this is exactly \eqref{moment}. At $\alpha=1$ it
+bounds the convolution norm on mean-zero $L^2$ by Peter--Weyl.
+Traces alone need not bound that norm for arbitrary laws.
+For either order of multiplication and $d=d_\pi$,
+\[
+ d\norm{A M_\pi}_{\rm HS}^2\le\eta^2 d^{2\alpha}\norm A_{\rm op}^2,
+ \qquad d|\operatorname{Tr}(M_\pi\pi(x))|\le\eta d^{1+\alpha}.
+\]
+Indeed the squared Hilbert--Schmidt norm is at most $d$ times
+the squared operator norm. Thus in \eqref{energy} use
+$d\operatorname{Tr}(M_\pi\pi(x))$ instead of $c_\omega\chi_\omega$
+and $d\norm{M_\pi}_{\rm HS}^2$ instead of $|c_\omega|^2$.
+Derivatives have the same cost by the Casimir calculation.
+All the upper estimates below in Section~3 therefore apply on the
+group itself, projecting only when desired. Conversely the central
+lifts of all class examples satisfy \eqref{op}, and projecting any
+coupling can only decrease displacement. This proves the group
+versions once the orbital estimates are established.
+
+\section{A common coupling}
+For a smooth probability density $g$ set $U=\nabla(-\Delta)^{-1}(g-1)$.
+The density $\rho_z=1-z+zg$ and velocity $U/\rho_z$ solve the
+continuity equation. Up to each $z<1$ the smooth flow pushes Haar
+to $\rho_z\,dx$, since the density times the flow Jacobian is constant
+along trajectories. Minkowski's inequality on the starting law gives
+an $L^2$ length bound $\int_0^1(1-z)^{-1/2}\norm U_2\,dz=2\norm U_2$.
+Endpoint couplings have weak limits by compactness. This is the
+negative Sobolev comparison of \cite[Theorem~2.1]{Pe} in the form needed here.
+If $g\ge1/2$, the same paths have $L^p$ length at most $2\norm U_p$
+for every order.
+
+Take $t_0=C_0H$ and $g=g_{t_0}$. By \eqref{shell}--\eqref{energy}
+and $|\nabla\chi_\omega|\ll Fd_\omega$, the shell components satisfy
+\begin{align}
+ \norm{g_t-1}_\infty&\ll\eta t^{-B},\nonumber\\
+ \norm{U_R}_2&\ll_N\eta R^{s/2-1}(1+t_0R)^{-N},\label{vel}\\
+ \norm{U_R}_\infty&\ll_N\eta R^{B-1}(1+t_0R)^{-N}.\nonumber
+\end{align}
+Choose $C_0$ large. Then $g\ge1/2$ and $\norm U_\infty\ll H$
+since $B>1$. For $s\le2$ the low orders already follow by coupling
+to $g_\eta$ at cost at most $\eta$ and applying \eqref{energy}
+and the quadratic comparison. The spectral sums truncate at
+$1/\eta$ up to constants by rapid decay.
+
+\subsection{The radius as time}
+Temporarily mix $\lambda$ with $\epsilon$ Haar, retaining the moment
+bound. In left coordinates put
+$k_{t,i}(\exp Y)=(Y_i/t)k_t(\exp Y)$ on the chart and zero outside.
+Differentiating tests along $y\exp(tX)$ gives flux $J_{t,i}=
+\lambda*k_{t,i}$ with
+\[
+ \partial_tg_t+\mathrm{div}\,J_t=0,\qquad |J_t|\le g_t,\qquad
+ \int k_{t,i}\,dx=0 .
+\]
+This vector flux is distinct from the Weyl denominator. Its kernels
+satisfy the same Laplacian bounds, hence their Fourier operator norms
+decay as $O_N((1+tF)^{-N})$ by unitarity. The preceding matrix estimate, applied to the flux
+multipliers and the scalar smoothing multiplier, gives
+$\norm{J_t}_2^2+\norm{g_t-1}_2^2\ll\eta^2t^{-s}$.
+On $g_t\ge1/2$ use $|J_t|^2/g_t\le2|J_t|^2$, elsewhere use
+$|J_t|^2/g_t\le g_t\le2(1-g_t)^2$. Consequently
+\[
+ \norm{J_t/g_t}_{L^2(g_t dx)}\ll\min(1,\eta t^{-s/2}),\qquad
+ \norm{J_t/g_t}_\infty\le1.
+\]
+After the first flow run this velocity backwards from $t_0$.
+It is smooth on compact positive time intervals since $g_t\ge\epsilon$.
+The intermediate law is $g_t\,dx$ and paths have limits at zero
+by the speed bound. Their terminal law is the mixed law by weak
+convergence of the kernels. Take a weak subsequential limit of
+endpoint couplings as $\epsilon\to0$ and project if needed. Continuous costs
+pass to the limit, and for open superlevel sets $G$ we have
+$\gamma(G)\le\liminf\gamma_n(G)$. No simultaneous optimality is needed.
+
+\subsection{Integrating the displacement}
+For $s>2$ the length up to radius $a\le t_0$ has $L^2$ norm
+on the starting law at most
+\[
+ C\eta H^{1-s/2}+C\int_a^{t_0}\eta t^{-s/2}\,dt
+ \ll\eta a^{1-s/2}.
+\]
+The remainder is at most $a$. The same endpoint distance $Z$ therefore
+satisfies $Z\ll H$ and $\Pr(Z>2a)\ll\min(1,\eta^2a^{-s})$.
+For $a>t_0$ use the first length alone and $a\ll H$ whenever the
+event is nonempty. Hence for $h_0=\eta^{2/s}$,
+\[
+ \E Z^p\ll_p h_0^p+\eta^2\int_{h_0}^{CH}a^{p-s-1}\,da .
+\]
+Since $\eta^2=H^{D+s}$ this gives all three entries.
+
+For $s\le2$ and finite $p>2$, interpolation on the second path
+bounds its length by \[ C\int_0^{t_0}\eta^{2/p}t^{-s/p}\,dt
+\ll_p H^{1+D/p}. \] On the first path \eqref{vel} gives shell bounds
+$C_N\eta R^{B-1-D/p}(1+t_0R)^{-N}$. Their sum is
+$O_p(\max(\eta,H^{1+D/p}))$ unless $p=p_*$ and $s<2$.
+There, for $C\eta<v\ll H$, split at
+$M=c(v/\eta)^{1/(B-1)}$. Small $c$ bounds the low part by $v/2$.
+The rest has norm $\ll\eta M^{s/2-1}$ in $L^2$, giving
+\[
+ dx\{|U|>v\}\ll(\eta/v)^2 M^{s-2}\ll(\eta/v)^{p_*}.
+\]
+Integration up to $CH$ gives $\norm U_{p_*}\ll\eta L^{1/p_*}$.
+The uniform path bound handles infinity in every case.
+
+\section{Sharp orbital examples}
+\subsection{A multiplier adapted to all root walls}
+In a free box choose the sign of $J$ positive. Use orthonormal
+coordinates, a nonzero real $\phi\in C_c^\infty((0,1)^r)$ and an
+integer $k>\alpha$. In a cell of side $h$ and corner $a$ use
+\[
+ b_h=(\Delta+h^2|\rho|^2)\prod_{\beta>0}\partial_{\beta^\vee}^k\phi,
+ \qquad d\sigma_{a,h}=J(x)b_h((x-a)/h)\,dx_{\mathfrak t}.
+\]
+With positive exponential Fourier convention,
+\[
+ \widehat b_h(\xi)=(h^2|\rho|^2-|\xi|^2)(-i)^{mk}P(\xi)^k
+ \widehat\phi(\xi).
+\]
+In particular $b_0$ is nonzero by Fourier uniqueness and analyticity,
+and moments of total degree below $mk$ vanish. Each character integral
+is a signed sum up to phase of
+$h^r e^{i\langle w\nu,a\rangle}\widehat b_h(hw\nu)$.
+Every summand vanishes for the trivial weight. Since
+$|P(w\nu)|=P(\rho)d_\omega$ and $d_\omega\ll F^m$,
+\begin{equation}\label{mult}
+ |\widehat b_h(hw\nu)|\ll_N(h^m d_\omega)^\alpha E(hF),\qquad
+ E(z)=\begin{cases}z^{2+m(k-\alpha)}&z\le1,\\z^{-N}&z>1.\end{cases}
+\end{equation}
+Indeed only the remaining $k-\alpha$ powers need the crude dimension
+bound. The dyadic sum of $E$ is uniformly bounded, even near frequency
+walls.
+
+\begin{lemma}\label{tent}
+Suppose disjointly supported tests of bounded Lipschitz constant
+have integral gaps at least $c A_i h_i M_i$, with total marginal
+mass on each support at most $C M_i$. Then
+$W_p^p\gg_p\sum_i(A_i h_i)^p M_i$ for finite $p$ and
+$W_\infty\gg\sup_i A_i h_i$ for positive $M_i$.
+\end{lemma}
+\begin{proof}
+Restrict a coupling to pairs touching a support. Its restricted mass
+is at most $CM_i$, and the integral of distance there dominates the
+gap up to a constant. Apply H\"older or the supremum bound. Each
+pair is counted at most twice.
+\end{proof}
+Where $J\asymp j_i$, add $\pm c A_i j_i\,d\sigma_{a,h_i}$ with
+$0<A_i\le1$. For small fixed $c$ the relative density stays between
+$1/2$ and $3/2$. A ball where $b_0$ has fixed strict sign works for
+all small $h$. A distance tent of height comparable to $h_i$ in
+its scaled copy gives the lemma with $M_i=h_i^r j_i^2$.
+Smooth scaled bumps work as well. All boxes used below lie inside
+single charts with room for these tests. Their perturbations extend
+smoothly by conjugation and zero outside.
+
+\subsection{Regular blocks}
+For $s>2$ work where $J\asymp1$. Put
+\[
+ h_j=\eta^{2/(s+r)}2^{-j},\quad l_j=\lfloor j(s+r)/r\rfloor,
+ \quad n_j=2^{rl_j},\qquad j\ge0,
+\]
+stopping at the last $h_j\ge C_1\eta^{2/s}$. Then
+$n_j h_j^{s+r}\asymp\eta^2$. The sum of block sides
+$2^{l_j}h_j$ is $O(C_1^{-s/r})$ by geometric growth up to bounded
+factors. Place the blocks successively along one axis.
+Use the Rudin--Shapiro recursion \cite{Ru}
+\[
+ R_0=S_0=1,\qquad R_{l+1}=R_l+z^{2^l}S_l,\quad
+ S_{l+1}=R_l-z^{2^l}S_l.
+\]
+The coefficients are signs by disjointness, and on the unit circle
+$|R_l|^2+|S_l|^2=2^{l+1}$ by induction. Tensor the signs of $R_{l_j}$
+over the grid. For each Weyl summand the translation sum is bounded
+by $2^{r/2}\sqrt{n_j}$. Thus the signed increments $c\,d\sigma$
+cost at most
+\[
+ Cc\sqrt{n_j}h_j^{r+m\alpha}d_\omega^\alpha E(h_jF)
+ \ll c\eta d_\omega^\alpha E(h_jF)
+\]
+per block. Choose $c$ small enough to use at most a quarter of the
+moment budget in the combined examples. Lemma~\ref{tent} gives
+\begin{equation}\label{blocks}
+ W_p^p\gg_p\sum_j n_j h_j^{p+r}\asymp\eta^2\sum_j h_j^{p-s}.
+\end{equation}
+The last block gives the low orders and all $\asymp L$ blocks
+contribute equally at $s$.
+
+\subsection{A single law at every scale}
+To prove Proposition~\ref{profile} we move the blocks towards the
+identity as the wavelength increases. Fix a cube $Q$ strictly inside
+a Weyl chamber with outer radius less than twice its inner radius.
+For $0<t\le t_{\max}$ small, $tQ$ lies in a free chart and
+$J\asymp t^m$. Set
+\[
+ t=t(h)=(\eta^2h^{-s})^{1/D},\qquad
+ h=C_1 h_0 A^j\le c_0H,\qquad j=0,1,\ldots
+\]
+Choose $A^{s/D}>2$ so these cubes are radially disjoint. Large
+$C_1$ ensures $t\le t_{\max}$, and small $c_0$ makes
+$t/h=(H/h)^{(D+s)/D}$ uniformly large. Inscribe a grid of
+$n=2^{rl}\asymp(t/h)^r$ cells of side $h$ with a fixed relative
+margin, rounding the number per axis down to a power of two.
+Use the preceding tensor signs with increments $\pm c t^m d\sigma_{a,h}$
+at the cell corners $a$. By \eqref{mult} each block costs at most
+\[
+ Cc\,t^m\sqrt n\,h^{r+m\alpha}d_\omega^\alpha E(hF)
+ \ll c\,t^{D/2}h^{s/2}d_\omega^\alpha E(hF)
+ =c\eta d_\omega^\alpha E(hF).
+\]
+Geometric summability and disjoint supports give the required
+moments and density for small $c$. Each increment has zero mass.
+
+In each block sum the signed tents of Lemma~\ref{tent} into $f_h$.
+It has height $O(h)$ and bounded Lipschitz constant, since at most
+two summands affect a difference. Its gap is $\gg hnh^rt^{2m}
+\asymp ht^D$, and the sum of marginal support masses is $O(t^D)$.
+For any coupling, pairs with $Z\le\epsilon h$ contribute at most
+$C\epsilon ht^D$ to the gap. The rest contribute at most
+$Ch\Pr(Z>\epsilon h)$. Fix small $\epsilon$ to get probability
+$\gg t^D$. Every $a\in[h_0,H]$ has a grid scale $h\asymp a$,
+including both end gaps. Reducing the threshold constant proves
+the simultaneous lower tail.
+
+Integrate $p u^{p-1}\Pr(Z>u)$ on $[ch_0,cH]$ for the lower
+bound and use Section~3 for the upper bound. The excess terms
+$h_0^p=\eta^2h_0^{p-s}$ and $O_\delta(\eta^2 H^{p-s})$ are
+absorbed by the first and last dyadic intervals in $[h_0,H]$,
+uniformly since $|p-s|\le\delta$ and $H/h_0\to\infty$.
+This proves Proposition~\ref{profile}. We retain the fixed-chart
+construction \eqref{blocks} for rounding, where only the fixed-order
+rates are asserted.
+
+\subsection{Near the identity}
+Take a box $a+(0,1)^r$ far enough along an interior chamber ray that
+its outer radius is less than twice its inner radius. Scale by small
+$h$ so $J\asymp h^m$ and the mass is comparable to $h^D$. The
+increment $cA_hh^m\,d\sigma_{ha,h}$ costs at most
+$Cc A_h h^B d_\omega^\alpha E(hF)$. One cell at $H$ with $A_H=1$
+gives $H^{1+D/p}$ for all orders and can be disjoint from the
+regular examples. For $\alpha=1$ one can also collapse the Haar ball
+of radius $cH$ to the identity, changing moments by at most twice
+its mass times $d_\omega$. The integral of $d(e,x)^p$ on this ball
+equals $W_p^p$, since the required atom must draw that much mass
+and the ball is the cheapest source. Here $W_\infty=cH$.
+
+For $s<2$ take all $h=2^jH$ up to a fixed small scale with
+$A_h=\eta h^{-B}$. Radial disjointness and \eqref{mult} give
+admissibility. The cost is bounded below by
+$\eta^p\sum_h h^{D-p(B-1)}$. The largest, all, or smallest scales
+respectively give the three entries, with the smallest also giving
+the supremum bound.
+
+\subsection{The logarithm at order one}
+When $s=2$ the possibilities are $(r,\alpha)=(1,1/2),(2,0)$.
+In a fixed free box $Q$ away from the preceding identity cell choose
+nonzero real $\zeta\in C_c^\infty(Q)$. Let $\mathcal K_+$ consist of one representative
+of each pair $\{k,-k\}$ in $\Z^r\setminus\{0\}$. With independent
+symmetric signs set
+\[
+ M=\lfloor\eta^{-1/4}\rfloor,\quad
+ u=\sum_{k\in\mathcal K_+,\,|k|\le M}\epsilon_k |k|^{m\alpha-2}\zeta(x)
+ \cos\langle k,x\rangle,\quad
+ d\lambda=d\mu+c\eta(-\Delta u)\,dx_{\mathfrak t}.
+\]
+Mass is unchanged and $\eta\norm{\Delta u}_\infty\ll
+\eta M^{r+m\alpha}=o(1)$. Absorb $1/J$ into the smooth amplitudes.
+Integration by parts gives a character bound before multiplication
+by $c\eta$ of
+\[
+ C_N\sum_{w,\pm,k}|k|^{m\alpha}(1+|w\nu\pm k|)^{-N}
+ \ll F^{m\alpha}\ll d_\omega^\alpha .
+\]
+The first inequality uses shifted lattice summability and
+$|k|\ll F(1+|w\nu\pm k|)$, the last uses precisely the two cases above.
+
+Write $l=\log M$. Independence gives
+$\E\norm{\nabla u}_2^2\asymp\sum |k|^{2m\alpha-2}\asymp l$.
+Indeed the integral of $\zeta^2\sin^2\langle k,x\rangle$ stays
+bounded below for large frequencies by integration by parts, and
+cutoff derivatives lose a power. Only even multiplicities survive
+in fourth moments, so $\E\norm{\nabla u}_4^4\ll l^2$ by squaring
+the pointwise sum of squared amplitudes. This also bounds the
+second moment of $\norm{\nabla u}_2^2$ up to a constant. Cauchy--Schwarz
+above half its mean gives positive probability bounded away from
+zero. Markov's inequality then permits a choice with
+$\norm{\nabla u}_2^2\gg l$ and $\norm{\nabla u}_4^4\ll l^2$.
+
+Let $E$ be where the centered ball maximal average of $|\nabla u|$
+exceeds $T=A\sqrt l$. On each witnessing ball the fourth power
+averages at least $T^4$. Cover compact subsets by finitely many such
+balls and greedily retain disjoint balls in decreasing radius.
+Their triples cover, so $|E|\ll A^{-4}$. On a ball of radius $R$
+mean oscillation is bounded by $CR$ times mean gradient magnitude,
+by integrating along segments and changing the first endpoint on
+the first half and the second on the other half (inverse Jacobian
+at most $2^r$). Telescope averages at radii $2^{-j}R$ at a good
+point to bound its difference from the original average by $CRT$.
+For two good points take $R$ their distance and compare both averages
+to that on the concentric triple of the first ball. Thus $u$ is
+$CT$-Lipschitz there. Outside $Q$ and on a boundary collar all points
+are good for large $A$, by separation and $\norm{\nabla u}_1\ll\sqrt l$.
+Extend by $v(x)=\inf_{y\notin E}(u(y)+CT|x-y|)$, hence by zero
+to the quotient. The gradients agree almost everywhere on the good
+set by differentiability at density points. Consequently
+\[
+ \left|\int\nabla u\cdot\nabla(v-u)\right|
+ \le\norm{\nabla u}_4^2|E|^{1/2}
+ +CT\norm{\nabla u}_4|E|^{3/4}\ll l A^{-2}.
+\]
+Fix large $A$. Integration by parts gives gap $\gg\eta l$, hence
+$W_1\gg\eta\sqrt L$ by division by the Lipschitz bound. Monotonicity
+and the disjoint identity cell finish Theorem~\ref{orb}.
+
+\subsection{Finite component groups}
+\begin{proposition}\label{components}
+Let $G$ be compact Lie with $K=G^\circ$ as in Theorem~\ref{orb}
+and $\Gamma=G/K$ of size $l>1$. Use a bi-invariant metric restricting
+to a Riemannian distance on $K$, with distinct components separated
+by positive finite distances. For instance, average the inner product
+under $G$ and take a constant cross distance at least $\operatorname{diam}K$.
+Under \eqref{op} on $G$, the worst distance to Haar is
+\[
+ \begin{cases}
+ \asymp R_p(\eta)&\text{if all component masses are }1/l,\\
+ \asymp\max(R_p(\eta),\eta^{1/p})&\text{without that condition}.
+ \end{cases}
+\]
+The same holds on $G^\sharp$ under \eqref{moment}, taking component
+masses on the central lift. In the balanced case the profile of
+Proposition~\ref{profile} also holds.
+\end{proposition}
+\begin{proof}
+Finite Fourier inversion on $\Gamma$ gives each component mass
+$w_g=1/l+O_{G,\alpha}(\eta)$, indexing by representatives $g$.
+For $\pi\ne1$ irreducible on $K$, the restriction of
+$\operatorname{Ind}_K^G\pi$ is the sum of the $l$ conjugate twists.
+Every irreducible constituent on $G$ is nontrivial with dimension
+between $d_\pi$ and $ld_\pi$. Thus the mean induced matrix has
+norm $\ll_{l,\alpha}\eta d_\pi^{\alpha-1}$. In the direct sum model
+with summands $g\otimes V_\pi$, $gk$ takes $1\otimes v$ to
+$g\otimes\pi(k)v$. Hence the block from $1$ to $g$ in the mean
+of the unstarred matrices is precisely $w_g$ times the mean of
+$\pi$ for the translated conditional law. Taking adjoints preserves
+the bound. Divide by $w_g\gg1/l$ and couple each conditional law
+to translated Haar by Section~3. Changing the resulting weights
+to $1/l$ moves only $O_G(\eta)$ mass a bounded distance. Projecting
+gives the class upper bounds. Fixed factors in the tolerance
+change the rates by bounded factors and preserve the upper tail.
+
+For the balanced converse put the examples of Section~4 with
+tolerance $c\eta$ on $K$ and Haar conditionals elsewhere,
+with all weights $1/l$. Nontrivial quotient moments vanish. Any other irreducible $\Pi$ has no $K$-invariants
+by normality. Each constituent $\pi$ of its restriction satisfies
+$d_\Pi/l\le d_\pi\le d_\Pi$ by induction reciprocity. Thus
+the direct sum bound on $K$, multiplied by $1/l$, gives \eqref{op}
+for small fixed $c$, also when $\alpha<1$.
+
+To retain the tests on $G^\sharp$, consider the effective finite
+action of $\Gamma$ on $K^\sharp$. After conjugating maximal tori it
+acts by torus automorphisms modulo $W$. Fixed sets of nonidentity
+actions lift to finite unions of proper affine subspaces locally,
+by the linear equations modulo periods and $W$. Choose free boxes
+with disjoint translates, and at the identity choose an interior
+ray avoiding the finitely many fixed directions, with a sufficiently
+narrow cone. Thus within each radial band the translated boxes
+are disjoint, and different bands stay disjoint by radius.
+Copy each test to its translates, extending by zero outside $K$.
+The resulting invariant tests descend with bounded Lipschitz
+constant by the minimum-distance definition and component separation.
+Only the original sheet carries a perturbation, so gaps are multiplied
+by $1/l$ and support masses increase by at most a fixed factor.
+This applies also to the truncated test at $s=2$. The same tail
+proof works with endpoints changed by fixed factors. Averaging
+the law by conjugation preserves these gaps and the operator bound.
+
+Finally $(1-\varepsilon)\mu_G+\varepsilon\mu_K$, with Haar
+probabilities and $\varepsilon=c_{\Gamma,\alpha}\eta$, has only
+quotient-type nontrivial moments, each scalar $\varepsilon I$. Take
+$c_{\Gamma,\alpha}=\min_{\tau\in\hat\Gamma}d_\tau^{\alpha-1}$.
+The identity component has surplus $\varepsilon(1-1/l)$ even
+after passage to classes. This mass must cross the positive gap,
+giving $W_p\gg\eta^{1/p}$ for $p<\infty$ and $W_\infty\gg1$.
+\end{proof}
+For $\alpha=1$ the unrestricted crossover is $p=D/2$ without
+a logarithm, since $\eta^{1/p}$ dominates even the critical rate
+at $D$. Examples include $\mathrm O(n)$ for $n\ge3$.
+The determinant obstruction also applies to $\mathrm O(2)$,
+whose circle component lies outside the proposition.
+
+\section{Counting samples and rounding on a simple group}
+\subsection{Obstructions and independent sampling}
+For $\alpha=0$ use $2\rho$ in the root lattice. Simultaneously for
+all support points $x$ and $w\in W$, there are unbounded positive
+integers $n$ with $e^{i\langle 2nw\rho,x\rangle}\to1$.
+Partition the phase torus into small boxes and subtract two powers
+in the same box. Bounded differences along a subsequence give an
+exact period whose multiples suffice. If $l_x$ positive root factors
+vanish, differentiate numerator and denominator of
+$A_{(2n+1)\rho}/A_\rho$ exactly $l_x$ times along a generic line.
+The denominator derivative is nonzero by the product formula and
+the numerator derivative divided by $(2n+1)^{l_x}$ tends to it.
+Thus $\chi_{2n\rho}(x)=(2n+1)^{l_x}(1+o(1))$ even at singular
+points. Taking real parts contradicts $\eta<1$ for any finite law.
+
+\begin{proposition}
+For $\alpha>0$ every equal-weight sample satisfies
+$N\gg\max(H^{-D},\eta^{-2r/s})$ if admissible.
+Every $N\ge C_{K,\alpha}\eta^{-2}$ suffices to realize the lower
+bounds of Theorem~\ref{orb}.
+\end{proposition}
+\begin{proof}
+At $t_0$ the smoothed density lies between $1/2$ and $3/2$,
+so a sample class lies within $t_0$ of the identity. Its whole
+smoothed mass lies within $2t_0$, giving the first bound by ball
+volume. At $t=\eta^{2/s}$, $\norm{g_t}_2^2\ll1$ by Plancherel.
+Its support projects into $N$ balls of mass $O(t^r)$ by bounded
+Weyl density. Apply Cauchy--Schwarz.
+
+Sample independently from the combined smooth example with quarter
+budget. The envelope $Y=|W|/|J|$ has bounded second moment by Weyl
+integration. Truncate all characters on $Y\le A/\eta$. Expectation
+bias is $O(\eta/A)$, and the empirical discarded means are bounded
+simultaneously by the discarded average of $Y$. Markov makes both
+at most $\eta/8$ except with probability $1/8$ for large $A$.
+For centered real variables bounded by $b$ with variance at most $V$,
+$\E e^{tX}\le e^{2t^2V}$ for $|t|b\le1$ by Taylor expansion.
+Apply Markov to sums with $t=\min(u/(4V),1/b)$ for deviations $u$
+of averages, and use both signs. Thus truncated complex deviations
+above $\eta d_\omega^\alpha/4$ have probability at most
+$4\exp(-c_A N\eta^2 d_\omega^\alpha)$. Since $d_\omega\gg F$
+by the largest simple coordinate, the sum over $O(R^r)$ weights
+per shell is arbitrarily small for large $N\eta^2$.
+
+In each regular block sum the tents with signs matching their gaps,
+divide by $h_j$, and also monitor the support indicator. Both are
+bounded with variance $O(n_jh_j^r)$. Deviations at a small fraction
+of this mass have failure probability $O(\exp(-cNn_jh_j^r))$.
+The signed sum before division is uniformly Lipschitz by disjointness,
+so Lemma~\ref{tent} applies per block. For identity cells use normalized
+tents and indicators with tolerance a small multiple of $A_h h^D$,
+giving $O(\exp(-cNA_h^2 h^D))$. The bounds
+\[
+ Nn_jh_j^r\gg\eta^{-2+2r/(s+r)},\qquad NH^D\gg\eta^{-2+D/B}
+\]
+have strictly negative exponents and dominate the number $O(L)$
+of tests in the regular and single-cell cases. In the multiple-cell
+case $NA_h^2h^D\ge C h^{-s}$, so counting backwards from the largest
+scale gives total failure $O(\sum_{j\ge0}\exp(-cC2^{js}))$.
+The normalized Lipschitz witness at $s=2$ is bounded after centering
+and has failure $O(\exp(-cN\eta^2L))$. These estimates leave positive
+probability for all requirements.
+\end{proof}
+
+\subsection{Two simple-factor estimates}
+Work on a simply connected simple factor in fixed torus coordinates.
+Write $f_\omega=\chi_\omega/d_\omega$, $F\sim R$, and let
+$\mathcal B$ range over bases of roots. Let $Z$ be the finite union
+of their simultaneous phase kernels. Write $|u|_{2\pi}$ for distance
+to $2\pi\Z$.
+\begin{lemma}\label{env}
+For each derivative order $j$,
+\[
+ R^{-j}|\partial^j f_\omega(x)|\ll_j E_R(x)
+ =\sum_{\mathcal B}\prod_{\beta\in\mathcal B}
+ (1+R|\beta(x)|_{2\pi})^{-1}.
+\]
+On $d(x,Z)\le Ct$ the normalized characters in the shell admit
+an $\epsilon$-net in the supremum norm of function values of size
+$\ll((2+Rt)/\epsilon)^C$ for $0<\epsilon<1$.
+\end{lemma}
+\begin{proof}
+Delete the node of largest simple coordinate of $\nu$, leaving
+a Levi system $\Psi$. Group $A_\nu$ by $W/W_\Psi$. The subsystem
+alternant divided by its denominator is a character times a unit
+phase from the orthogonal complement, since the subsystem simple
+coroot pairings are positive integers. Bound it by its dimension.
+Every complementary positive coroot pairs at size $\gg R$, leaving
+a sum over $w$ of products of $(R|2\sin(w\beta(x)/2)|)^{-1}$
+over complementary roots. These roots span, since their span contains
+the deleted root and is stable under all remaining simple reflections.
+Propagate along the connected diagram. Off strips of width $\delta/R$
+keep one basis and bound the other factors by constants.
+
+The weights lie in the convex hull of the highest weight orbit.
+A smooth frequency cutoff equal to one there after rescaling reproduces
+$f_\omega$ by convolution. Periodizing its inverse transform gives
+derivative kernels $O_{A,j}(R^{r+j}(1+Rd(x,y))^{-A})$ by integration
+by parts. Since $E_R(y)\ll(1+Rd(x,y))^r E_R(x)$, writing
+$M=\max|f_\omega|/E_R$ bounds derivatives by $C_j R^j M E_R$.
+Within $c/R$ of a maximizing point the magnitude remains at least
+half its value for small $c$. Wall strips occupy volume at most
+$C\delta c^{r-1}R^{-r}$ there. Choose $\delta$ smaller still and
+use the off-strip bound. This bounds $M$ and proves the derivative
+claim.
+
+For small $t$ write $x=z+y$, $z\in Z$, and let $\Psi_z$ consist
+of roots vanishing modulo $2\pi$ at $z$. Group by
+$W_{\Psi_z}\backslash W$. Phases at $z$ agree within a coset since
+reflections change weights by integral root multiples. Divide out
+the nonvanishing smooth parts of the denominator. With $\xi=w\nu/R$,
+$u=Ry$, each remaining term is a bounded coefficient times a fixed
+smooth factor times
+\[
+ \frac{\sum_{v\in W_{\Psi_z}}\det(v)e^{i\langle v\xi,u\rangle}}
+ {\prod_{\beta\in\Psi_z^+}\langle\xi,\beta^\vee\rangle
+  \prod_{\beta\in\Psi_z^+}\beta(u)} .
+\]
+Indeed $R^{|\Psi_z^+|}\prod_{\Psi_z^+}|\langle\xi,\beta^\vee\rangle|
+/d_\omega\ll1$ since omitted pairings have magnitude at least one.
+The quotient and its first $\xi$ derivatives are $O((1+Rt)^C)$.
+For each linear factor integrate a normal derivative from orthogonal
+projection onto its zero plane. Alternation gives the initial zeros,
+and continuity preserves zeros on the remaining planes. Repetition
+uses finitely many derivatives without increasing either radius.
+Bin all coefficients and parameters jointly across every center
+and coset at mesh $c\epsilon(1+Rt)^{-C}$, keeping one member per
+occupied bin. For $t$ bounded below count weights directly.
+\end{proof}
+
+For cubes of side $a$ put $u=Ra$, $v=Rt$, $t=2^ja$. Group centers
+by distance from $Z$, first $\le C_2a$, then successive doublings,
+so points in later shells have distance $\gg t$. For integer $k>r$,
+$b_Q=\min(1,u^k)\sup_Q E_R$ satisfies
+\begin{equation}\label{grid}
+ \left(\sum_{Q\text{ in shell}} b_Q^2\right)^{1/2}\ll
+ \begin{cases}
+ u^{k-r/2}\min(1,v^{-1/2})&u\le1,\\
+ v^{-1}+(uv)^{-1/2}&u>1,\ j\ge1 .
+ \end{cases}
+\end{equation}
+Indeed use each root basis as linear coordinates, with bounded
+multiplicity modulo periods. An $a$-grid box meets boundedly many
+cubes. Each squared coordinate factor sums to $O(1+1/u)$ by comparison
+with the integral of $(1+u(|n|-C)_+)^{-2}$. Outside the first
+shell some phase in every basis is $\gg t$ by invertibility.
+Starting that sum at distance $ct$ costs
+$O((1+v)^{-2}+u^{-1}(1+v)^{-1})$, proving \eqref{grid}.
+
+\begin{proposition}\label{simple}
+For simple Lie algebra, any orbital probability $\sigma$ and every
+$N$ admit an equal-weight approximation with
+$\sup_\omega|(\sigma_N-\sigma)f_\omega|\ll_K N^{-1}$.
+After fixing a Borel torus lift of the input, the same points give
+error $O(N^{-1})$ for every test supported in a ball of radius $b$
+with $b^j\norm{\partial^j f}_\infty\le1$ for $0\le j\le k$, $k>r$
+fixed.
+\end{proposition}
+\begin{proof}
+Lift to the cover and identify a fundamental parallelepiped with
+a cube. First take finite support, scale masses by $N$ and freeze
+integer parts. From a dyadic grid separating the fractional sites
+proceed upwards. In each parent preserve all monomials of degree
+$<k$ while reducing fractional entries to at most their number $M$.
+Indeed move along a null vector to either endpoint of the feasible
+segment in the unit cube, choosing probabilities preserving the
+mean. Each step freezes at least one entry. There are at most $2^rM$
+incoming fractions. Conditional on earlier levels use independent
+choices across parents. The centered error in a parent is bounded by
+$C\min(\sup_Q|f|,a^k\sup_Q|\partial^k f|)$ by Taylor subtraction.
+Finally round the remaining $O(1)$ fractions preserving only the
+integer total, once. Local tests cost $O((a/b)^{k-r})$ per level
+for $a\le b$ by counting intersecting cells. At larger scales only
+$O(1)$ surviving sites in the support can change, each by net at
+most one. The initial grid can be refined arbitrarily.
+
+At each level and for each shell in \eqref{grid}, take the net of
+Lemma~\ref{env} with
+$\epsilon=c2^{-j(r+2)}\min(u^{k+1},u^{-2})$.
+Only values enter this replacement, since each parent changes
+boundedly many fractions. Derivatives are estimated separately for
+each representative. Replacing a test costs $O(2^{jr}\epsilon)$ and log cardinality is
+$O(l)$ with $l=1+j+|\log_2u|$. For each member use threshold
+$A\sqrt l(\sum b_Q^2)^{1/2}$. The failure probability is
+$\le4e^{-cA^2l}$ since a centered variable bounded by $b$ has
+exponential moment at most $\cosh(tb)\le e^{t^2b^2/2}$ by convexity.
+Sum over all nets and integer pairs $(j,\log_2u)$ and fix one
+successful outcome conditional on the completed levels. For fixed
+$R$, when $u\le1$ there are $O(1+|\log u|)$ shells before the
+$v^{-1/2}$ decay sets in, and $u^{k-r/2}$ absorbs the polynomial.
+For $u>1,j\ge1$ use $O(u^{-1}2^{-j/2})$. Net errors also sum.
+
+For $u>1$ the first-shell unions are nested as $a$ grows by choosing
+$C_2$ large. At the first such level there are $O(1)$ old sites
+inside. At each later level only $O(1)$ new fractional sites enter,
+and these were outside at the preceding level, hence at distance
+$\gg a$ from $Z$. Count only net change after entry. The envelope
+bounds each newcomer contribution by $O((Ra)^{-1})$, a geometric
+sum. This finishes the count estimate. Divide by $N$ and approximate
+an arbitrary lifted law weakly by finite laws. Compactness of the
+$N$-fold torus gives a subsequence retaining every continuous test
+inequality. Descending characters are included.
+\end{proof}
+
+\section{Equal weights on products}
+We prove Theorem~\ref{sample} at $\alpha=1$ on the simply connected
+cover with $d$ simple factors. We need a particular input, with no
+claim of Proposition~\ref{simple} for arbitrary product laws.
+Throughout this section errors are in counts until division by $N$.
+
+\subsection{Strata and quotas}
+In factor $i$ surround each point of $Z_i$ by a small disjoint
+coordinate cube. Shrink it successively by an integer $b$ and take
+successive differences as shells $S_{i,j}$ of scale $t_j\asymp b^{-j}$,
+$j\ge0$. Each center gives a chain. Partition the complement into
+finitely many fixed cubes, each a singleton chain at scale one.
+This is possible on a rational grid since the kernels are torsion.
+After scaling, each shell consists of finitely many fixed cubes.
+Use Weyl probability on the torus, denoting its conditional law
+on a shell by $\nu_{i,j}$. A cube at a center with $l$ vanishing
+positive roots has mass $\asymp t^{r_i+2l}$ by scaling the sine
+factors and restricting below to an interior open set. Thus for
+large fixed $b$ the ratio of successive tail masses is at most
+$\delta$, with $(1+\delta)^d-1\le1/4$. Successive shell masses
+have ratio at most $q=\delta/(1-\delta)<1$.
+
+Use the regular blocks of Section~4 in one product of singleton
+chains. Choose the chart and grid so every lift lies inside singleton
+boxes, possible by avoiding finitely many centers and grid boundaries
+and choosing the center neighborhoods small. Put the perturbation
+on just one sheet, with a smaller fixed amplitude to allow for
+projection multiplicity. Keep relative density in $[3/4,5/4]$
+and quarter moment budget on the cover. All remaining cells have
+product input. Allocate integer totals $N_c$ to the finitely many
+chain products by rounding down and distributing the remainder
+by largest fractions. Rescale each conditional law to that total.
+This costs $O_K(1)$ on bounded tests.
+
+Fix a chain product. Write $\nu_j=\bigotimes_i\nu_{i,j_i}$ for
+multi-index $j$, $M_j$ for the scaled target mass there, and set
+\[
+ T_j=\sum_{k\ge j}M_k,\quad \widehat T_j=\lfloor T_j\rfloor,\quad
+ n_j=\prod_i(1-\mathcal S_i)\widehat T_j,\qquad
+ \mathcal S_i \widehat T_j=\widehat T_{j+e_i}
+\]
+with zero outside. The perturbed singleton has exact quota. Elsewhere
+if $T_j<1$ all descendants have zero quota. If $T_j\ge1$ then
+$\widehat T_j\ge T_j/2$ and all other terms together in absolute value are
+at most $T_j((1+\delta)^d-1)$. Hence $n_j\ge T_j/4$ and
+$n_j\asymp M_j\asymp T_j$ there. The positive set is finite,
+downward closed and the sum telescopes to $N_c$.
+
+In the perturbed singleton $T_0=M_0=N_c=n_0$, so its quota
+error is exactly zero for every test, even though its conditional
+law need not factor. The following calculation concerns only
+the other chain products.
+
+For $f=\prod f_i$ a normalized character put $a_i(j)=\nu_{i,j}f_i$.
+On a center chain with nontrivial frequency, $v=R_i t_j$,
+Lemma~\ref{env} gives
+\[
+ |a_i(j)|\ll\min(1,v^{-1}),\qquad |a_i(j)-f_i(z)|\ll v.
+\]
+Indeed the shell is separated from every basis kernel by $\gg t_j$.
+Summing on either side of $v=1$ bounds the total variation including
+the initial value by a constant. This holds also for constant factors
+and singleton chains. Summation by parts in every coordinate bounds
+the quota error on $f$ by
+$\norm{\widehat T-T}_\infty\prod_i\sum_{j\ge0}|a_i(j)-a_i(j-1)|\ll1$,
+extending by zero at negative indices and beyond finite chains.
+Exponential tail decay justifies truncation.
+
+\subsection{Conditional polynomial bases}
+Rescale each shell to unit size. In one factor take $P_0$ to be
+averaging and $P_n$, $n\ge1$, the conditional $L^2$ projection onto
+polynomials of degree $<k$ on each initial cube subdivided dyadically
+$n-1$ times, with $k>\max r_i$. Put $D_0=P_0$, $D_n=P_n-P_{n-1}$.
+
+A subcube of side $a$ has conditional mass $\gg a^{r_i+2m_i}$.
+Indeed discard strips of phase width $c t_j a$ at the root walls.
+Small $c$ leaves a fixed volume fraction. Center-vanishing factors
+there have size $\gg t_j a$, and other factors are bounded below
+on the center chart. On singleton chains use the crude bound for all
+roots. Each factor on the remaining set is comparable to its maximum
+on the parent, since a maximum much larger than $t_j a$ persists
+by Lipschitz continuity. Thus child-to-parent mass ratios are bounded
+below, including the fixed initial subdivision. The normalized density
+relative to uniform cube probability is bounded above and bounded
+below on a fixed positive fraction. Conditional polynomial $L^2$
+norm controls supremum uniformly after scaling to the unit cube.
+Otherwise a subsequence of unit supremum polynomials converges
+uniformly to a nonzero polynomial with a positive-measure zero set,
+by the preceding density bound.
+
+Take real bases for each detail space on each parent, orthonormal
+for probability conditioned on the parent, and extend by zero.
+The first parent is the whole shell and $D_0$ uses $1$.
+The preceding bounds give uniformly bounded basis functions and
+boundedly many per parent. Projections are uniformly bounded on
+supremum norm by these same polynomial estimates, so rectangular
+partial sums converge uniformly for continuous functions by shrinking
+mesh. For a depth multi-index $l=(l_i)$ and $\mathcal D_l=\bigotimes_i D_{l_i}$ put $h=\sum l_i$
+and $A=\{i:l_i>0\}$. Each tensor basis function $\psi$ has parent
+rectangle $Q_\psi$ with $\nu_j(Q_\psi)\gg2^{-C h}$, and overlap
+is bounded for fixed $l$.
+
+In one active factor let $c_n(f_i)$ be the vector of coefficients
+in this conditional basis. For $v=R_i t_j$,
+\begin{equation}\label{detail}
+ \norm{c_n(f_i)}_2\ll2^{-n/4}w(v),\qquad
+ w(v)=\min(v^{1/4},v^{-1/4}).
+\end{equation}
+Trivial characters have zero details. At $n=1$ subtract a constant
+or use the envelope to obtain $O(\min(v,1/v))$. For $n\ge2$ subtract
+the Taylor polynomial on each parent, giving individual bounds
+$C\min(1,u^k)\sup_Q E_{R_i}$ for $u\asymp v2^{-n}$.
+Apply the grid calculation \eqref{grid} at physical mesh
+$\asymp t_j2^{-n}$ and separation $\gg t_j$. For $v\le1$ use
+$k-r_i/2\ge1$, for $1\le v\le2^n$ use $u^{1/4}v^{-1/2}$,
+and above this use $O(2^{n/2}/v)$. These give \eqref{detail}.
+
+\subsection{One product shell}
+\begin{lemma}\label{walk}
+For any nonnegative absolutely continuous input of integer mass
+on a product shell there are that many points, each with a nested
+cell address. Evaluate piecewise polynomials and cell indicators at
+that address. The signed error $e$ (counting measure minus input
+measure) satisfies simultaneously
+\[
+ |e(\psi)|\le C(1+h)^C,\qquad
+ |e(\mathcal D_l f)|\le C(1+h)^C2^{-h/4}
+ \prod_{i\in A}w(R_i t_{j_i})\quad(h>0)
+\]
+for all basis elements and normalized product characters, including
+those with inactive factors replaced by one. A trivial active factor
+gives zero.
+\end{lemma}
+\begin{proof}
+We use the Gram--Schmidt walk theorem \cite[Theorem~1.3]{BDGL}.
+For finitely many Euclidean unit-ball vectors $v_x$ and fractions
+$a_x$, rounding to bits $b_x$ gives, for every fixed direction $u$,
+\[
+ \Pr\left(\left|\left\langle u,\sum_x(b_x-a_x)v_x\right\rangle\right|
+ >T\norm u_2\right)\le2e^{-cT^2}.
+\]
+Starting at $2a-1$ and dividing the error by two changes the
+subgaussian parameter from $\sqrt{40}$ to $\sqrt{10}$, so one
+can take $c=1/20$ for the unit-ball vectors.
+
+First truncate to $h\le H_1$. To handle boundaries use the compact
+space of infinite nested closed-cell addresses, taking products
+over factors. Each path determines a physical point, and fixed-level
+basis functions are continuous on paths. Assign the input arbitrary
+consistent addresses on null boundaries. Its normalized vector
+integral belongs to the convex hull of the compact image, so finite
+positive quadrature matches every retained coordinate (zero mass
+is immediate). Freeze integer parts of the weights. Encode each
+site by all $\psi(x)(1+h)^{-d-2}$ including the constant. Bounded
+overlap and $O((1+h)^{d-1})$ multi-indices give bounded vector norm,
+so a fixed rescaling suffices. There are at most $C2^{Ch}$ coordinates
+per total level. Thresholds $C_5\sqrt{1+h}$ in the walk give the
+first bound. For the second, the testing direction has norm bounded
+by the tensor product of \eqref{detail} times $(1+h)^{d+2}$.
+Inactive averages have modulus at most one.
+
+Here are details of simultaneous control. If some active
+$|\log_2v|>C_2(1+h)$, replace its estimate by
+$C2^{r_i l_i/2}\min(v,1/v)$ from subtracting a constant or using
+the envelope and counting coefficients. Relative to \eqref{detail}
+this saves $2^{-3|\log_2v|/4}$ up to $C2^{Ch}$. Thus the first
+bound and Cauchy--Schwarz over $O(2^{Ch})$ coordinates suffice for
+large $C_2$. Otherwise each active coordinate has $O(1+h)$ possible
+dyadic shells. Use Lemma~\ref{env} at precision $2^{-C_3(1+h)}$
+on each, ignoring inactive means. There are at most $\exp(C_4(1+h))$
+product representatives. Each coefficient changes by at most a
+constant times the precision by conditional integration. Under the
+first bound the replacement costs
+$C(1+h)^C2^{Ch-C_3(1+h)}$, absorbed by choosing $C_3$ after $C_2$
+since every $w(v)\ge2^{-C_2(1+h)/4}$. Now choose $C_5$ so the sum
+of all coordinate and representative failure probabilities, splitting
+real and imaginary parts, is below one. The constant coordinate
+allows repair of the total by adding or removing $O(1)$ points.
+Let $\delta$ denote the correction and $c_l(f)$ the coefficient vector
+of $\mathcal D_l f$. At fixed $l$, bounded overlap, uniform boundedness and
+\eqref{detail} give
+\[
+\begin{aligned}
+ \#\{\psi:\delta(\psi)\ne0\}&\ll1,\qquad |\delta(\psi)|\ll1,\\
+ \norm{c_l(f)}_2&\ll 2^{-h/4}\prod_{i\in A}w(R_i t_{j_i}),\\
+ |\delta(\mathcal D_l f)|&\le\norm{(\delta(\psi))_\psi}_2\norm{c_l(f)}_2
+     \ll 2^{-h/4}\prod_{i\in A}w(R_i t_{j_i}).
+\end{aligned}
+\]
+Thus both estimates persist.
+This is an existence argument for general input measures.
+Let $H_1\to\infty$ and pass to a subsequence of the fixed number
+of addresses by compactness. This retains every inequality.
+For continuous characters and smooth tests we may project the
+addresses to their physical points without changing any value.
+\end{proof}
+
+\subsection{Transferring errors}
+Process positive quotas by decreasing $\sum j_i$. The initial input
+is $n_j\nu_j$ except for the isolated perturbed product where we use
+its target conditional law. Apply Lemma~\ref{walk} to the current
+input including earlier transfers. For its error $e_j$ and $h>0$ form
+\[
+ G_{j,l}=\sum_{\psi\text{ at }l}
+ \frac{e_j(\psi)}{\nu_j(Q_\psi)}\psi .
+\]
+This density depends only on active coordinates and has zero mean
+in each of them. Its supremum is $\le C2^{C_6h}$. The denominator
+is the squared norm under the unconditioned shell probability.
+Thus integrating against the active product gives precisely the
+detail error with other factors one. The original error on $f$
+is the sum of these integrals times inactive averages, by uniform
+rectangular convergence and absolute summability from the lemma.
+
+Fix positive integers $L_h=L_0+L_1h$. For each nonempty
+$I\subset A^c$ with $j_i\ge L_h$ for every $i\in I$, send to
+$k=j-L_h\1_I$ the signed measure
+$(-1)^{|I|}G_{j,l}\,d\nu_k$. Active shells are unchanged.
+Each recipient is positive and processed later. Only finitely many
+transfers occur, all of zero mass. For fixed recipient, $l,I$
+there is at most one source, with
+$1\ll M_j\le q^{L_h}M_k$. Hence $1/n_k\ll q^{L_h}$. The total
+relative change to the base density is at most
+\[
+ C\sum_{h\ge1}(1+h)^d2^{C_6h}q^{L_0+L_1h}<1/2
+\]
+by choosing $L_1$ large and then $L_0$ large. This proves positivity
+inductively. The perturbed product has no transfers.
+
+The final error relative to the original quotas is the sum of local
+rounding errors and incoming corrections. Group each detail with
+all its outgoing corrections. Inclusion-exclusion gives exactly
+the inactive multiplier
+\[
+ \prod_{i\notin A}
+ \left(a_i(j_i)-\1_{j_i\ge L_h}a_i(j_i-L_h)\right).
+\]
+In particular two eligible coordinates require the positive double
+transfer. Each bracket sums in absolute value over its index to
+$O(L_h)$ by telescoping first differences. Each active weight sums
+to $O(1)$ by geometric decay on both sides of one. Enlarge the
+source sum of absolute bounds to the full index product. The total
+is at most $C\sum_{h\ge1}(1+h)^C2^{-h/4}L_h^d<\infty$.
+For the perturbed product the same estimate uses its singleton
+indices and the Weyl basis, regardless of input. We obtain
+$O_K(1/N)$ normalized moment error after division.
+
+\subsection{Preserving the cost}
+In the regular chart consider a smooth unit-height bump of radius
+$\varrho$ and derivative $O(1/\varrho)$. At common depth
+$n=\lceil\log_2(1/\varrho)\rceil+C_7$ a product cell indicator expands
+in the conditional bases along its ancestor chains only. Coefficients
+are bounded by conditional integration, so its count error is
+$O((1+n)^C)$ by Lemma~\ref{walk}. The bump meets $O_{C_7}(1)$ cells.
+Approximate by constants with error $O(2^{-C_7})$ on their union,
+whose total marginal count is $O(N\varrho^r)+O_{C_7}((1+n)^C)$.
+Include the bounded chain allocation errors and all finitely many
+lifted charts. Since $D\ge3r$ and $\varrho\gg\eta^{2/D}$,
+$N\varrho^r\gg\eta^{-1+2r/D}$ dominates every power of $L$.
+Choosing $C_7$ first preserves each regular gap to any fixed small
+relative tolerance. Larger cutoffs control support masses.
+
+Finally move $\lceil c\eta N\rceil$ points to the identity. Each
+normalized moment changes by at most $2(c\eta+1/N)$, within budget
+as follows. Let $C_{\rm rnd}$ bound the combined count error
+from allocation, quotas, rounding, transfers and total repair.
+With $c=1/16$ and $N\eta\ge2(C_{\rm rnd}+2)$ each final moment
+in absolute value after normalization is at most
+\[
+ \eta/4+C_{\rm rnd}/N+2c\eta+2/N\le7\eta/8.
+\]
+All constants are for the fixed group. Regular tests lose $O(\eta)=o(\varrho^r)$.
+At least half the required mass $c\eta$ must travel distance
+$\gg\eta^{1/D}$ by Haar ball volume. This supplies the high orders
+including infinity, while \eqref{blocks} supplies the rest. Projection
+keeps every descending character. Together with Section~5 this proves
+Theorem~\ref{sample}.
+
+\section{Transport in smooth coordinates}
+Lift uniformly to the simply connected cover and work on its closed
+alcove product $\Omega$. The map $T$ is smooth and invariant under
+affine Weyl reflections. We prove the general upper bound in
+Theorem~\ref{images}. Here $k$ denotes the maximum differential rank
+on the torus, unchanged by the covering local isomorphism.
+For small dyadic $a$ set
+\[
+ B_x=(dT_x^*dT_x+aI)^{1/2},\quad H_x=aB_x^{-1},\quad V_x=\det H_x,
+ \] \[ J_a(x)=\prod_{\beta>0}\delta_\beta(x),
+ \quad \delta_\beta(x)=\sqrt a+|\beta(x)|_{2\pi}.
+\]
+Axes range from $\gg a$ to $\sqrt a$. For $|x-y|\le C\sqrt a$,
+$|B_y v|\asymp|B_x v|$ by Lipschitz continuity of $dT$ and the
+floor $\sqrt a|v|$. This works also at adjacent scales, giving
+$\norm{H_y^{-1}H_x}\ll1$. On fixed dilates of $x+H_x\mathbb B$
+we have $\norm{dT_y H_x}\ll a$. Reflection invariance kills the
+normal derivative at each wall, hence
+$|B_x\beta^\vee|\ll\delta_\beta(x)$. At most $k$ singular values
+are nonzero, so
+\begin{equation}\label{volume}
+ V_x=a^r\prod_{j=1}^r(\sigma_j(dT_x)^2+a)^{-1/2}
+ \gg a^{(r+k)/2}.
+\end{equation}
+
+\subsection{A reflected partition}
+We construct centers $x_i$ and radii $\gamma_i\asymp1$ such that
+the half ellipsoids cover, the original ellipsoids
+$x_i+\gamma_i H_i\mathbb B$ with $H_i=H_{x_i}$ have a fixed enlargement
+meeting only walls through the center, and fixed dilates have bounded
+overlap. Indeed at most $M$ walls meet a fixed neighborhood. For
+$y\in\Omega$ one of the $M+1$ open distance bands $(b,Ab)$ between
+$A^{-M-1}\sqrt a$ and $\sqrt a$ is empty. Walls within $b$ have
+common intersection for small $a$, since each incompatible affine
+system in a finite list has positive minimum residual. Project onto
+the intersection to get $x$ with $|x-y|\le Cb$ by linear algebra,
+using $x=y$ for an empty list. Other walls are at least $(A-C)b$
+away, so $x\in\Omega$. Since $x-y$ is a combination of wall normals,
+$dT_x(x-y)=0$. Thus $\gamma=C'b/\sqrt a$ puts $y$ in the quarter
+ellipsoid for large $C'$, and choosing $A$ still larger gives the
+enlargement margin. For each of the finitely many radius classes
+take a maximal disjoint family of sufficiently small fixed fractions
+of these ellipsoids. Intersecting fractions have comparable matrices
+by the preceding estimate, so the half ellipsoids still cover.
+Volume packing gives bounded overlap and bounded numbers of neighbors
+at adjacent levels.
+
+On each ellipsoid use the bump $\theta(u)=\exp(-1/(1-|u|^2))$
+for $|u|<1$, zero otherwise, in its unit coordinates. Reflections
+through the center preserve $B_i$ and hence the bump. Sum distinct
+affine Weyl copies modulo periods, counting stabilizers once, and
+divide each orbit sum by the total. The resulting smooth invariant
+partition $\phi_i$ has denominator bounded above and below. On
+$\Omega$ only the original bump contributes to its numerator,
+since only chambers incident through center walls are crossed.
+
+Put $M_i=V_i J_a(x_i)^2$. Then $\mu\phi_i\asymp M_i$, and each
+fixed enlargement intersected with $\Omega$ has comparable mass.
+Indeed noncentral wall factors are comparable to $\delta_\beta$
+on the original ellipsoid by the distance gap. On the span of
+central normals $H_i=\sqrt a I$, and the normalized chamber there
+is a cone of fixed angles. Removing thin strips gives the lower
+bound on a half ellipsoid. For enlargements use the original lower
+bound and the upper bound $C\delta_\beta$ factor by factor.
+More generally a normalized ball of radius $\epsilon\le1$ centered
+in the original ellipsoid in $\Omega$ has chamber mass
+$\gg\epsilon^D M_i$. Use the enlargement margin, inscribe a ball
+of radius $\gg\epsilon$ inside the cone and remove strips of width
+$c\epsilon$ in normalized coordinates. The volume contributes
+$\epsilon^r$ and the squared factors at worst $\epsilon^{2m}$.
+Intersecting neighbors have comparable $M_i$.
+
+\subsection{Two Fourier estimates}
+Use either $b_l=\phi_i$ or $b_l=\phi_i\phi'_j$ with primes indicating
+scale $a/2$. Omit identically zero terms and write $m_l=\mu b_l$,
+$e_l=(\lambda-\mu)b_l$. We claim
+\begin{equation}\label{two}
+ \sum_l e_l^2/m_l\ll\eta^2a^{-D},\qquad
+ |e_l|\ll\eta a^{-m}J_a(x_i)^2\ll M_i\eta a^{-(D+k)/2}.
+\end{equation}
+The second estimate uses the parent mass, even for thin intersections.
+
+For smooth invariant $b$, Weyl integration expresses its character
+coefficients as Fourier coefficients of $Jb$ at $\nu$ up to fixed
+factors, by alternation. Thus for the full covering frequency lattice
+$\Lambda^*$,
+\[
+ |(\lambda-\mu)b|\ll\eta\sum_{\xi\in\Lambda^*}
+ |\widehat{P(\partial)(Jb)}(\xi)|.
+\]
+Smoothness ensures absolute character expansion even on singular
+laws. Only after this step split Fourier coefficients into smooth
+pieces indexed by copies of the first bump, keeping the other
+factors global.
+
+Let $s_l=\sup b_l$. In coordinates $x_i+H_i u$ all fixed derivatives
+of the bump products are $O_\epsilon(b_l^{1-\epsilon})$ by exponential
+flatness, bounded changes of frame and the denominator bounds.
+In particular $b_l^\epsilon$ is uniformly Lipschitz, and in normalized
+radius $c_\epsilon s_l^\epsilon$ around a maximum the product is
+$\gg_\epsilon s_l$. Thus $m_l\gg_\epsilon M_i s_l^{1+D\epsilon}$.
+Each root derivative on the cutoff costs $C\delta_\beta/a$ by the
+normal estimate. On $J$ it costs at most $C/\sqrt a$ relative to
+$J_a$, which fits the same budget. Derivatives along $H_i e_j$
+or $a e_j$ cost bounded factors since their lengths are at most
+$\sqrt a$ and their normalized lengths are bounded. These product
+estimates hold for repeated derivatives by differentiating individual
+sines. Freezing all directions at the center, for each piece $g_l$
+of $P(\partial)(J b_l)$ and integer $s_0>r/2$ we get
+\[
+ \sum_{|\gamma|\le s_0}\norm{(H_i^t\nabla)^\gamma g_l}_2
+ \ll_\epsilon a^{-m}J_a(x_i)^2\sqrt{V_i}\,s_l^{1-\epsilon}.
+\]
+Use the reflected frame on each copy. The same holds for $a\nabla$.
+
+For $(D+2)\epsilon<1$ the right side is
+$\ll a^{-m}J_a(x_i)\sqrt{m_l}$. Apply the isotropic estimate to
+$\sum_l u_l b_l/\sqrt{m_l}$ with $\sum|u_l|^2=1$. Bounded overlap
+allows square summation of derivative norms. Fourier Cauchy--Schwarz
+with $\sum_\xi(1+a|\xi|)^{-2s_0}\ll a^{-r}$ and Plancherel give
+$C\eta a^{-m-r/2}$. Duality proves the first assertion.
+For one piece use instead
+$\sum_\xi(1+|H_i^t\xi|)^{-2s_0}\ll V_i^{-1}$ by integration over
+lattice cells, since the weight varies by bounded factors on each.
+This cancels $\sqrt{V_i}$ without rationality of the axes.
+Equation~\eqref{volume} proves the second assertion.
+
+\subsection{Local transport}
+On an ellipsoid or fixed enlargement cut by the alcove, use normalized
+coordinates and Haar probability, or on the original ellipsoid
+normalize $\phi_i\mu$. Each is comparable to a log-concave probability
+of bounded supremum on a bounded convex set. Indeed the log sine
+of each positive half-root is concave inside the alcove, the bump is
+log-concave, and the partition denominator is comparable to one.
+The mass estimates bound the normalized supremum. The same properties
+hold for the whole alcove with Haar probability.
+
+For such a law $\xi$ and $q=1,2$,
+$\norm{f-\xi f}_{L^q(\xi)}\ll\norm{\nabla f}_{L^q(\xi)}$.
+Apply Jensen along segments between independent endpoints. For the
+comparable log-concave density $w$,
+$w(x)w(y)\le\norm w_\infty w((1-t)x+ty)$.
+Change $x$ on the first half and $y$ on the second with inverse
+Jacobian $\le2^r$ and integrate the other over bounded volume.
+For mean-zero $g-1$, Hahn--Banach on gradients therefore yields
+\[
+ \int f(g-1)\,d\xi=\int\nabla f\cdot U\,d\xi,\qquad
+ \norm U_{q'}\ll\norm{g-1}_{q'}.
+\]
+Testing all smooth functions incorporates zero boundary flux.
+For $g\ge0$ interpolate densities linearly with fixed flux $U\xi$.
+The quadratic speed norm is at most $(1-t)^{-1/2}\norm U_2$.
+For differences of two densities both bounded below by $c>0$,
+the same construction bounds quadratic or maximum speed by the
+corresponding flux norm times a constant depending on $c$.
+
+For clarity, these weak fluxes suffice for couplings. Extend by zero
+to a large flat torus and convolve densities and flux in space with
+a smooth probability supported at radius $\epsilon$. Mix in
+$\epsilon$ uniform probability and scale the flux by $1-\epsilon$.
+Conditional Jensen preserves the speed bounds. The smooth flow pushes
+the starting law to the specified density at each time. Apply
+Minkowski to path lengths on this starting law and take weak limits.
+The local torus is large enough for Euclidean endpoint distances
+on the domain, where the image map is $Ca$-Lipschitz in normalized
+coordinates. For global flows use a large multiple of the period
+lattice in physical coordinates and periodic $T$. Replacing $dT_y$
+by $dT_x$ under convolution costs $O(\epsilon\norm U_\infty)$
+for bounded relative flux and densities bounded below on the domain,
+by Lipschitz continuity and conditional averaging. Take this limit
+at fixed scale. Continuous squared costs and open superlevel sets
+pass the two bounds to the same endpoint coupling.
+
+\subsection{Refinement and summation}
+Put $t_i=\lambda\phi_i$, $\xi_i=\phi_i\mu/m_i$ and
+$\sigma_a=\sum_i t_i\xi_i$. Coupling inside each ellipsoid gives
+image displacement $\le Ca$ from $\lambda$ to $\sigma_a$.
+Define $t_{ij},m_{ij},\xi_{ij}$ similarly for products. Use the
+common refinement $\sum t_{ij}\xi_{ij}$. If $t_i\ge m_i/2$,
+the corresponding conditional density relative to $\xi_i$ is
+$g=\sum_j\phi'_j m_i t_{ij}/(t_i m_{ij})$, and Jensen gives
+\[
+ t_i\norm{g-1}_{L^2(\xi_i)}^2\le
+ \frac{m_i}{t_i}\sum_j m_{ij}
+ \left(\frac{e_{ij}}{m_{ij}}-\frac{e_i}{m_i}\right)^2
+ \le2\sum_j e_{ij}^2/m_{ij}.
+\]
+For $t_i<m_i/2$ use the diameter and $t_i\le2e_i^2/m_i$, omitting
+zero masses. Apply local quadratic transport and repeat for columns.
+Gluing over the refinement and using \eqref{two} gives one image
+displacement $Z$ between successive approximations with
+\[
+ \norm Z_2\ll a\eta a^{-D/2},\qquad \norm Z_\infty\ll a,\qquad
+ \norm Z_p\ll\eta^{2/p}a^{1-D/p}\quad(p\ge2).
+\]
+
+Put $a_*=\eta^{2/(D+k)}$. When $a/2\ge C_0a_*$, both approximations
+have density at least $1/2$ relative to Haar by \eqref{two}.
+Row and column sums give
+$\sigma_a-\sigma_{a/2}=\sum_{ij}e_{ij}(\xi_i-\xi'_j)$.
+Enclose each pair in a fixed enlargement of the first ellipsoid.
+Both probabilities have bounded density relative to normalized
+Haar there. Use the $q=1$ flux for their difference in normalized
+coordinates, push back and express relative to $\mu$, dividing
+by the enlarged mass $\asymp M_i$. Including $e_{ij}$ gives
+\[
+ \norm{dT U_{ij}}_\infty\ll a|e_{ij}|/M_i,\qquad
+ \left\|dT\sum U_{ij}\right\|_2^2
+ \ll a^2\sum e_{ij}^2/M_i\ll a^2\eta^2 a^{-D}
+\]
+by bounded overlap and $m_{ij}\ll M_i$. The single summed flux
+along the density segment thus gives both the preceding quadratic
+bound and $\norm Z_\infty\ll a\eta a^{-(D+k)/2}$. Interpolation on
+this coupling gives $\norm Z_p\ll\eta a^{1-(D+k)/2+k/p}$.
+The fixed coarsest approximation differs from Haar in relative
+density by $O(\eta)$, handled by the whole-alcove maximum speed bound.
+
+Split at a dyadic scale in $[C_0a_*,2C_0a_*)$. For $p>D$ the fine
+exponent is positive and the coarse exponent negative. The triangle
+inequality and geometric sums, also at infinity, give
+\[
+ \eta^{2/p}a_*^{1-D/p}=\eta a_*^{1-(D+k)/2+k/p}=a_*^{1+k/p}.
+\]
+At and below $D$ use the Lipschitz image of the orbital estimate.
+In particular summing fine steps at $D$ would lose the sharp logarithm.
+
+\section{Joint characters and sharp image bounds}
+For the family in Theorem~\ref{images} the problem reduces exactly
+to $G$. Pushforward preserves all descending character moments.
+Conversely lift the central law on $G$ by Haar probability on each
+kernel coset. This lift is central, and averaging a representation
+over the kernel projects onto its invariant subspace, either zero or
+the whole space by normality and irreducibility. Thus all other
+moments vanish and the observed law is unchanged. The trivial
+quotient gives a point mass. Otherwise $G$ is connected semisimple.
+For this section write $K,r,m,D,k$ for the effective group and its
+parameters, so $D=D'$ and $k=k'$. Section~7 proves the upper
+bounds. The direct sum of the representations is now faithful.
+
+\subsection{Separation}
+A smooth separating map has rank $r$ somewhere in the free locus,
+since otherwise the open set of maximal rank has positive-dimensional
+fibers by the constant rank theorem. Shrink to a bi-Lipschitz box.
+Compactness separates a smaller box from the image of the exterior.
+Small image tents now recover \eqref{blocks} with $s=D$, including
+the first block at $h\asymp\eta^{2/(D+r)}$ for $p>D$ and infinity.
+For existence of finite character coordinates, fundamental characters
+on the cover generate the representation ring by highest-weight
+triangularity. They separate by Peter--Weyl. The central kernel acts
+diagonally, and invariant monomials are generated by powers of degree
+the kernel order in each variable and the finitely many invariant
+residual monomials with smaller exponents. Averaging interpolating
+polynomials on two distinct finite orbits shows separation. Retain
+the irreducible constituents of the generators, which all descend.
+Characteristic polynomials separate on $\SU$ and $\Sp$ by their
+eigenvalue parametrizations. In even special orthogonal groups an
+odd sign change can escape detection.
+
+\subsection{A scalar coordinate for the low and critical orders}
+Let $S=\sum_i\Re\chi_{\rho_i}$, a linear projection of $T$.
+Near the identity the torus Hessian is negative definite by faithfulness
+(the quadratic form is the negative squared matrix norm). Equality in $\Re\operatorname{Tr}U\le\dim U$ for a unitary
+matrix forces $U=I$, so the identity is the unique maximum. The gradient is locally invertible, so choose
+a free chart where $P(dS)\ne0$. Values sufficiently close to but
+below the maximum have all preimages in this neighborhood of definite
+Hessian and no critical points. On a compact subinterval the whole
+image density is bounded by finitely many submersion charts and the
+bounded Weyl density. Use $x=X(t,y)$ with $t=S(x)$ and $r-1$ linear
+coordinates $y$ on our chosen patch.
+
+Take dyadic steps $h=c_0\eta^{2/(D+1)}2^{-j}$ down to the last
+$h\ge C_1\eta^{2/D}$, and put $\ell=\eta^2h^{-D}$. Choose $c_0$
+small for $\ell/h$ uniformly large and $C_1$ large for
+$\sum\ell\ll C_1^{-D}$ small. Place disjoint intervals of lengths
+$\ell$ starting at $t_j$ inside the chart range. With nonnegative
+nonzero smooth interior cutoffs define
+\[
+ u=(t-t_j)/\ell,\quad \Phi(u)=u+u^2/2,\quad
+ F_h=\zeta(y)\psi(u)e^{i\ell\Phi(u)/h},\] \[
+ \mathcal L_h=h^2(\Delta+|\rho|^2)
+ \prod_{\beta>0}(h\partial_{\beta^\vee})^b
+\]
+where $\psi$ is supported in $(0,1)$ and $b\ge2$ is even.
+Add $cJ\Re(i^{-mb-2}\mathcal L_h F_h)\,dx_{\mathfrak t}$.
+After taking the real part the leading term inside the factor $cJ$
+is
+\[
+ |\nabla S|^2P(dS)^b(\Phi')^{mb+2}\zeta\psi\cos(\ell\Phi/h).
+\]
+Indeed derivatives missing the phase cost $O(h/\ell+h)$ in the
+finite expansion. This gives positivity of the resulting probability
+for small $c$, and the Laplacian factor annihilates the trivial
+character exactly.
+
+\begin{lemma}\label{phase}
+For $z=h|\xi|>0$ and $q=(r-1)/2$ one has
+\[
+ |\widehat F_h(\xi)|\ll_N\sqrt\ell\,h^{r/2}
+ \begin{cases}
+ z^{-q}&z<c',\\
+ 1&c'\le z\le C',\\
+ z^{-N}&z>C'.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+We detail the uniform stationary phase step (compare \cite{St}).
+Near either central normal, the height $\widehat\xi\cdot X(t,y)$,
+where $\widehat\xi=\xi/|\xi|$, has a unique critical point on a
+slightly enlarged patch by the implicit function theorem after
+shrinking the support. Its tangential Hessian is definite by twice
+differentiating $S(X)=t$ at a normal. Equivalently, in the graph
+coordinates the Hessian is the graph Hessian times the normal
+component of the direction. Translate the critical point to zero
+and use the positive square root of the signed Taylor remainder
+matrix to reduce locally to a fixed signed quadratic form. The
+coordinate change is smooth with uniformly invertible derivative
+there. For $|\xi|\ge1$ the tangential integral with smooth amplitude
+(including the coordinate Jacobian, excluding the $u$ cutoff and
+oscillation) takes the form
+\[
+ |\xi|^{-q}e^{i|\xi|G(t)}A(t,\widehat\xi,|\xi|),
+ \qquad |G'|\asymp1 .
+\]
+Indeed Fourier inversion of the transformed amplitude and the
+Gaussian integral with damping tending to zero leave, after extraction
+of $|\xi|^{-q}$, a bounded constant times a multiplier of modulus
+one. The amplitude and fixed parameter derivatives have uniformly
+integrable Fourier transforms by integration by parts. Off the
+stationary patch repeated integration by parts compensates any
+fixed number of parameter derivatives after removing the phase.
+The assertion on $G'$ follows from $dS(X_t)=1$ and normality.
+In rank one omit the tangential integration. Outside both normal
+cones the tangential gradient is bounded below, giving arbitrary
+decay by integration by parts.
+
+For $z<c'$ integrate once in $u$ first, with large parameter
+$\ell/h$ and phase $\Phi(u)+(h/\ell)\xi\cdot X(t_j+\ell u,y)$.
+Its derivative is $\Phi'+O(z)$ and the reciprocal has bounded
+tangential derivatives. The prefactor $\ell$ becomes $O(h)$.
+Tangential estimation gives $Ch(1+|\xi|)^{-q}
+\ll\sqrt\ell\,h^{r/2}z^{-q}$.
+
+In the middle range inside either cone, the reduced phase
+$\Phi(u)+(z/\ell)G(t_j+\ell u)$ has second derivative
+$1+O(z\ell)$, bounded away from zero for small maximum $\ell$.
+The one-dimensional integral is $O(\sqrt{h/\ell})$ by discarding
+where the derivative is below $\sqrt{h/\ell}$ in magnitude and
+integrating by parts on the two monotone sides. Multiply by
+$\ell|\xi|^{-q}$. Above $C'$ the first derivative has magnitude
+$\gg z$, and repeated integrations give
+$O_N(\ell|\xi|^{-q}(h/(\ell z))^N)$, sufficient since $\ell\ge h$.
+Outside the cones $O_N(\ell|\xi|^{-N})$ suffices by increasing $N$.
+The same bounds hold for conjugate phases.
+\end{proof}
+
+At $\xi=w\nu$ extract $h^m d_\omega$ up to a constant from the
+multiplier. The remaining low-frequency power is
+$2+m(b-1)-q>0$ since $m\ge r$, and the high-frequency decay is
+arbitrary. As $\sqrt\ell h^{r/2+m}=\eta$, dyadic summation gives
+\eqref{moment} for small $c$. Test in the image with
+$h\psi(u)\cos(\ell\Phi(u)/h)$, of uniformly bounded Lipschitz
+constant. The leading squared cosine contributes half the positive
+amplitude integral with relative error $O(h/\ell)$ by one integration
+by parts. Thus the gap is $\gg h\ell$, and both masses are $O(\ell)$.
+Lemma~\ref{tent} gives $\eta^2\sum h^{p-D}$ for the powered cost
+and the first scale for infinity. This proves the lower bounds
+through order $D$ for $T$ by the Lipschitz projection onto $S$,
+and all orders when $k=1$.
+
+For $\SO(4)$ the choice of interval avoids a genuine interior
+singularity. In cosine coordinates the density contains
+$(u-v)^2/\sqrt{(1-u^2)(1-v^2)}$. At opposite endpoints the numerator
+stays positive, so near zero trace the density grows like
+$\int_0^c dt/\sqrt{t(t+|s|)}\asymp\log(2/|s|)$ at trace $s$.
+The upper estimate in Section~7 required no bounded global density.
+
+\subsection{Localization in the full differential rank}
+Suppose $k\ge2$. The maximal rank locus is dense by analyticity
+of a nonzero minor. Thus arbitrarily near the identity we may
+choose a free point of rank $k$ where $P(dS)\ne0$ and the Hessian
+of $S$ is negative definite. Complete $S$ to a linear projection
+$U$ of $T$ onto $\R^k$ of rank $k$ there. Its local image is open.
+By Sard's theorem for $U$ on the whole torus choose a regular value
+$t_0$ in that image and a corresponding point $x_0$ still in the
+patch. The critical image is compact. Finitely many submersion
+charts and bounded Weyl density therefore give
+$\mu\{|U-t_0|\le h\}\ll h^k$ for small $h$, including all sheets.
+
+Take $F_h=\zeta(x)\varphi((U(x)-t_0)/h)$ with a nonnegative smooth
+cutoff supported in a small free patch and positive at $x_0$.
+Choose $\widehat\varphi$ nonnegative, even, smooth and nonzero,
+supported near $\pm e_1$, so $\varphi$ is real Schwartz. We claim
+\[
+ |\widehat F_h(\xi)|\ll_N h^{(r+k)/2}(1+h|\xi|)^{-N}.
+\]
+Outside small neighborhoods of $\pm dS_{x_0}$ in the $h\xi$
+variable, Fourier inversion of $\varphi$ gives phases with
+scaled gradient $h\xi-dU_x^*\theta$ of magnitude $\gg1+h|\xi|$
+on the smaller supports. Repeated integration by parts in $x$
+gives arbitrary powers of $h/(1+h|\xi|)$. Inside, $|\xi|\asymp h^{-1}$.
+Use $x=X(t,y)$ with $U(X)=t$. At the central normal the height
+Hessian along the fiber is, up to sign,
+\[
+ -(D_yX)^t(\nabla^2 S)(D_yX)/|dS_{x_0}|
+\]
+by differentiating $S(X)=t_1$ twice. Definiteness persists on
+shrinking the patch and the cones. Lemma~\ref{phase}'s tangential
+argument thus gives $O(h^{(r-k)/2})$, uniformly in $t$ (one for
+$r=k$). Integration of the Schwartz factor in $t$ costs $O(h^k)$.
+
+Use $\mathcal L_h$ with $b=2$ and add
+$(-1)^{m+1}cJ\mathcal L_h F_h$ against angular volume.
+Scaled derivatives are bounded and the mass vanishes for this
+increment. Extracting $h^m d_\omega$ from the multiplier leaves
+only polynomial growth in $h|\nu|$ against rapid decay. Thus the
+moment cost is $O(c h^{(D+k)/2}d_\omega)$. Take $h=\eta^{2/(D+k)}$.
+On $|U-t_0|\le c'h$ the leading term after removing $cJ$ is a
+positive constant times
+\[
+ \zeta(x)\int |dU_x^*\theta|^2 P(dU_x^*\theta)^2
+ \cos(\theta\cdot(U-t_0)/h)\widehat\varphi(\theta)\,d\theta .
+\]
+The integral is uniformly positive by the choice of normal and
+small $c'$. Terms with a derivative on a cutoff or a higher
+derivative of $U$ cost $O(h)$ by the product rule. For a unit
+tent on this ball, the inner patch contributes $\gg h^k$ by
+submersion, the rest has the same leading sign, and the integrated
+error is $O(h^{k+1})$. A tent of height $h$ therefore has gap
+$\gg h^{k+1}$ with marginal support masses $O(h^k)$.
+Lemma~\ref{tent} gives $h^{1+k/p}$ for $U$, hence also for $T$.
+Choose the scalar intervals and the entire $S$-projection of this
+patch in separate subintervals. Give each construction half the
+moment budget by reducing amplitudes. The tests then retain their
+gaps and one smooth law works for every order for this fixed $T$.
+
+\subsection{Single characters}
+A nonconstant real character has maximal rank one. For a single
+non-real-valued character write $T=(S,V)$ with $V$ its imaginary
+part. In rank one Weyl inversion forces reality. For $r\ge2$,
+if the rank never exceeded one, $dV$ would vanish along all
+regular levels of $S$. Near the unique maximum each sufficiently
+high level is a connected sphere in Morse coordinates, and there
+are no other preimages. Thus $V$ is constant there. Inversion
+preserves the level and negates $V$, forcing zero on an open set
+and hence everywhere by analyticity. This contradiction proves
+rank two. The defining character of $\SU(n)$ for $n\ge3$ is
+non-real-valued already on scalar matrices. For $\SU(3)$ the trace
+and its conjugate determine the characteristic polynomial. The
+other defining traces in the table are real by orthogonality or
+conjugate pairing. This finishes Theorem~\ref{images}.
+
+\section{Arithmetic consequences}
+The character inequalities below hold for every nonempty sampling
+set, even when the displayed tolerance is at least one. We apply
+the transport estimates as $\eta\to0$, in particular for sufficiently
+large $q$ with the family parameters fixed. Write
+$p_0=\mathrm{char}\,\F_q$.
+\begin{corollary}\label{curve}
+Let $U=\mathbb P^1-S$ over $\F_q$ have $b\ge1$ geometric punctures.
+Fix a prime $\ell_{\rm ad}\ne p_0$ and an embedding of
+$\overline{\mathbb Q}_{\ell_{\rm ad}}$ into $\mathbb C$.
+Suppose a normalized lisse system has arithmetic image in a nontrivial
+connected semisimple algebraic group $G$ over that coefficient field,
+Zariski dense geometric image there, and at every closed point the
+semisimplification of geometric Frobenius conjugate into the compact
+form $K$ after this embedding. Denote its class by $\theta_t$. If a faithful
+realization has upper breaks bounded by $b_x\ge0$ at the punctures,
+the empirical law on $U(\F_q)$, when nonempty, satisfies
+\eqref{moment} at $\alpha=1$ with
+\[
+ \eta=\frac{\sqrt q}{\#U(\F_q)}\left(b-2+\sum_{x\in S} b_x\right).
+\]
+\end{corollary}
+\begin{proof}
+Compose first over the coefficient field with each nontrivial
+irreducible algebraic representation $\pi$ corresponding to a compact
+irreducible. Its rank is $d_\pi$ and it is pure of weight zero
+(using the compactness hypothesis at all closed points). Higher
+inertia above $b_x$ is already trivial in the faithful representation,
+hence $\mathrm{Swan}_x(\pi)\le b_xd_\pi$. Affineness and lissity
+give $H_c^0=0$, and duality gives $H_c^2=0$ since the dual has no
+geometric invariants. The trace formula and Grothendieck--Ogg--Shafarevich
+formula \cite[Section~3.6, (3.6.3)]{Ka}, with weights at most one
+on $H_c^1$ by Deligne \cite[Theorem~3.3.1]{De}, give
+\[
+ \left|\sum_{t\in U(\F_q)}\chi_\pi(\theta_t)\right|
+ \le\sqrt q\dim H_c^1
+ =\sqrt q\left((b-2)d_\pi+\sum_{x\in S}\mathrm{Swan}_x(\pi)\right).
+\]
+Division and complex conjugation prove the claim uniformly in $\pi$.
+A zero bracket for a nonempty sample would force Haar class law by
+character completeness, impossible for finite support.
+\end{proof}
+For $\eta\asymp q^{-1/2}$ the resulting orbital upper bounds are
+\[
+ \begin{cases}
+ q^{-1/D}&p<D,\\
+ q^{-1/D}(\log q)^{1/D}&p=D,\\
+ q^{-1/(2D)-1/(2p)}&p>D.
+ \end{cases}
+\]
+The supercritical smooth image bound is $O(q^{-(1+k/p)/(D+k)})$.
+These consequences give no matching lower bound for a specified
+arithmetic family.
+
+For half-Tate normalization choose the square root of $q$ mapping
+to the positive real root. At degree $e$ multiply geometric
+Frobenius of weight $w$ by $(\sqrt q)^{-ew}$.
+
+\begin{corollary}
+For fixed $n\ge2$ and nontrivial additive character $\psi$, use the
+full normalized Kloosterman classes indexed by $a\in\F_q^\times$
+with standard trace
+\[
+ (-1)^{n-1}q^{-(n-1)/2}
+ \sum_{\substack{x_i\in\F_q^\times\\x_1\cdots x_n=a}}
+ \psi(x_1+\cdots+x_n).
+\]
+For the groups below, \eqref{moment} holds unconditionally at
+$\alpha=1$ with $\eta=\sqrt q/[n(q-1)]$. The corresponding transport
+upper bounds hold as $q\to\infty$.
+\[
+\begin{array}{c|c|c}
+ &K&D\\ \hline
+ n\text{ even}&\Sp(n)&n(n+1)/2\\
+ n\text{ odd},\ p_0\ne2&\SU(n)&n^2-1\\
+ n\text{ odd},\ p_0=2,\ n\ne7&\SO(n)&n(n-1)/2\\
+ (n,p_0)=(7,2)&G_2&14
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Katz \cite[Theorem~4.1.1(1)--(4)]{Ka} gives the trace sign,
+weight $n-1$, tameness at zero and Swan conductor one at infinity.
+Use the normalization and geometric monodromy in
+\cite[Section~11.0 and Theorem~11.1]{Ka} and arithmetic containment
+in \cite[Corollary~11.3]{Ka}. In the exceptional case the normalizer
+of $G_2$ in $\SO(7)$ is $G_2$ since automorphisms are inner and
+the scalar centralizer there is trivial. The explicit inequality
+in \cite[Theorem~11.4, p.~180]{Ka} at extension degree one gives
+\[
+ \left|\sum_{a\in\F_q^\times}\chi_\pi(\theta_a)\right|
+ \le d_\pi\sqrt q/n\qquad(\pi\ne1).
+\]
+This supplies the factor $1/n$ directly. In particular for $n=7$
+in characteristic two the seven-dimensional trace has
+$W_\infty\ll q^{-1/15}$ by Theorem~\ref{images}.
+\end{proof}
+
+\begin{corollary}
+In odd characteristic fix $g\ge1$ and monic squarefree $f$ of degree
+$2g$. For $t\in U(\F_q)=\{t\in\F_q:f(t)\ne0\}$ take the smooth
+projective models of $y^2=f(x)(x-t)$. The normalized first cohomology
+classes of these curves, equivalently of their Jacobians, satisfy
+\eqref{moment} unconditionally at $\alpha=1$ for $K=\Sp(2g)$,
+$D=g(2g+1)$ and $\eta=(2g-1)\sqrt q/\#U(\F_q)$ whenever
+$U(\F_q)\ne\varnothing$. The corresponding transport upper bounds
+hold as $q\to\infty$.
+\end{corollary}
+\begin{proof}
+Katz and Sarnak \cite[Section~10.1.1, Lemma~10.1.12 and Theorem~10.1.16]{KS}
+give tameness and geometric symplectic monodromy for this moving
+branch point family. For $g=1$ an affine change over the algebraic
+closure sends the fixed roots to $0,1$ and gives the Legendre
+family after scaling $y$. See \cite[Chapter~15, p.~73]{KM} for
+tameness and geometric $\mathrm{SL}_2$. The Weil bounds at every
+closed point give purity of weight zero after normalization.
+The Weil pairing after half-Tate normalization
+places the arithmetic image in the symplectic group. There are
+$2g+1$ geometric punctures including infinity, giving the stated
+constant by Corollary~\ref{curve}.
+\end{proof}
+
+\begin{corollary}[Abelian surfaces]
+For the preceding genus-two Jacobians, $K=\Sp(4)$ and $D=10$.
+Uniformly in the allowed quartic, the orbital upper bounds are
+\[
+ W_p\ll_p
+ \begin{cases}
+ q^{-1/10}&p<10,\\
+ q^{-1/10}(\log q)^{1/10}&p=10,\\
+ q^{-1/20-1/(2p)}&p>10 .
+ \end{cases}
+\]
+For $p>10$ the defining trace and fixed separating characters have
+bounds $O_p(q^{-(1+1/p)/11})$ and $O_p(q^{-(1+2/p)/12})$,
+respectively, including infinity.
+\end{corollary}
+\begin{proof}
+Here $\#U(\F_q)=q-O(1)$ and the tolerance is $3\sqrt q/\#U(\F_q)$.
+Apply Theorems~\ref{orb} and~\ref{images} with image ranks one and two.
+\end{proof}
+
+\begin{corollary}
+For a fixed object with nontrivial compact connected semisimple
+Sato--Tate group $K$, suppose its good-prime law through $X$ satisfies
+$|\lambda_X\chi_\omega|\le C d_\omega X^{-1/2}\log^a(2XF)$ for
+all nontrivial weights with the same $C$, $a\ge0$.
+The distance upper bounds at $\alpha=1$ hold with
+$\eta=C'X^{-1/2}\log^a(2X)$.
+\end{corollary}
+\begin{proof}
+Smooth at radius $X^{-2}$. With $u=F/X^2$ use
+$\log(2XF)\le3\log(2X)+\log^+u$. The multiplier bound
+$C_N(1+u)^{-N}$ absorbs the excess logarithm, giving
+\eqref{moment} for the smoothed law only.
+The additional orbital or fixed Lipschitz image cost is $O(X^{-2})$.
+The implication assumes the stated uniform estimates.
+We make no inference from GRH alone.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Finite checks}
+The accompanying deterministic certificate uses no random seed.
+It checks the exponent identities by rational arithmetic and mixed
+tail differences on grids of up to four factors with six levels each.
+Delayed transfers use two-point conditional models at delays two
+through four. Dropping a double transfer supplies a negative control.
+Floating comparisons of regrouped sums use relative tolerance
+$2\cdot10^{-10}$ with magnitude floor $10^{-35}$. The program also
+checks a rank-one energy sum, root multipliers, sign recursion,
+ellipsoid volumes and a quadratic phase example. For the energy
+pairing it uses sine frequencies 1 through 33 on the interior grid
+$j\pi/257$ with absolute tolerance $10^{-14}$. The sign recursion
+runs to level ten at the 37th roots of unity with relative tolerance
+$10^{-11}$. The phase test uses $2^{15}$ midpoints for the integral
+of $\cos(Rx^2)$ on $[0,1]$ at $R=2^3,\ldots,2^9$, checking that
+the result times $\sqrt R$ lies between $0.3$ and $1$.
+
+Additional tests compare geometric sums with the continuous tail
+integral across the transition, check a two-component determinant
+quotient and induced dihedral matrices, and measure local Weyl mass
+powers in types $A_1^2,A_2,C_2,G_2$. They test differential ranks,
+the genus-two exponents and small prime-field trace sums. The tests use no monodromy inference or simulation of the
+Gram--Schmidt walk.
+
+Here are selected exact exponents of $\eta$ from the rational tests.
+The first three columns of powers concern the standard trace and
+the last column concerns separating characters.
+\[
+\begin{array}{c|r|ccc|c}
+ K&D&p=D&p=2D&p=\infty&\text{separating},\ p=\infty\\ \hline
+ \SU(2)&3&2/3&7/12&1/2&1/2\\
+ \SU(3)&8&1/4&9/40&1/5&1/5\\
+ \Sp(4)&10&1/5&21/110&2/11&1/6\\
+ \SO(4)&6&1/3&13/42&2/7&1/4\\
+ G_2&14&1/7&29/210&2/15&1/8
+\end{array}
+\]
+At $p=D$ the power is accompanied by $L^{1/D}$. These finite tests
+illustrate the estimates. All infinite-frequency bounds and the
+existence of the rounding are proved above using the stated inputs.
+
+\section*{Data and Code Availability}
+The accompanying repository includes the manuscripts, a standalone
+Python verification program, and an automated Node.js consistency
+checker. All test data are generated in memory.
+No external dataset is required.
+
+\clearpage
+\begin{thebibliography}{BDGL19}
+\bibitem[BDGL]{BDGL}
+N. Bansal, D. Dadush, S. Garg and S. Lovett,
+\emph{The Gram--Schmidt walk: a cure for the Banaszczyk blues},
+in \emph{Proceedings of the 50th Annual ACM SIGACT Symposium on
+Theory of Computing}, ACM, 2018, 587--597.
+Preprint \href{https://arxiv.org/abs/1708.01079}{arXiv:1708.01079}.
+
+\bibitem[Bo20]{Bo20}
+B. Borda, \emph{Berry--Esseen smoothing inequality for the Wasserstein
+metric on compact Lie groups},
+\href{https://arxiv.org/abs/2005.04925}{arXiv:2005.04925} (2020).
+
+\bibitem[Bo21]{Bo21}
+B. Borda, \emph{Empirical measures and random walks on compact spaces
+in the quadratic Wasserstein metric},
+\href{https://arxiv.org/abs/2110.00295v2}{arXiv:2110.00295v2}
+(2021, revised 2022).
+
+\bibitem[BC25]{BC}
+B. Borda and J.-C. Cuenin, \emph{Smoothing inequalities for transport
+metrics in compact spaces},
+\href{https://arxiv.org/abs/2510.21380}{arXiv:2510.21380},
+24 October 2025.
+
+\bibitem[BrD]{BtD}
+T. Br\"ocker and T. tom Dieck, \emph{Representations of Compact Lie
+Groups}, Graduate Texts in Mathematics 98, Springer, New York, 1985.
+
+\bibitem[De80]{De}
+P. Deligne, \emph{La conjecture de Weil. II},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{52} (1980), 137--252.
+
+\bibitem[Ka88]{Ka}
+N. M. Katz, \emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups},
+Annals of Mathematics Studies 116, Princeton University Press,
+Princeton, NJ, 1988.
+
+\bibitem[Ka12]{KM}
+N. M. Katz, \emph{Convolution and Equidistribution: Sato--Tate Theorems
+for Finite-Field Mellin Transforms}, Princeton University Press,
+Princeton, NJ, 2012.
+
+\bibitem[KS99]{KS}
+N. M. Katz and P. Sarnak, \emph{Random Matrices, Frobenius Eigenvalues,
+and Monodromy}, American Mathematical Society Colloquium Publications
+45, American Mathematical Society, Providence, RI, 1999.
+
+\bibitem[KU]{KU}
+E. Kowalski and T. Untrau, \emph{Wasserstein metrics and quantitative
+equidistribution of exponential sums over finite fields},
+\href{https://arxiv.org/abs/2505.22059v2}{arXiv:2505.22059v2} (2025).
+
+\bibitem[MST]{MST}
+OpenAI, Gemini and omoriray, \emph{Maximal Sato--Tate Discrepancy in
+Large Boxes and Sharp Powers for Angular Wasserstein Distances},
+preprint v3.1.0, December 23, 2026, source at commit
+\href{https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein/blob/6bd95647335db54c7c59c8c80080dbec6c4fad62/paper/main.tex}{\texttt{6bd9564}},
+DOI \href{https://doi.org/10.5281/zenodo.25564669}{10.5281/zenodo.25564669}.
+
+\bibitem[Pe18]{Pe}
+R. Peyre, \emph{Comparison between $W_2$ distance and $\dot H^{-1}$
+norm, and localization of Wasserstein distance}, ESAIM Control Optim.
+Calc. Var. \textbf{24} (2018), 1489--1501.
+
+\bibitem[Ra]{Ra}
+A. M. Rahimi, \emph{Wasserstein rates of all orders for the Sato--Tate
+law of Kloosterman sums},
+\href{https://arxiv.org/abs/2610.16169v2}{arXiv:2610.16169v2},
+3 November 2026.
+
+\bibitem[Ru59]{Ru}
+W. Rudin, \emph{Some theorems on Fourier coefficients},
+Proc. Amer. Math. Soc. \textbf{10} (1959), 855--859.
+
+\bibitem[St93]{St}
+E. M. Stein, \emph{Harmonic Analysis: Real-Variable Methods,
+Orthogonality, and Oscillatory Integrals}, Princeton Mathematical
+Series 43, Princeton University Press, Princeton, NJ, 1993.
+
+\bibitem[Vi09]{Vi}
+C. Villani, \emph{Optimal Transport: Old and New}, Grundlehren der
+mathematischen Wissenschaften 338, Springer, Berlin, 2009.
+\end{thebibliography}
+\end{document}
