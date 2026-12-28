@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '2.0.0';
+const version = '3.0.0';
+const pages = 41;
 const date = '2026-12-28';
 const longDate = new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const release = longDate + ' (v' + version + ')';
@@ -31,7 +32,14 @@ for (const path of ['paper', 'scripts', 'README.md', 'CITATION.cff', '.zenodo.js
 
 const main = read('paper/main.tex');
 const submission = read('paper/tlms-submission.tex');
-assert.ok(submission === main, 'Manuscripts must be identical');
+assert.ok(readFileSync('paper/main.tex').equals(readFileSync('paper/tlms-submission.tex')),
+  'Manuscripts must be byte-identical');
+for (const edition of ['main', 'tlms-submission']) {
+  const log = 'paper/' + edition + '.log';
+  if (existsSync(log)) {
+    assert.ok(read(log).includes('Output written on ' + edition + '.xdv (' + pages + ' pages,'), log);
+  }
+}
 assert.ok(main.includes('\\date{' + release + '}'));
 assert.ok(main.includes('hypertexnames=false'));
 
@@ -51,7 +59,10 @@ for (const source of [main, submission]) {
   }
   for (const label of labels) assert.ok(refs.includes(label), 'Unused label ' + label);
   for (const key of ['orb', 'profile', 'small', 'op', 'dyadic', 'cross', 'components', 'sample',
-    'walk', 'images', 'localmap', 'joint', 'partial']) assert.ok(labels.includes(key), 'Missing label ' + key);
+    'walk', 'images', 'localmap', 'joint', 'partial', 'general', 'reductive', 'mixed', 'circle',
+    'tails', 'tailtable', 'buffer', 'stoploss', 'circleloss', 'extension', 'nosample', 'stability', 'split']) {
+    assert.ok(labels.includes(key), 'Missing label ' + key);
+  }
   assert.ok(tex.includes('arXiv:2510.21380') && tex.includes('arXiv:2505.22059v2'));
   assert.ok(tex.includes('arXiv:2610.16169v2') && tex.includes('Theorem~11.4'));
   const disclosure = tex.indexOf('\\subsection{Methodology and AI Assistance Disclosure}');
@@ -107,6 +118,7 @@ const readme = read('README.md');
 assert.ok(readme.startsWith('# Compact-Lie-Wasserstein v' + version + '\n\n**' +
   metadata.title + '**\n\n' + author + ' | ' + date));
 assert.ok(readme.includes(release));
+assert.ok(readme.includes(pages + ' pages per edition'));
 for (const path of ['.github/workflows/ci.yml', '.gitignore']) {
   assert.ok(read(path).startsWith('# v' + version + ' | ' + date + ' | ' + author + '\n'), path);
 }
@@ -114,4 +126,5 @@ for (const text of [metadata.description, cff, readme]) {
   assert.doesNotMatch(text.replace(/\s+/g, ' '), unfinished);
 }
 execFileSync('python', ['-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
+execFileSync('python', ['-B', 'scripts/verify_reductive.py'], { stdio: 'inherit' });
 console.log('PASS ASCII, manuscript sync, labels, citations, release metadata and available logs');

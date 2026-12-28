@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups},
+\hypersetup{pdftitle={Sharp Wasserstein bounds from character moments on compact Lie groups},
 pdfauthor={omoriray}}
 \setlength{\emergencystretch}{2em}
 \setlength{\textwidth}{5.85in}
@@ -25,23 +25,27 @@ pdfauthor={omoriray}}
 \newcommand{\SO}{\mathrm{SO}}
 \newcommand{\Sp}{\mathrm{USp}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\title[Character moments and transport]{Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups}
+\title[Character moments and transport]{Sharp Wasserstein bounds from character moments on compact Lie groups}
 \author{omoriray}
-\date{December 28, 2026 (v2.0.0)}
+\date{December 28, 2026 (v3.0.0)}
 \subjclass[2020]{Primary 60B15; Secondary 22E45, 49Q22, 11T23}
 \keywords{Wasserstein distance, characters, Kloosterman sums, Sato--Tate law}
 \begin{document}
 \begin{abstract}
 We determine the worst Wasserstein distance to Haar measure under
-dimension-weighted character bounds on compact connected semisimple
-groups. Above spectral dimension two, one smooth law forces a sharp
+dimension-weighted character bounds on compact Lie groups.
+Above spectral dimension two, one smooth law forces a sharp
 displacement tail at every relevant scale for every coupling.
 Dyadic Fourier energy bounds suffice without centrality. We give
 uniform transitions at all critical orders and quantify the cost of
-unequal component masses on finite extensions. For normalized
-characters the critical order is the group dimension. Even on
-products, reciprocal tolerance is the sharp sample size for the
-entire displacement profile. For joint characters we identify the
+unequal component masses on finite extensions. We distinguish
+single-threshold tails from simultaneous transport on the circle
+and at spectral dimension two. For normalized characters on connected
+semisimple groups, reciprocal tolerance is the sharp sample size for
+the entire displacement profile. A torus in the identity component
+precludes finite samples at small tolerance. We quantify the cost of
+traceless Fourier errors. For joint characters on connected
+semisimple groups we identify the
 effective dimension and differential rank governing transport.
 Applications include hyper-Kloosterman sums and joint Frobenius
 coefficients of hyperelliptic Jacobians.
@@ -50,6 +54,15 @@ coefficients of hyperelliptic Jacobians.
 \tableofcontents
 
 \section{Introduction and results}
+We first treat the connected semisimple case, including its sampling
+and image problems. Section~\ref{general} gives the general orbital
+and group results. Theorem~\ref{reductive} adds central frequencies
+to the rank and treats the circle endpoint. Theorem~\ref{tails}
+determines how the answer changes when one may recouple at each
+threshold. Theorem~\ref{extension} includes arbitrary component actions
+and the obstruction to finite sampling, and Theorem~\ref{stability}
+separates scalar and traceless Fourier errors.
+
 Let $K$ be a nontrivial compact connected semisimple Lie group with a
 fixed bi-invariant Riemannian metric. Write $K^\sharp$ for the set of
 conjugacy classes, with distance the minimum group distance between
@@ -264,8 +277,9 @@ OpenAI and Gemini assisted with mathematical research, drafting,
 critical review of the proofs, and computational verification.
 The proofs combine Fourier estimates, transport flows, and multiscale
 rounding. Section~9 uses the cited monodromy and weight theorems.
-A standalone Python verification program tests the finite examples
-in Appendix~A. An automated Node.js consistency checker compares
+A standalone Python verification program and an independent exact
+arithmetic program test finite examples in Appendix~A.
+An automated Node.js consistency checker compares
 the two manuscripts and validates references and release metadata.
 No proof assistant was used.
 
@@ -894,7 +908,7 @@ quotient term is $d_0(|\tau|/2)^{1/p}$ for $\tau\ne0$ and zero
 otherwise. Haar conditionals attain it for every $|\tau|\le\eta$.
 At infinity every nonzero imbalance therefore costs exactly $d_0$
 for those conditionals. The determinant obstruction also applies
-to $\mathrm O(2)$, whose circle lies outside the proposition.
+to $\mathrm O(2)$, treated in Theorem~\ref{extension}.
 
 \section{Counting samples and rounding on a simple group}
 \subsection{Obstructions and independent sampling}
@@ -2220,7 +2234,492 @@ This deterministic smoothing implication makes no assertion
 that a good-prime law satisfies the input estimate.
 \end{proof}
 
-\clearpage
+\section{Central tori, components and stability}\label{general}
+Throughout this section $K$ may be any nontrivial compact connected
+Lie group. Write $c=\dim Z(K)^\circ$, let $r_0$ be the semisimple
+rank, and retain the number $m$ of positive roots. Use
+\begin{equation}\label{mixed}
+ r=c+r_0,\qquad D=r+2m,\qquad s=r+2m\alpha,\qquad
+ B=r+m(1+\alpha).
+\end{equation}
+The moment condition is on the \emph{whole} dual, including every
+multiple of each character of the abelianization. The cost on classes
+and the group bounds refer respectively to \eqref{moment} and
+\eqref{op}. On $K$ the group conclusions also hold under
+\eqref{dyadic}. Write $R_p$ for the orders below.
+
+\begin{theorem}[Connected groups]\label{reductive}
+For $D>1$ Theorem~\ref{orb} and Propositions~\ref{profile}
+and~\ref{small} hold with \eqref{mixed}, including the common
+couplings and simultaneous smooth lower examples. For the circle,
+uniformly for $1\le p\le\infty$,
+\begin{equation}\label{circle}
+ F_p\asymp R_p(\eta)=\eta\min\{p,L\}.
+\end{equation}
+One coupling for each admissible law satisfies
+$Z\le C\eta L$ and $\Pr(Z>v)\le C\exp(-b v/\eta)$ for $v>0$.
+One smooth density between $1/2$ and $3/2$ gives all the lower
+bounds in \eqref{circle}.
+\end{theorem}
+
+\begin{proof}
+Here are details of the reduction in the presence of a center.
+An invariant inner product identifies the orthogonal complement of
+the brackets with the center, since
+$\langle X,[Y,Z]\rangle=\langle[X,Y],Z\rangle$. The complement of
+the center is a sum of compact simple ideals, by successively
+splitting off minimal ideals orthogonally (commuting orthogonal
+ideals, with any abelian summand central). Using the simply connected
+compact simple factors as in Section~2, multiplication from
+$T^c\times S$, where $T^c=Z(K)^\circ$ and $S$ is their product,
+has invertible differential. Its image is open and hence all of $K$.
+The kernel is discrete, compact and central by connectedness.
+Irreducibles upstairs have the form
+$e^{i\langle n,x\rangle}\chi_\omega(y)$ in character notation,
+by the scalar action of the torus. Triviality on the kernel imposes
+a finite-index lattice condition, since multiplication of all weights
+by the kernel order kills the central characters. The Weyl group
+acts trivially on $n$. With the pulled back metric,
+\[
+ F=\max(1,|(n,\omega+\rho)|),\quad
+ \Lambda=|n|^2+|\omega+\rho|^2-|\rho|^2,\quad
+ d=P(\omega+\rho)/P(\rho).
+\]
+These formulas follow by separation of the Laplacian and the
+semisimple formulas of Section~2. Regard $P$ as independent of the
+central coordinates. Empty products are one. The interior cone count
+in \eqref{shell} uses all $r$ lattice directions, with $d\asymp R^m$
+on a subcone away from the root walls. This proves both shell
+estimates, including for pure tori. No lower bound on $d$ along
+the central axis is needed.
+
+If $D>1$, then $B>1$ and Section~3 applies without change. In
+Section~4 use full $r$-dimensional boxes and the full flat Laplacian
+in $b_h$. The alternant acquires just the central phase. The factor
+$h^2|\rho|^2-|h(n,\omega+\rho)|^2$ still kills the constant
+representation, while the root derivatives still give $P^k$.
+Thus \eqref{mult} holds even with $m=0$, when its small-argument
+power is two. Take an ordinary off-origin cube in the torus case.
+In all cases $J\asymp t^m$ on $tQ$, so the moving block mass and
+moment cost are still $t^D$ and $O(t^{D/2}h^{s/2}d^\alpha E(hF))$.
+At $s=2$ the extra possibilities have $r=2$ and $m\alpha=0$,
+exactly what the logarithmic test needs for $F^{m\alpha}\ll d^\alpha$.
+The case $s<2$ here is semisimple. This proves the assertion for
+$D>1$ by the displayed constructions, using free boxes downstairs.
+
+On the circle $B=s=D=1$. Take $t_0=C_0\eta$ and use the first
+flow in Section~3, then undo smoothing at cost at most $t_0$.
+By \eqref{vel} each shell of $U$ has supremum $O(\eta)$
+and quadratic norm $O(\eta R^{-1/2})$, with rapid decay above
+$1/t_0$. The total supremum is $O(\eta L)$. The first $j$ dyadic
+shells contribute at most $Cj\eta$ to path length. By Minkowski
+and the lower density bound the remaining length has quadratic
+norm $O(\eta 2^{-j/2})$. Chebyshev at an additional distance
+$C\eta$ gives the stated exponential bound. Integrating it gives
+$O(p\eta)$, for instance by bounding $x^p e^{-x}$ by $(p/e)^p$
+after halving the exponential rate.
+
+Use unit period and work in a short arc about a point called zero
+in local coordinates. Fix a nonnegative smooth bump $\psi$ of
+integral one supported in $(1,2)$ and put
+\[
+ b_h(x)=h^{-1}(\psi(x/h)-\psi(-x/h)),\qquad
+ f(x)=1+\epsilon\eta\sum_{h=h_*4^{-j}\ge\eta,\ j\ge0} b_h(x)
+\]
+for small fixed $h_*$ and $\epsilon>0$. The supports are disjoint.
+Each Fourier coefficient of $b_h$ at $n\ne0$ is
+$O(\min(|n|h,1/(|n|h)))$ by cancellation and integration by parts.
+Thus $f$ satisfies the bounds after a fixed reduction of $\epsilon$.
+
+For $1\le p\le L$ take $u=h_*e^{-p/2}/4$. Every interval
+$[x,3h_*]$ with $u\le x\le2u$ has excess $\gg\eta p$,
+by counting $h\ge2u$, since $u/\eta\to\infty$ uniformly and
+all smaller packets contribute nonnegatively. The same holds
+with the right end anywhere in $[3h_*,3h_*+u]$. For any coupling
+average the mass leaving the interval over both endpoints
+independently and uniformly. A short pair ($Z\le u$) can exit
+only if an interval endpoint lies on its short arc. Such a pair
+contributes at most $2Z/u$ and must start in the union of two boundary
+strips of total mass $O(u)$. Long pairs contribute at most one.
+Writing $A=\norm Z_p$, H\"older and Markov give
+\[
+ \eta p\ll A u^{-1/p}+(A/u)^p .
+\]
+Here $u^{1/p}\gg1$ and $\eta p\le u$ for small $\eta$.
+Either term gives $A\gg\eta p$, since
+$u(\eta p)^{1/p}\ge u^{1/p}\eta p$. Monotonicity at $L$
+finishes the proof.
+\end{proof}
+
+For example $\mathrm U(n)$ has $r=n$, $D=n^2$ and
+$s=n+n(n-1)\alpha$. Indeed the diagonal torus contributes $n$
+coordinates and the upper triangular entries give the positive
+roots $e_i-e_j$. For $S^1\Sp(2g)$ in $\mathrm U(2g)$ the
+multiplication kernel has order two (the scalar symplectic matrices
+are $\pm I$). The roots $e_i\pm e_j$ for $i<j$ and $2e_i$ give
+$r=g+1$, $D=1+g(2g+1)$ and $s=g+1+2g^2\alpha$.
+Indeed for the standard symplectic form the complexified
+infinitesimal equation gives blocks $A,B,C,-A^t$ in row order,
+with $B,C$ symmetric. The diagonal torus with entries
+$z_i,z_i^{-1}$ on the two halves acts on $A_{ij}$ by $z_i/z_j$
+and on $B_{ij},C_{ij}$ by $z_i z_j$ and its inverse.
+For a pure torus of dimension $c$ one has $s=D=c$ at every
+$\alpha$. In particular at $\alpha=1$ and $D>2$ the three orders
+are $\eta^{2/D}$, $\eta^{2/D}L^{1/D}$ and $\eta^{1/D+1/p}$.
+
+\subsection{Optimizing one threshold}
+Let $\mathcal T(a)=\sup_\lambda\inf_\gamma\Pr_\gamma(Z>a)$,
+with the same laws as in Theorem~\ref{reductive}, and $\gamma$
+ranging over couplings to Haar. This order of quantifiers matters.
+\begin{theorem}\label{tails}
+For $s\ge2$ or $K$ a circle, use the following profiles.
+\begin{equation}\label{tailtable}
+\begin{array}{c|c|c|c}
+ &a_-&a_+&P_\eta(a)\\ \hline
+ s\ge2&\eta^{2/s}&H&\eta^2a^{-s}\\
+ K=S^1&\eta^2&\eta L&(\eta^2/a)(1+\log(a/\eta^2))^2
+\end{array}
+\end{equation}
+For fixed positive constants $b,C$ depending only on the structural
+parameters,
+\[
+ \mathcal T(ba)\gg P_\eta(a),\qquad
+ \mathcal T(a)\ll P_\eta(a)\quad(a_-\le a\le a_+),\qquad
+ \mathcal T(Ca_+)=0 .
+\]
+Thus the scale comparisons also cover the saturation and cutoff
+up to constant factors. For $s\ge2$ one smooth example suffices at
+all thresholds. At $s=2$ the sharp simultaneous quadratic estimate is
+\begin{equation}\label{stoploss}
+ \E (Z-Ca)_+^2\ll\eta^2(1+\log(H/a)),\qquad
+ \E (Z-ba)_+^2\gg\eta^2(1+\log(H/a))
+ \quad(\eta\le a\le H),
+\end{equation}
+with one coupling for the upper bound and one law against every
+coupling for the lower bound.
+On the circle the corresponding simultaneous estimates are
+\begin{equation}\label{circleloss}
+ \E(Z-v)_+\ll\eta e^{-b v/\eta},\qquad
+ \E(Z-bv)_+\gg\eta e^{-v/(2\eta)}
+ \qquad(\eta\le v\le\eta L).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The cutoff follows from Theorem~\ref{reductive}. For $s>2$
+use Proposition~\ref{profile}. The moving blocks there still prove
+the lower tail for $s=2$, as their packing, multiplier and test
+estimates use only $s>0$. For \eqref{stoploss} the upper estimate
+was proved using \eqref{cross}. Integrate the moving lower tail
+on $[2ba,2bH]$ with $2b$ below its threshold constant, adding a
+final interval up to that constant times $H$. This gives both terms.
+
+For \eqref{circleloss} integrate the exponential upper tail.
+In the averaged interval proof of \eqref{circle} set $p=v/\eta$.
+The average escaping mass is $\gg v$. For $Z\le u$ write
+$Z\le bv+(Z-bv)_+$ in the boundary strips. The constant part
+contributes $O(bv)$ after averaging, by the strip mass bound.
+For $Z>u$ use $1\le2(Z-bv)_+/u$ since $v\le u$ and $b\le1/2$.
+Taking $b$ small forces $\E(Z-bv)_+\gg uv$, as claimed.
+
+We prove the single-threshold upper bound on the group. Write
+$A_v$ for the closed $v$-neighborhood of a nonempty closed set $A$,
+$E=A_{a/2}$, $M=\mu(A_a)-\mu(E)$ and $f=\1_E$, using $\mu$
+for Haar here. A translation of length at most $a/2$ changes $f$
+in $L^1$ by at most $2M$, since the translated set lies in $A_a$.
+Subdividing geodesics gives a bound $C(1+v/a)M$ at distance $v$.
+For the orthogonal projection $f_R$ onto a nonconstant shell,
+\begin{equation}\label{buffer}
+ \norm{f_R}_2^2\ll\min(1,(1+(aR)^{-1})M).
+\end{equation}
+Indeed for large $R$ convolve at radius $C_1/R$ with $C_1$ large,
+so the multiplier has modulus at most $1/2$ on the shell. The
+squared norm of the difference is bounded by its $L^1$ norm since
+both functions take values in $[0,1]$. For the finitely many smaller
+shells convolve with Haar instead, using the diameter bound.
+
+Smoothing the input at radius $a/4$ sends all its mass from $A$
+into $E$. Thus by \eqref{dyadic} and \eqref{buffer},
+\[
+ \lambda(A)-\mu(A_a)
+ \le -M+C_N\eta\sum_R R^{s/2}(1+aR)^{-N}
+ \min\{1,[(1+(aR)^{-1})M]^{1/2}\}.
+\]
+For $s>1$ summing below and above $1/a$ gives
+$-M+C\eta a^{-s/2}\sqrt M\ll\eta^2a^{-s}$.
+For the circle and $M>0$, split at $M/a$ and $1/a$. The first
+and last ranges cost $O(\eta\sqrt{M/a})$ each, while each middle
+shell costs that much. Hence the bound is
+\[
+ -M+C\eta\sqrt{M/a}\,(1+\log(1/M)).
+\]
+For $y=a/\eta^2\ge1$, if $M\ge1/y$ complete the square with
+$\log(1/M)\le\log y$. Otherwise write $M=z/y$ and use boundedness
+of $\sqrt z\log(1/z)$ on $(0,1]$. Either way the result is
+$O((1+\log y)^2/y)$, also valid for $M=0$.
+
+For completeness, if every closed-set excess above is at most $q$,
+there is a coupling with $\Pr(Z>a)\le q$. Partition into Borel
+cells of diameter $\le\delta$ and join pairs whose closures have
+distance at most $a$. Match the largest possible mass along edges,
+which exists by finite-dimensional compactness. From unmatched
+left cells follow all edges forward and positive matches backward.
+No reached right cell has spare capacity, since a simple augmenting
+path would increase the match. All mass filling reached right cells
+comes from reached left cells. Hence unmatched mass is the excess
+of reached left masses over their neighbors. Apply the set bound
+to the union of the reached left closures, whose $a$-neighborhood
+is covered by the neighboring cells (each point belongs to such
+a cell). Couple within matched pairs by conditional products and
+pair leftovers arbitrarily. The matched distances are at most
+$a+2\delta$. Take a weak limit as $\delta\downarrow0$, first
+testing open events $Z>a+\epsilon$ and then letting $\epsilon$
+decrease to zero. Projection proves the class assertion.
+
+It remains to build circle examples. Put $J_0=1+\log y$, and take
+a power of two $k\asymp(\eta J_0/a)^2$, rounding down with a
+minimum of one. This comparison is uniform since $J_0/y$
+is decreasing and $a\le\eta L$. In a fixed short arc take $k$
+equally spaced centers with spacing $d_0/k$ for fixed small $d_0$.
+At each center translate the same sum of the odd bumps in the
+circle proof, now on scales
+\[
+ h=(d_0/(16k))4^{-j}\ge c_1\eta/\sqrt k,\qquad j\ge0 .
+\]
+There are $\asymp J_0$ scales. Indeed
+$1/(\eta\sqrt k)\asymp y/J_0$, and
+$1+\log(y/J_0)\asymp J_0$ for $y\ge1$.
+Choose $c_1$ small to guarantee at least one scale. Multiply each
+sum by $\epsilon\eta/\sqrt k$ and the corresponding Rudin--Shapiro
+sign of length $k$. Add to density one. Disjointness gives the
+density bounds for small fixed $\epsilon$. The Fourier transform
+factors into a single bump sum bounded by a constant and a sign
+polynomial of modulus at most $\sqrt{2k}$, before the common
+factor. This proves admissibility.
+
+Take the union of the $k$ intervals extending $d_0/(4k)$ from each
+center on its positive-mass side. Its excess is
+$\gg\eta\sqrt k J_0\asymp P_\eta(a)$. Enlarging by $ba$ adds
+Haar mass at most $2bak\ll bP_\eta(a)$. Hence every coupling
+has the required tail for small $b$.
+\end{proof}
+
+At $s=2$ no common coupling can give the single-threshold upper
+bound for every law together with the cutoff. Its integrated first
+moment would be $O(\eta)$, contradicting Theorem~\ref{reductive}.
+On the circle the corresponding integral is $O(\eta^2 L^3)$,
+again too small. In both integrals use monotonicity from $a_+$
+to $Ca_+$ and the bound one below $a_-$.
+
+\subsection{Disconnected groups and finite sampling}
+Let $G$ have identity component $K$ with $c>0$, and use the metric,
+quotient notation and admissibility of Proposition~\ref{components}.
+Allow $l=1$ as well, taking the component gap to be infinite.
+Let $N_{\min}(\eta)$ be the least number
+of equally weighted classes satisfying \eqref{moment}, with
+$\min\varnothing=\infty$.
+
+\begin{theorem}\label{extension}
+For every admissible quotient law $w$ (central for classes) the
+worst $W_p$ on either space is comparable to
+\[
+ \max\{R_p(\eta),\Delta^{1/p}\},
+\]
+where at infinity the second entry is $\1_{\Delta>0}$.
+For $l>1$ the unrestricted order replaces $\Delta$ by $\eta$.
+In the two profile inequalities of Theorem~\ref{tails} replace
+$P_\eta(a)$ by $\max\{P_\eta(a),\Delta\}$. Between $Ca_+$ and the minimum
+component gap, excluding the gap itself, the optimal tail equals
+$\Delta$. For balanced weights the simultaneous upper bounds
+and the corresponding lower examples persist.
+
+Define
+\[
+ A_l=\max(1,l^{\alpha-1}),\qquad
+ B_\Gamma=\sum_{\tau\in\hat\Gamma,\ \tau\ne1}d_\tau^{1+\alpha}.
+\]
+Then
+\begin{equation}\label{nosample}
+ N_{\min}(\eta)=\infty\qquad
+ \left(0<\eta<\frac1{lA_l+B_\Gamma}\right).
+\end{equation}
+This excludes arbitrary positive finite weights as well. At
+$\alpha=1$ this exclusion bound is $1/(2l-1)$. If $\dim Z(G)>0$,
+the conclusion holds for every $\eta<1$ and every $\alpha\ge0$.
+\end{theorem}
+\begin{proof}
+The induction and coupling argument of
+Proposition~\ref{components} uses only normality and the connected
+estimates, now available by Theorem~\ref{reductive}. To see the
+reciprocity step directly, a $G$-map out of the induced sum is
+determined by its restriction $T$ to the identity summand. Any
+$K$-intertwiner there extends by $g\otimes v\mapsto\Pi(g)Tv$,
+since the intertwining identity respects the coset relations.
+This gives the multiplicity equality also for the dyadic sum.
+On quotient types use finite Fourier inversion as before. On other types
+the induced block gives the conditional bound at tolerance
+$O_G(\eta)$ with $\alpha$ fixed. Coupling inside components leaves
+Haar conditionals with weights $w$. To reach Haar, keep the
+common part pointwise and resample the surplus $\Delta$ in deficit
+components. This adds at most $\Delta$ to any tail, or at most
+$\operatorname{diam}(G)^p\Delta$ to the $p$th moment. Projection
+gives the class bounds. On either space at least $\Delta$ must
+cross the gap. This proves the asserted exact interval. Fixed
+changes of tolerance are harmless in \eqref{tailtable} after
+rescaling thresholds, using the trivial bound one at the lower
+end and the cutoff at the upper end.
+
+For the converse put the lower examples on $K$ at a sufficiently
+small fixed multiple of the tolerance and use Haar conditionals
+elsewhere, as in Proposition~\ref{components}. The finite action
+on the torus modulo $W$ still admits the free boxes used there,
+including for the moving blocks when $s=2$. In the circle proof
+place the entire short arc away from its distinct translates and
+take the union of the interval tests over the effective action.
+They then descend, with support masses and boundary strip lengths
+increased by bounded factors. The excess against the law with
+weights $w$ and Haar conditionals is multiplied by $w_1\asymp1/l$,
+since only the original arc carries the perturbation before
+conjugation averaging. In particular the averaged interval
+argument for \eqref{circle} works with the same uniform constants
+up to group factors. For \eqref{circleloss} use $p=v/\eta$ at
+input tolerance $\epsilon\eta$. The escaping mass is now
+$\gg\epsilon v$, so decrease $b$ accordingly. The triangle argument of
+Proposition~\ref{components} gives the lower moment bounds.
+
+For tails, a coupling to Haar can be changed to one to the weighted
+reference by resampling at most $\Delta$ of the second marginal.
+Hence the lower bound is at least
+$\max\{\Delta,b'P_\eta(a)-\Delta\}$ at a reduced threshold.
+Here and above, when reducing tolerance to $\epsilon\eta$,
+compare at scale $\epsilon^2a$ or a smaller fixed multiple if
+needed, using monotonicity below the new lower endpoint.
+The quotient mixture of Proposition~\ref{components} realizes
+$\Delta\asymp\eta$ for $l>1$. This proves the transport claims.
+
+For the sampling assertion choose a nontrivial torus character
+$\theta$ of $K$ by taking a power of a coordinate upstairs
+trivial on the finite kernel. Every $\theta^n$, $n>0$, is nontrivial.
+Lift any candidate sample to a central law. The value of $\theta$
+on its portion in $K$ has finite support, since conjugation within
+$K$ preserves $\theta$ and there are only $l$ cosets. By the phase
+recurrence argument of Section~5 the unnormalized means of
+$\theta^n$ there tend to $w_1$ along a subsequence. But the
+identity block of the induced mean has norm at most $\eta A_l$,
+as all constituent dimensions lie between one and $l$. Inversion
+on the quotient gives
+\[
+ 1-\eta B_\Gamma\le l w_1\le l\eta A_l .
+\]
+This proves \eqref{nosample}, including the normalized case since
+$\sum_\tau d_\tau^2=l$ by the regular representation. The argument
+also excludes finitely supported group laws under \eqref{op}.
+If $Z(G)^\circ$ is positive dimensional, choose $\theta$ nontrivial
+on it (coordinate characters on the covering torus separate tangent
+directions). The determinant of $\operatorname{Ind}_K^G\theta$
+restricts there to $\theta^l$. Its powers are nontrivial characters
+of $G$ of dimension one, so recurrence on the full sample forces
+$\eta\ge1$.
+\end{proof}
+
+In particular no finite list of unitary matrices can have all
+nonzero determinant moments bounded by any $\eta<1$. For
+$\mathrm O(2)$ the normalized threshold $1/3$ is exact.
+At equality take one identity and two copies of a reflection.
+The determinant mean is $-1/3$. The other nontrivial irreducibles
+have dimension two and trace zero on reflections, hence normalized
+mean $1/3$. Indeed decomposition under rotations pairs opposite
+nonzero frequencies by reflection, and any one weight vector and
+its reflection already span an invariant plane. Zero frequency
+gives only quotient types. Fewer than three points would require
+equal component masses by the determinant bound, contradicting
+$w_1\le1/3$.
+
+For completeness, if $G$ is finite, finite Fourier inversion yields
+total variation $O_G(\eta)$ for fixed $\alpha$, and the mixture
+with a point mass at the identity realizes order $\eta$ for
+$|G|>1$. Thus below the minimum gap the worst optimal tail is
+$\asymp\eta$, with $W_p\asymp\eta^{1/p}$ in the worst case and
+constant order at infinity. For all sufficiently small tolerances
+$N_{\min}=|G|$. The full group sample works, and the identity mass
+$1/|G|+O_G(\eta)$ cannot be attained with a smaller denominator
+for small $\eta$. For the trivial group all costs vanish and one
+point suffices.
+
+\subsection{How much can character moments miss?}
+On a connected nonabelian $K$ write
+$M_\pi=z_\pi I+E_\pi$, $z_\pi=\operatorname{Tr}(M_\pi)/d_\pi$.
+For nontrivial $\pi$ impose separate budgets
+\begin{equation}\label{split}
+ |z_\pi|\le\eta d_\pi^{\alpha-1},\qquad
+ \norm{E_\pi}_{\rm op}\le\delta d_\pi^{\alpha-1}.
+\end{equation}
+\begin{theorem}\label{stability}
+For small nonnegative budgets with $\eta+\delta>0$ the worst group
+distance is
+\[
+ \asymp\max\{R_p(\eta),R_p(\delta)\},\qquad R_p(0)=0 .
+\]
+The same holds if the second bound in \eqref{split} is replaced by
+\eqref{dyadic} for $E_\pi$ at tolerance $\delta$. Even with every
+nontrivial character mean zero, the sharp rates at tolerance
+$\delta$ and the lower profiles of Theorem~\ref{tails} for $s\ge2$
+are attained up to constants. With no restriction on $E_\pi$ the
+worst group cost stays bounded away from zero at zero scalar budget.
+\end{theorem}
+\begin{proof}
+The squared Hilbert--Schmidt norms add exactly by tracelessness.
+Equations~\eqref{shell} and \eqref{dyadic} therefore give the
+upper bound at tolerance $C(\eta^2+\delta^2)^{1/2}$, comparable
+in rate to the larger budget. Central examples give the scalar term.
+
+For the other term take a smooth central example $1+f$ at
+tolerance $\epsilon\delta$, supported in the sense that $f$ and
+all its orbital tests vanish outside a small ball about the identity.
+Indeed all the constructions of Section~4 fit there by shrinking
+the fixed boxes and outer radii first, including the free box for
+the logarithmic test. Lift the tests by the class projection.
+Choose distinct conjugates $x,y$ and make the ball radius less
+than a quarter of their distance. Use the group density
+\[
+ 1+f(x^{-1}g)-f(y^{-1}g).
+\]
+It lies between $1/2$ and $3/2$ by disjointness. Its two increments
+are conjugate, so the class law is exactly Haar on classes. Their
+Fourier matrices are the same scalar times $\pi(x)^*$ and
+$\pi(y)^*$ respectively. Thus the difference has norm at most
+$2\epsilon\delta d_\pi^{\alpha-1}$, also meeting the dyadic budget
+by \eqref{shell} for small fixed $\epsilon$. On the first ball
+every translated test retains its full gap and support masses.
+The proofs by tents, moving blocks and the logarithmic test apply
+to every group coupling. Finally fix any sufficiently small
+positive $\delta$ to obtain the last assertion.
+\end{proof}
+
+\subsection{Examples with central frequencies}
+The last three columns give powers of $\eta$ for orbital transport.
+At $p=s$ also multiply by $L^{1/s}$. At $s=2$ the same logarithm
+persists for $1\le p<2$. The rows for unitary and scalar
+symplectic groups use the actual groups, including their finite
+central identifications.
+\[
+\begin{array}{l|rrr|rr|ccc}
+ K&r&m&D&\alpha&s&p=s&p=\infty&p=2s\\ \hline
+ T^2&2&0&2&1&2&1&1/2&3/4\\
+ T^5&5&0&5&0&5&2/5&1/5&3/10\\
+ \mathrm U(2)&2&1&4&0&2&1&1/3&2/3\\
+ \mathrm U(3)&3&3&9&1/2&6&1/3&2/15&7/30\\
+ \mathrm U(4)&4&6&16&1&16&1/8&1/16&3/32\\
+ S^1\Sp(4)&3&4&11&1&11&2/11&1/11&3/22\\
+ T^1\times G_2&3&6&15&1/4&6&1/3&2/21&3/14\\
+ T^2\times\SU(2)\times\Sp(4)&5&5&15&3/2&20&1/10&2/35&11/140
+\end{array}
+\]
+For example, the $\mathrm U(2)$ row has a logarithm in $W_1$.
+Removing the central direction at the same $\alpha=0$ gives
+$s=1$ on $\SU(2)$, where $W_1$ has order $\eta$. For the last
+row, $s>D$ and the critical order exceeds the group dimension.
+
 \appendix
 \section{Finite checks}
 The accompanying deterministic certificate uses no random seed.
@@ -2256,6 +2755,14 @@ prime-field trace sums, including Jacobian examples with shared
 roots and repeated genera over $\F_{11},\F_{13},\F_{17}$.
 The monodromy arguments in Section~9 are independent of these tests.
 
+The independent rational checks for Section~\ref{general} enumerate
+positive coroots and recover Weyl polynomial degrees by finite
+differences. They test the displayed mixed exponents, central
+congruences, block masses, shell sums, interval packets, component
+budgets and traceless matrix identities. A finite matching test
+compares all subset deficits with optimal permutations. Deliberate
+mutations of the printed formulas must fail verification.
+
 Here are selected exact exponents of $\eta$ from the rational tests.
 The first three columns of powers concern the standard trace and
 the last column concerns separating characters.
@@ -2276,8 +2783,9 @@ existence of the rounding are proved above using the stated inputs.
 
 \section*{Data and Code Availability}
 The accompanying repository includes the manuscripts, a standalone
-Python verification program, and an automated Node.js consistency
-checker. All test data are generated in memory.
+Python verification program, independent exact checks of the
+printed formulas, and an automated Node.js consistency checker.
+The finite models are generated in memory.
 No external dataset is required.
 
 \clearpage

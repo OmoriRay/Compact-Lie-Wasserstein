@@ -1,14 +1,51 @@
-# Compact-Lie-Wasserstein v2.0.0
+# Compact-Lie-Wasserstein v3.0.0
 
-**Sharp Wasserstein bounds from character moments on compact connected semisimple Lie groups**
+**Sharp Wasserstein bounds from character moments on compact Lie groups**
 
 omoriray | 2026-12-28
 
 [Public preprint](paper/main.pdf) | [Submission PDF](paper/tlms-submission.pdf)
 
-December 28, 2026 (v2.0.0)
+December 28, 2026 (v3.0.0) | 41 pages per edition
 
-## Results
+## Results for compact Lie groups
+
+Section 10 treats the full irreducible spectrum at tolerance
+$|\lambda(\overline{\chi_\pi})|\le\eta d_\pi^\alpha$.
+All rates are sharp up to constants as $\eta$ tends to zero.
+
+- **Theorem D** takes $r$ to be total rank, including the central torus,
+  and $m$ the positive root count. Set $D=r+2m$, $s=r+2m\alpha$,
+  $H=\eta^{2/(D+s)}$ and $L=\log(2/\eta)$. For a connected group
+  with positive-dimensional center the worst orbital rates are
+
+| Regime | Below the critical order | At the critical order | Above the critical order |
+| --- | --- | --- | --- |
+| $s>2$, critical order $s$ | $\eta^{2/s}$ | $\eta^{2/s}L^{1/s}$ | $H^{1+D/p}$ |
+| $s=2$, critical order 2 | $\eta\sqrt L$ | $\eta\sqrt L$ | $H^{1+D/p}$ |
+
+  On the circle the uniform rate is $\eta\min(p,L)$, including infinity.
+  For $\mathrm U(n)$ one has $D=n^2$ and $s=n+n(n-1)\alpha$.
+- **Theorem E** optimizes the probability of displacement above $a$
+  separately at each threshold. Up to constant rescaling of thresholds,
+  the profile is $\eta^2 a^{-s}$ from $\eta^{2/s}$ to $H$ for $s\ge2$.
+  On the circle it is $(\eta^2/a)(1+\log(a/\eta^2))^2$ from $\eta^2$
+  to $\eta L$. At $s=2$ and on the circle a single coupling cannot
+  attain the whole upper profile with its cutoff. Theorem E also gives
+  sharp simultaneous bounds on the expected squared excess at $s=2$
+  and the expected excess on the circle.
+- **Theorem F** includes disconnected groups. At prescribed component
+  discrepancy $\Delta$, take the maximum with $\Delta^{1/p}$ for
+  costs and with $\Delta$ for tails. If the identity component has a
+  central torus and there are $l$ components, normalized moments exclude
+  every finite sample for $\eta<1/(2l-1)$. A positive-dimensional
+  center of the full group excludes them for every $\eta<1$.
+- **Theorem G** separates scalar and traceless Fourier errors on connected
+  nonabelian groups. Their larger budget determines the sharp group rate.
+  Translated conjugate perturbations have exactly Haar class law and
+  realize the lower bound from the traceless budget alone.
+
+## Connected semisimple groups and applications
 
 - **Theorem A** gives sharp worst-case orbital Wasserstein bounds under
   dimension-weighted character moment constraints. The estimates are
@@ -35,7 +72,7 @@ December 28, 2026 (v2.0.0)
   parameter may include partial Frobenius coefficients for distinct
   polynomials with shared roots or repeated genera.
 
-Both manuscripts have identical text. omoriray is the sole responsible
+Both TeX files are byte-identical. omoriray is the sole responsible
 author. Section 1.2 describes how OpenAI and Gemini assisted with
 mathematical research, drafting, proof review, and computational checks.
 
@@ -45,16 +82,25 @@ Run from the repository root with Python 3.11+ and Node.js 22+.
 
 ```sh
 python -B scripts/verify_certificates.py
+python -B scripts/verify_reductive.py
 node .github/check.mjs
 ```
 
-The second command includes the first. No third-party Python or Node
+The Node command runs both suites. No third-party Python or Node
 packages are needed. Exact tests cover exponents, critical sums, moving
 cell counts, quotas, transfers, walk branches, and coefficient minors
 through genus eight. Other checks include 115 transition comparisons,
 Weyl mass slopes, induced matrices, and finite-field traces. The program
 specifies tolerances for floating-point tests. These deterministic
 examples supplement the proofs for the full character spectrum.
+
+The independent Section 10 suite checks 26,151 exact cases and rejects
+98 in-memory changes to the printed formulas and table entries. It uses
+integer and rational arithmetic for root reflections, Weyl dimensions,
+central congruences, tail balances, packet counts, finite matching,
+component bounds and traceless examples. These are finite checks.
+The paper uses standard Lie theory and cited arithmetic theorems.
+No proof assistant was used.
 
 ## Typesetting
 
