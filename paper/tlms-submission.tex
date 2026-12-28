@@ -27,7 +27,7 @@ pdfauthor={omoriray}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title[Character moments and transport]{Sharp Wasserstein bounds from character moments on compact Lie groups}
 \author{omoriray}
-\date{December 28, 2026 (v3.0.0)}
+\date{December 29, 2026 (v4.0.0)}
 \subjclass[2020]{Primary 60B15; Secondary 22E45, 49Q22, 11T23}
 \keywords{Wasserstein distance, characters, Kloosterman sums, Sato--Tate law}
 \begin{document}
@@ -38,15 +38,15 @@ Above spectral dimension two, one smooth law forces a sharp
 displacement tail at every relevant scale for every coupling.
 Dyadic Fourier energy bounds suffice without centrality. We give
 uniform transitions at all critical orders and quantify the cost of
-unequal component masses on finite extensions. We distinguish
-single-threshold tails from simultaneous transport on the circle
-and at spectral dimension two. For normalized characters on connected
-semisimple groups, reciprocal tolerance is the sharp sample size for
-the entire displacement profile. A torus in the identity component
-precludes finite samples at small tolerance. We quantify the cost of
-traceless Fourier errors. For joint characters on connected
-semisimple groups we identify the
-effective dimension and differential rank governing transport.
+unequal component masses on finite extensions. We determine single-threshold
+tails, including a change of logarithmic scale in rank one.
+A positive-dimensional central torus of the identity component precludes finite samples at sufficiently small tolerance.
+We quantify the cost of traceless Fourier errors. For joint characters
+on connected groups we identify the effective dimension and differential
+rank governing transport. Above effective dimension two the sharp
+tail holds in one coupling. On connected semisimple groups reciprocal
+tolerance is the optimal sample size for both orbital and joint
+character profiles at normalized moments.
 Applications include hyper-Kloosterman sums and joint Frobenius
 coefficients of hyperelliptic Jacobians.
 \end{abstract}
@@ -54,8 +54,8 @@ coefficients of hyperelliptic Jacobians.
 \tableofcontents
 
 \section{Introduction and results}
-We first treat the connected semisimple case, including its sampling
-and image problems. Section~\ref{general} gives the general orbital
+We start with orbital transport and sampling on connected semisimple
+groups. The image theorem also allows central tori. Section~\ref{general} gives the general orbital
 and group results. Theorem~\ref{reductive} adds central frequencies
 to the rank and treats the circle endpoint. Theorem~\ref{tails}
 determines how the answer changes when one may recouple at each
@@ -170,8 +170,7 @@ classes with repetition. At $\alpha=0$ even arbitrary positive weights
 on finite support are impossible.
 \end{theorem}
 We prove the required concentration estimate for the Gram--Schmidt
-walk of \cite{BDGL} in Section~6. Theorems~\ref{orb} and~\ref{images}
-are independent of the rounding argument.
+walk of \cite{BDGL} in Section~6. Only the empirical assertions use rounding.
 
 \begin{theorem}\label{images}
 Let $\alpha=1$, so $s=B=D$. For any smooth invariant map to $\R^b$,
@@ -194,11 +193,12 @@ trace in the last row.
 For every row the orders below and at $D$ are respectively
 $\eta^{2/D}$ and $\eta^{2/D}L^{1/D}$.
 
-More generally let $T$ collect the full characters of any finite
+More generally, now allowing any compact connected Lie group $K$,
+let $T$ collect the full characters of any finite
 family of finite-dimensional unitary representations $\rho_i$, taking
 real and imaginary parts. Put $G=K/\bigcap_i\ker\rho_i$, $D'=\dim G$
 and $k'=\max_x\operatorname{rank}dT_x$ on a maximal torus of $G$.
-If $D'=0$ the distance vanishes. Otherwise
+If $D'=0$ the distance vanishes. For $D'>2$
 \[
  F_p^T\asymp
  \begin{cases}
@@ -207,9 +207,30 @@ If $D'=0$ the distance vanishes. Otherwise
  \eta^{2(1+k'/p)/(D'+k')}&p>D'.
  \end{cases}
 \]
-The lower bounds hold simultaneously in $p$ for each fixed family.
-A single nonconstant real-valued character has $k'=1$, and every
-non-real-valued character has $k'=2$.
+For $D'=2$ use $\eta\sqrt L$ throughout $1\le p\le2$ and
+the same last row above two. These assertions concern $D'\ge2$.
+A single nonconstant real-valued character then has $k'=1$,
+and every non-real-valued character has $k'=2$.
+
+Put $h_0=\eta^{2/D'}$, $H_k=\eta^{2/(D'+k')}$ and let $Z$ now
+denote image distance. For $D'>2$ one coupling satisfies
+\begin{equation}\label{imageupper}
+ Z\le C_T H_k,\qquad
+ \Pr(Z>a)\le C_T\min\{1,\eta^2a^{-D'}\}\quad(a>0).
+\end{equation}
+For $D'=2$ one coupling gives the cutoff alone. For each $a>0$
+a possibly different coupling gives the probability bound at $a$.
+For some inputs no coupling gives that bound for all $a$.
+For every $D'\ge2$ one smooth central density in $[1/2,3/2]$
+forces all the stated lower orders and, in every coupling,
+\begin{equation}\label{imagelower}
+ \Pr(Z>c_T a)\gg_T\eta^2a^{-D'}\qquad(h_0\le a\le H_k).
+\end{equation}
+For semisimple $K$, $D'>0$ and each $N\ge C_{K,T}/\eta$, an admissible
+equal-weight sample of $N$ classes also forces \eqref{imagelower}
+and hence all the stated lower orders. This size is optimal up to
+constants. A positive-dimensional center in $K$ precludes this
+sampling conclusion even when $G$ is semisimple.
 \end{theorem}
 For instance the trace of the first factor of $\SU(2)^2$ has
 worst $W_\infty\asymp\eta^{1/2}$ since $D'=3$. The compact $G_2$
@@ -277,8 +298,8 @@ OpenAI and Gemini assisted with mathematical research, drafting,
 critical review of the proofs, and computational verification.
 The proofs combine Fourier estimates, transport flows, and multiscale
 rounding. Section~9 uses the cited monodromy and weight theorems.
-A standalone Python verification program and an independent exact
-arithmetic program test finite examples in Appendix~A.
+A standalone Python verification program and two independent exact
+arithmetic programs test finite examples in Appendix~A.
 An automated Node.js consistency checker compares
 the two manuscripts and validates references and release metadata.
 No proof assistant was used.
@@ -419,10 +440,7 @@ and $|\nabla\chi_\omega|\ll Fd_\omega$, the shell components satisfy
  \norm{U_R}_\infty&\ll_N\eta R^{B-1}(1+t_0R)^{-N}.\nonumber
 \end{align}
 Choose $C_0$ large. Then $g\ge1/2$ and $\norm U_\infty\ll H$
-since $B>1$. For $s\le2$ the low orders already follow by coupling
-to $g_\eta$ at cost at most $\eta$ and applying \eqref{energy}
-and the quadratic comparison. The spectral sums truncate at
-$1/\eta$ up to constants by rapid decay.
+since $B>1$.
 
 \subsection{The radius as time}
 Temporarily mix $\lambda$ with $\epsilon$ Haar, retaining the moment
@@ -488,7 +506,10 @@ path costs at most a constant times the last dyadic interval of
 $\eta^{p_*} I_{p-p_*}(\eta,H)$ after taking $p$th powers.
 The first interval absorbs $O(\eta^p)$. This proves the stated
 uniform upper bound and the fixed-order estimates for $p>2$.
-The uniform path bound handles infinity in every case.
+Fix $2<p_0<p_*$. In this very coupling with $t_0=C_0H$,
+H\"older monotonicity gives
+$\norm Z_1\le\norm Z_2\le\norm Z_{p_0}\ll\eta$ and covers every
+intermediate order. The uniform path bound handles infinity.
 
 \subsection{Quadratic cancellation at the borderline}
 Let $s=2$. Integrating speed norms down to $\eta$ would give
@@ -1426,6 +1447,24 @@ Together with allocation and quota errors this gives $O_K(1/N)$
 normalized moment error relative to $\nu+\sigma$ after division.
 This is within the remaining budget for large $N\eta$.
 
+\smallskip
+\noindent\emph{Two factors.}
+At $j=(4,3)$ use the illustrative delay $L_h=2$ at total
+level $h\ge2$ (rescale indices for a larger delay). Write $u,v,w$ for its summed
+detail errors with active sets $\{1\},\{2\},\{1,2\}$, evaluated on
+the active characters alone. The source contributes
+$u a_2(3)+v a_1(4)+w$. The transfers to $(4,1)$ and $(2,3)$
+contribute $-u a_2(1)$ and $-v a_1(2)$, respectively. Thus the net is
+\[
+ u(a_2(3)-a_2(1))+v(a_1(4)-a_1(2))+w .
+\]
+For $(u,v,w)=(2,-1,3)$ and $(a_2(3),a_2(1),a_1(4),a_1(2))
+=(1/2,1/4,3/4,1/2)$ this is $13/4$.
+Below the delay the corresponding subtraction disappears.
+There is no double transfer with two factors since $A$ is nonempty.
+With two \emph{inactive} factors and an active third, the multiplier
+expands as $ab-a'b-ab'+a'b'$, with primes denoting delayed means.
+
 \subsection{Preserving the cost}
 Return to the notation $t,h$ of the moving blocks. Use one smooth
 unit-height bump from Lemma~\ref{tent} per grid cell, with derivative
@@ -1474,8 +1513,12 @@ The lower bound $N\gg H^{-D}=\eta^{-1}$ from Section~5 proves
 Theorem~\ref{sample}.
 
 \section{Transport in smooth coordinates}
-Lift uniformly to the simply connected cover and work on its closed
-alcove product $\Omega$. The map $T$ is smooth and invariant under
+For $D\ge2$ lift uniformly to the finite cover of Section~\ref{general}
+by a central torus times simply connected simple factors. Work on
+the product $\Omega$ of that torus and the closed alcoves.
+The moment argument of Section~2 applies to this lift. Use the total
+rank and the formulas \eqref{mixed}, including for an empty root
+system. The map $T$ is smooth and invariant under
 affine Weyl reflections. We prove the general upper bound in
 Theorem~\ref{images}. Here $k$ denotes the maximum differential rank
 on the torus, unchanged by the covering local isomorphism.
@@ -1615,8 +1658,11 @@ normalize $\phi_i\mu$. Each is comparable to a log-concave probability
 of bounded supremum on a bounded convex set. Indeed the log sine
 of each positive half-root is concave inside the alcove, the bump is
 log-concave, and the partition denominator is comparable to one.
-The mass estimates bound the normalized supremum. The same properties
-hold for the whole alcove with Haar probability.
+The mass estimates bound the normalized supremum. All local computations unwrap the central torus
+in a single chart, also for fixed enlargements, by taking the initial
+scale small enough. Globally cut it along a period parallelepiped.
+The same properties hold on this convex product with Haar probability,
+and projecting a coupling back respects periodic $T$.
 
 For such a law $\xi$ and $q=1,2$,
 $\norm{f-\xi f}_{L^q(\xi)}\ll\norm{\nabla f}_{L^q(\xi)}$.
@@ -1698,14 +1744,42 @@ this coupling gives $\norm Z_p\ll\eta a^{1-(D+k)/2+k/p}$.
 The fixed coarsest approximation differs from Haar in relative
 density by $O(\eta)$, handled by the whole-alcove maximum speed bound.
 
-Split at a dyadic scale in $[C_0a_*,2C_0a_*)$. For $p>D$ the fine
-exponent is positive and the coarse exponent negative. The triangle
-inequality and geometric sums, also at infinity, give
+Take $k>0$ (otherwise $T$ is constant) and split at a dyadic
+scale in $[C_0a_*,2C_0a_*)$. Glue successive couplings by conditioning
+on their common marginal, including the coupling to the input at
+the finest scale. The maximum bounds sum to $O(a_*)$ since
+$1-(D+k)/2<0$. For $D>2$, stop at any finer dyadic $a$.
+The distance down to that scale has quadratic norm
 \[
- \eta^{2/p}a_*^{1-D/p}=\eta a_*^{1-(D+k)/2+k/p}=a_*^{1+k/p}.
+ O\left(\eta+\eta\sum_{v\ge a}v^{1-D/2}\right)
+ =O(\eta a^{1-D/2})
 \]
-At and below $D$ use the Lipschitz image of the orbital estimate.
-In particular summing fine steps at $D$ would lose the sharp logarithm.
+over the dyadic levels. All remaining steps together cost $O(a)$
+pointwise. Indeed each finer step has maximum displacement
+bounded by a constant times its scale, including the final coupling
+to the input. Hence for a sufficiently large fixed $B_0$,
+\[
+ \Pr(Z>B_0a)\ll a^{-2}(\eta a^{1-D/2})^2=\eta^2a^{-D}.
+\]
+Here $B_0$ can be increased so the largest such threshold exceeds
+the cutoff. This gives the probability in \eqref{imageupper} up to a
+fixed threshold factor, absorbed by choosing a comparable smaller
+dyadic scale. Let the finest scale tend to zero and take a weak
+subsequential limit. Every fixed open tail event retains its bound
+in this one coupling. The cutoff handles larger thresholds.
+Integrating as in Proposition~\ref{profile} gives all the upper
+orders with $D'=D$, $k'=k$, since $\eta^2 a_*^{-D}=a_*^k$.
+
+For $D=2$, $p>2$, the fine exponent $1-D/p$ is positive and the
+coarse exponent $1-(D+k)/2+k/p$ is negative. Summing the two
+geometric series gives
+$\eta^{2/p}a_*^{1-D/p}=\eta a_*^{1-(D+k)/2+k/p}=a_*^{1+k/p}$.
+For $p\le2$ use the Lipschitz image of Theorem~\ref{reductive}.
+For a fixed threshold project the coupling of Theorem~\ref{tails}
+at $a/\operatorname{Lip}(T)$, using probability one below its range
+and monotonicity up to the orbital cutoff. This need not be the
+coupling used for the image cutoff.
+Neither orbital result uses this section.
 
 \section{Joint characters and sharp image bounds}
 For the family in Theorem~\ref{images} the problem reduces exactly
@@ -1715,19 +1789,22 @@ kernel coset. This lift is central, and averaging a representation
 over the kernel projects onto its invariant subspace, either zero or
 the whole space by normality and irreducibility. Thus all other
 moments vanish and the observed law is unchanged. The trivial
-quotient gives a point mass. Otherwise $G$ is connected semisimple.
+quotient gives a point mass. Otherwise $G$ is connected. A smooth central density
+lifts by composition with the quotient map.
 For this section write $K,r,m,D,k$ for the effective group and its
 parameters, so $D=D'$ and $k=k'$. Section~7 proves the upper
-bounds. The direct sum of the representations is now faithful.
+bounds. Assume $D\ge2$. The direct sum of the representations is faithful.
 
 \subsection{Separation}
 A smooth separating map has rank $r$ somewhere in the free locus,
 since otherwise the open set of maximal rank has positive-dimensional
 fibers by the constant rank theorem. Shrink to a bi-Lipschitz box.
 Compactness separates a smaller box from the image of the exterior.
-Small image tents now recover \eqref{blocks} with $s=D$, including
-the first block at $h\asymp\eta^{2/(D+r)}$ for $p>D$ and infinity.
+For $D>2$ small image tents now recover \eqref{blocks} with $s=D$,
+including the first block at $h\asymp\eta^{2/(D+r)}$ for $p>D$
+and infinity.
 For existence of finite character coordinates, fundamental characters
+and the positive and negative coordinate characters of the central torus
 on the cover generate the representation ring by highest-weight
 triangularity. They separate by Peter--Weyl. The central kernel acts
 diagonally, and invariant monomials are generated by powers of degree
@@ -1739,212 +1816,295 @@ Characteristic polynomials separate on $\SU$ and $\Sp$ by their
 eigenvalue parametrizations. In even special orthogonal groups an
 odd sign change can escape detection.
 
-\subsection{A scalar coordinate for the low and critical orders}
-Let $S=\sum_i\Re\chi_{\rho_i}$, a linear projection of $T$.
-Near the identity the torus Hessian is negative definite by faithfulness
-(the quadratic form is the negative squared matrix norm). Equality in $\Re\operatorname{Tr}U\le\dim U$ for a unitary
-matrix forces $U=I$, so the identity is the unique maximum. The gradient is locally invertible, so choose
-a free chart where $P(dS)\ne0$. Values sufficiently close to but
-below the maximum have all preimages in this neighborhood of definite
-Hessian and no critical points. On a compact subinterval the whole
-image density is bounded by finitely many submersion charts and the
-bounded Weyl density. Use $x=X(t,y)$ with $t=S(x)$ and $r-1$ linear
-coordinates $y$ on our chosen patch.
+\subsection{A family of oscillatory integrals}
+Take $S=\sum_i\Re\chi_{\rho_i}$, a linear coordinate of $T$.
+At the identity $-\nabla^2 S[X,X]=\sum_i\norm{d\rho_i(X)}_{\rm HS}^2$
+by differentiating the matrix exponentials twice. This is positive
+off zero by faithfulness. The gradient is locally invertible, so
+$dS\ne0$ and $P(dS)\ne0$ on a dense open subset nearby.
+The maximum rank locus is dense by analyticity of a nonzero minor.
+Choose a free point there satisfying both conditions. Complete $S$
+to a linear projection $U=(S,U_2,\ldots,U_k)$ of $T$ of full rank on a
+small patch about that point. Write $x=X(t,y)$ there with $t=U(x)$.
+Take $J>0$ and a smooth nonnegative cutoff $\zeta$ supported inside
+the patch and positive on a smaller product box in $(t,y)$.
+All constants below are uniform for centers $t_j$ in a fixed closed
+box of positive volume inside its $t$ range.
 
-Take dyadic steps $h=c_0\eta^{2/(D+1)}2^{-j}$ down to the last
-$h\ge C_1\eta^{2/D}$, and put $\ell=\eta^2h^{-D}$. Choose $c_0$
-small for $\ell/h$ uniformly large and $C_1$ large for
-$\sum\ell\ll C_1^{-D}$ small. Place disjoint intervals of lengths
-$\ell$ starting at $t_j$ inside the chart range. With nonnegative
-nonzero smooth interior cutoffs define
+We give the oscillatory estimate explicitly (compare \cite{St}).
+In $n$ variables on a small convex ball suppose a real phase has
+Hessian uniformly close to a fixed invertible matrix, within half
+its least singular value, with bounded derivatives of order two
+and higher. A smooth interior amplitude with bounded derivatives
+then gives integral $O(\lambda^{-n/2})$ at frequency $\lambda\ge1$,
+uniformly in added linear phases. Indeed square the modulus and
+write the two points as $z+v,z$. The phase difference has gradient
+in $z$ of size $\gg |v|$ by integration along the segment, and
+all positive derivatives are $O(|v|)$. Integrating by parts $N$
+times with the gradient divided by its squared length and
+$i\lambda$ gives $O_N((1+\lambda |v|)^{-N})$ for the inner
+integral, also using the trivial bound. Integrate in $v$ with $N>n$.
+
+Let $e=(1,0,\ldots,0)$ and choose $\psi\ge0$ smooth, supported
+very near $e$ and positive there. For $0<h\le\ell\ll1$ put
 \[
- u=(t-t_j)/\ell,\quad \Phi(u)=u+u^2/2,\quad
- F_h=\zeta(y)\psi(u)e^{i\ell\Phi(u)/h},\] \[
+ F_{h,j}(x)=\zeta(x)e^{i k\pi/4}(\ell/(2\pi h))^{k/2}
+ \int\psi(\theta)\exp\left(\frac{i}{h}
+ \left[(U(x)-t_j)\cdot\theta-\frac{\ell}{2}|\theta-e|^2\right]\right)
+ \,d\theta .
+\]
+The key gain comes from integrating in $x$ and $\theta$ together.
+For every $N$,
+\begin{equation}\label{jointphase}
+ |\widehat F_{h,j}(\xi)|\ll_N
+ \ell^{k/2}h^{r/2}(1+h|\xi|)^{-N}.
+\end{equation}
+At $\theta=e$, $\ell=0$ the joint Hessian is
+\[
+ \begin{pmatrix}\nabla^2 S&dU^t\\dU&0\end{pmatrix}.
+\]
+A null vector $(v,w)$ has $v\in\ker dU$ and
+$v^t\nabla^2 S\,v=0$, hence $v=0$ and then $w=0$.
+Shrink the supports and the upper bound on $\ell$. The preceding
+estimate with $n=r+k$ and $\lambda=1/h$ gives \eqref{jointphase}
+for bounded $h|\xi|$ after multiplying by the prefactor. For
+large $h|\xi|$, the $x$ gradient including the Fourier term is
+$\gg h|\xi|$ in the scaled phase. Integrate by parts in $x$ at
+least $N+(r+k)/2$ times to get the extra decay.
+
+Set
+\[
  \mathcal L_h=h^2(\Delta+|\rho|^2)
- \prod_{\beta>0}(h\partial_{\beta^\vee})^b
+       \prod_{\beta>0}(h\partial_{\beta^\vee})^2,\qquad
+ V_{h,j}=(-1)^{m+1}\Re\mathcal L_h F_{h,j}.
 \]
-where $\psi$ is supported in $(0,1)$ and $b\ge2$ is even.
-Add $cJ\Re(i^{-mb-2}\mathcal L_h F_h)\,dx_{\mathfrak t}$.
-After taking the real part the leading term inside the factor $cJ$
-is
+The increment $J V_{h,j}\,dx_{\mathfrak t}$ has zero integral
+by the annihilation of the trivial alternant. At each Weyl frequency
+extract $h^m P(\rho)d_\omega$ in absolute value. The remaining
+multiplier is $O((hF)^{2+m})$ by the dimension bound. Thus its
+absolute character moment is
 \[
- |\nabla S|^2P(dS)^b(\Phi')^{mb+2}\zeta\psi\cos(\ell\Phi/h).
+ \ll d_\omega \ell^{k/2} h^{D/2}
+ \min\{(hF)^{2+m},(hF)^{-2}\}
 \]
-Indeed derivatives missing the phase cost $O(h/\ell+h)$ in the
-finite expansion. This gives positivity of the resulting probability
-for small $c$, and the Laplacian factor annihilates the trivial
-character exactly.
+by \eqref{jointphase} with sufficiently large $N$. These arguments
+include $m=0$, with $P=1$ and $\rho=0$.
 
-\begin{lemma}\label{phase}
-For $z=h|\xi|>0$ and $q=(r-1)/2$ one has
+Write $u=(U(x)-t_j)/\ell$, $\Phi(u)=e\cdot u+|u|^2/2$.
+Uniformly on bounded $u$ we have
+\begin{align*}
+ V_{h,j}&=\zeta(x)\psi(e+u)|w|^2 P(w)^2
+                 \cos(\ell\Phi(u)/h)+O(h/\ell),\\
+ w&=dU_x^t(e+u),\qquad
+ |V_{h,j}|\ll_N(1+|u|)^{-N}\quad\text{on the whole patch}.
+\end{align*}
+Indeed applying the differential operator inside the integral
+gives the leading symbol at $dU_x^t\theta$ and terms with an
+extra $h$ and bounded smooth amplitudes. Complete the square in
+$\theta$ about $e+u$. For an amplitude $A$ the normalized Gaussian
+integral remaining is $A(e+u)+O(h/\ell)$. Indeed Fourier inversion
+multiplies its transform by $\exp(i h|\xi|^2/(2\ell))$, whose
+difference from one is at most $h|\xi|^2/(2\ell)$. To obtain the
+multiplier insert Gaussian damping and let it tend to zero in the
+ordinary Gaussian integral, using rapid decay of $\widehat A$.
+For $|u|$ large integrate repeatedly in $\theta$ with gradient
+$\ell(u+e-\theta)$, absorbing the prefactor since $\ell/h\ge1$.
+This proves both estimates.
+
+\subsection{Simultaneous tests in the image}
+Use
+\begin{equation}\label{jointscale}
+ h=c_0\eta^{2/(D+k)}2^{-j}\ge C_1\eta^{2/D},\quad
+ j\ge0,\qquad \ell_j^k=\eta^2 h^{-D}.
+\end{equation}
+Thus $\ell_j/h\ge c_0^{-(D+k)/k}$, the widths grow by
+$2^{D/k}$ and $\sum_j\ell_j\ll C_1^{-D/k}$.
+Number the widths also in decreasing order by $n_j=1,2,\ldots$.
+Choose centers such that the balls of radii $A n_j^2\ell_j$ are
+disjoint and
 \[
- |\widehat F_h(\xi)|\ll_N\sqrt\ell\,h^{r/2}
- \begin{cases}
- z^{-q}&z<c',\\
- 1&c'\le z\le C',\\
- z^{-N}&z>C'.
- \end{cases}
+ \mu\{|U-t_j|\le 4\ell_j\}\ll\ell_j^k .
 \]
-\end{lemma}
-\begin{proof}
-We detail the uniform stationary phase step (compare \cite{St}).
-Near either central normal, the height $\widehat\xi\cdot X(t,y)$,
-where $\widehat\xi=\xi/|\xi|$, has a unique critical point on a
-slightly enlarged patch by the implicit function theorem after
-shrinking the support. Its tangential Hessian is definite by twice
-differentiating $S(X)=t$ at a normal. Equivalently, in the graph
-coordinates the Hessian is the graph Hessian times the normal
-component of the direction. Translate the critical point to zero
-and use the positive square root of the signed Taylor remainder
-matrix to reduce locally to a fixed signed quadratic form. The
-coordinate change is smooth with uniformly invertible derivative
-there. For $|\xi|\ge1$ the tangential integral with smooth amplitude
-(including the coordinate Jacobian, excluding the $u$ cutoff and
-oscillation) takes the form
+Indeed the average over the fixed box of possible centers satisfies
+this bound by Fubini on the whole torus. With a large constant at
+least half the box is available at each scale. Place balls in
+decreasing order of radius. Previously excluded doubled balls have
+total volume $O(A^k\sum_j n_j^{2k}\ell_j^k)=O(A^k C_1^{-D})$
+by geometric decay, small for $C_1$ large after $A$.
+
+Add $c J\sum_j V_{h,j}\,dx_{\mathfrak t}$ to Haar, using the
+corresponding $h$ at each index. Outside their respective balls
+the sum of absolute values is $O(A^{-2}\sum n_j^{-4})$, and inside
+at most one ball the corresponding term is bounded. Since the patch
+is free with $J$ bounded below, small fixed $c$ gives a smooth
+central density in $[1/2,3/2]$. By \eqref{jointscale} the character
+estimates sum geometrically on either side of $hF=1$, so even a
+quarter of the moment budget suffices.
+
+Choose a smooth nonnegative nonzero cutoff $\chi$ supported very
+near $u=0$ so $\psi(e+u)|w|^2P(w)^2$ stays bounded below on the
+patch. Test in the image with
 \[
- |\xi|^{-q}e^{i|\xi|G(t)}A(t,\widehat\xi,|\xi|),
- \qquad |G'|\asymp1 .
+ h f_j,\qquad f_j=\chi(u)\cos(\ell_j\Phi(u)/h),\qquad
+ u=(U-t_j)/\ell_j .
 \]
-Indeed Fourier inversion of the transformed amplitude and the
-Gaussian integral with damping tending to zero leave, after extraction
-of $|\xi|^{-q}$, a bounded constant times a multiplier of modulus
-one. The amplitude and fixed parameter derivatives have uniformly
-integrable Fourier transforms by integration by parts. Off the
-stationary patch repeated integration by parts compensates any
-fixed number of parameter derivatives after removing the phase.
-More explicitly, the local Gaussian multiplier in new coordinates
-is a constant times $\exp(\pm i|\zeta'|^2/(2|\xi|))$ in the dual
-variable $\zeta'$. Its sign is fixed on a cone and it is independent
-of $t$. Thus $A$ and every fixed number of its $t$ derivatives are
-bounded uniformly, including when the critical point leaves the
-amplitude support. The assertion on $G'$ follows from $dS(X_t)=1$
-and normality, since differentiation of the critical point gives
-only a tangential term.
-In rank one omit the tangential integration. Outside both normal
-cones the tangential gradient is bounded below, giving arbitrary
-decay by integration by parts.
+Here $U$ is a fixed linear projection in the observation space.
+The test has height $O(h)$ and bounded Lipschitz constant.
+In $(t,y)$ coordinates its pairing with its own leading term,
+before the factor $ch$, is $\gg\ell_j^k$. Indeed the nonoscillating
+half of the squared cosine gives this by the positive product box.
+The other half costs $O((h/\ell_j)\ell_j^k)$ by integration by
+parts in $u_1$ since $\partial_1\Phi$ stays positive. The expansion
+error costs the same and the other scales cost $O(A^{-2}\ell_j^k)$.
+Fix $c_0$ small and $A$ large. The gap is $\gg h\ell_j^k$ with
+both support masses $O(\ell_j^k)$, counting all preimages.
+The short-pair argument of Section~4 therefore forces probability
+$\gg\ell_j^k$ beyond a fixed small multiple of $h$. Neighboring
+scales have bounded ratio, including the gaps at the two endpoints,
+proving \eqref{imagelower}. Integration gives the lower orders
+for $D>2$ and for $D=2$, $p\ge2$, including the cutoff order.
 
-For $z<c'$ integrate once in $u$ first, with large parameter
-$\ell/h$ and phase $\Phi(u)+(h/\ell)\xi\cdot X(t_j+\ell u,y)$.
-Its derivative is $\Phi'+O(z)$ and the reciprocal has bounded
-tangential derivatives. The prefactor $\ell$ becomes $O(h)$.
-In this order of integration the differentiated amplitude includes
-$\psi'$ and $\psi$ times the derivative of the reciprocal. All
-their fixed $y$ derivatives are bounded since $X$ is smooth,
-$\ell$ is bounded and $z<c'$. Tangential estimation gives
-$Ch(1+|\xi|)^{-q}
-\ll\sqrt\ell\,h^{r/2}z^{-q}$.
-
-In the middle range inside either cone, the reduced phase
-$\Phi(u)+(z/\ell)G(t_j+\ell u)$ has second derivative
-$1+O(z\ell)$, bounded away from zero for small maximum $\ell$.
-The one-dimensional integral is $O(\sqrt{h/\ell})$ by discarding
-where the derivative is below $\sqrt{h/\ell}$ in magnitude and
-integrating by parts on the two monotone sides. Multiply by
-$\ell|\xi|^{-q}$. Above $C'$ the first derivative has magnitude
-$\gg z$, and repeated integrations give
-$O_N(\ell|\xi|^{-q}(h/(\ell z))^N)$, sufficient since $\ell\ge h$.
-Outside the cones $O_N(\ell|\xi|^{-N})$ suffices by increasing $N$.
-The same bounds hold for conjugate phases.
-\end{proof}
-
-At $\xi=w\nu$ extract $h^m d_\omega$ up to a constant from the
-multiplier. The remaining low-frequency power is
-$2+m(b-1)-q>0$ since $m\ge r$, and the high-frequency decay is
-arbitrary. As $\sqrt\ell h^{r/2+m}=\eta$, dyadic summation gives
-\eqref{moment} for small $c$. Test in the image with
-$h\psi(u)\cos(\ell\Phi(u)/h)$, of uniformly bounded Lipschitz
-constant. The leading squared cosine contributes half the positive
-amplitude integral with relative error $O(h/\ell)$ by one integration
-by parts. Thus the gap is $\gg h\ell$, and both masses are $O(\ell)$.
-Lemma~\ref{tent} gives $\eta^2\sum h^{p-D}$ for the powered cost
-and the first scale for infinity. This proves the lower bounds
-through order $D$ for $T$ by the Lipschitz projection onto $S$,
-and all orders when $k=1$.
-
-For $\SO(4)$ the choice of interval avoids a genuine interior
-singularity. In cosine coordinates the density contains
-$(u-v)^2/\sqrt{(1-u^2)(1-v^2)}$. At opposite endpoints the numerator
-stays positive, so near zero trace the density grows like
-$\int_0^c dt/\sqrt{t(t+|s|)}\asymp\log(2/|s|)$ at trace $s$.
-The upper estimate in Section~7 required no bounded global density.
-
-\subsection{Localization in the full differential rank}
-Suppose $k\ge2$. The maximal rank locus is dense by analyticity
-of a nonzero minor. Thus arbitrarily near the identity we may
-choose a free point of rank $k$ where $P(dS)\ne0$ and the Hessian
-of $S$ is negative definite. Complete $S$ to a linear projection
-$U$ of $T$ onto $\R^k$ of rank $k$ there. Its local image is open.
-By Sard's theorem for $U$ on the whole torus choose a regular value
-$t_0$ in that image and a corresponding point $x_0$ still in the
-patch. The critical image is compact. Finitely many submersion
-charts and bounded Weyl density therefore give
-$\mu\{|U-t_0|\le h\}\ll h^k$ for small $h$, including all sheets.
-
-Take $F_h=\zeta(x)\varphi((U(x)-t_0)/h)$ with a nonnegative smooth
-cutoff supported in a small free patch and positive at $x_0$.
-Choose $\widehat\varphi$ nonnegative, even, smooth and nonzero,
-supported near $\pm e_1$, so $\varphi$ is real Schwartz. We claim
+\subsection{The extra logarithm in effective dimension two}
+Here the effective group is a two-torus. Reserve a second small
+patch with $S$ range disjoint from that of the preceding perturbation,
+still with definite Hessian and $dS\ne0$. In local coordinates
+$(t,y)$ with $t=S$ use nonnegative smooth interior cutoffs $b(t)$,
+$d(y)$ of positive integral. Add the signed measure
 \[
- |\widehat F_h(\xi)|\ll_N h^{(r+k)/2}(1+h|\xi|)^{-N}.
+ c\eta\, d(y)\,\partial_t\left[
+ b(t)\sum_{j=1}^{M}\epsilon_j\cos(2^j t)\right]dt\,dy,\qquad
+ M=\lfloor\tfrac12\log_2(1/\eta)\rfloor .
 \]
-Outside small neighborhoods of $\pm dS_{x_0}$ in the $h\xi$
-variable, Fourier inversion of $\varphi$ gives phases with
-scaled gradient $h\xi-dU_x^*\theta$ of magnitude $\gg1+h|\xi|$
-on the smaller supports. Repeated integration by parts in $x$
-gives arbitrary powers of $h/(1+h|\xi|)$. Inside, $|\xi|\asymp h^{-1}$.
-Use $x=X(t,y)$ with $U(X)=t$. At the central normal the height
-Hessian along the fiber is, up to sign,
-\[
- -(D_yX)^t(\nabla^2 S)(D_yX)/|dS_{x_0}|
-\]
-by differentiating $S(X)=t_1$ twice. Definiteness persists on
-shrinking the patch and the cones. Lemma~\ref{phase}'s tangential
-argument thus gives $O(h^{(r-k)/2})$, uniformly in $t$ (one for
-$r=k$). Integration of the Schwartz factor in $t$ costs $O(h^k)$.
+It has zero mass and relative size $O(\eta 2^M)$. At frequency
+$\xi$, each term before $c\eta$ has size $O(1)$ when
+$|\xi|\asymp 2^j$ by the squared-integral argument above in two
+variables with phase $\pm S$ plus a linear term and amplitude
+$O(2^j)$ in every fixed smooth norm after factoring out the phase.
+Outside a fixed such range the gradient has size
+$\gg 2^j+|\xi|$, so two integrations by parts give
+$O(2^j/(2^j+|\xi|)^2)$. This sums uniformly for every choice
+of signs.
 
-Use $\mathcal L_h$ with $b=2$ and add
-$(-1)^{m+1}cJ\mathcal L_h F_h$ against angular volume.
-Scaled derivatives are bounded and the mass vanishes for this
-increment. Extracting $h^m d_\omega$ from the multiplier leaves
-only polynomial growth in $h|\nu|$ against rapid decay. Thus the
-moment cost is $O(c h^{(D+k)/2}d_\omega)$. Take $h=\eta^{2/(D+k)}$.
-On $|U-t_0|\le c'h$ the leading term after removing $cJ$ is a
-positive constant times
+For independent symmetric signs, at fixed $t$ the sum $X$ has
+variance $V=\sum_j\cos^2(2^jt)$ and fourth moment at most $3V^2$.
+Interpolation gives $\E|X|\ge\sqrt{V/3}\ge V/\sqrt{3M}$.
+Since $\int bV\gg M$ by one integration by parts per doubled
+frequency, some choice has $\int b|X|\gg\sqrt M$. A scalar
+Lipschitz test with derivative $-\operatorname{sgn}(bX)$ gives
+gap $\gg\eta\sqrt L$ by integration by parts. It is constant on
+the first patch and the earlier tests vanish on the second.
+Thus one law works for all orders. A common upper tail as in
+\eqref{imageupper} would integrate to $O(\eta)$ at order one,
+which is impossible here.
+
+\subsection{Equal weights for a fixed observation}
+Return to the original semisimple group, retaining $D,r,k$ for the
+effective parameters. On its simply connected cover the quotient
+uses a subproduct of the simple factors, followed by a finite central
+quotient. Indeed the kernel Lie algebra is an ideal, hence a sum
+of factors, and the remaining kernel is discrete and central. Call the factors
+in this subproduct retained. The other factors will be called omitted.
+Use their unperturbed product Weyl law.
+
+Choose the free patch above away from the finite sets $Z_i$ of
+Section~5 in each retained coordinate, on one sheet of the covering
+torus. This is possible by shrinking at a generic point. Take the
+initial center cubes of Section~6 sufficiently small and choose the
+patch inside a product of singleton cubes, avoiding their boundaries.
+Put the perturbation on this sheet alone, with the normalization
+giving the stated pushforward, and tensor with the omitted law.
+All covering characters satisfy the quarter budget by the same
+alternant calculation on this sheet, or vanish on averaging an
+omitted nontrivial factor. Decrease the amplitude to make the
+absolute perturbation at most $1/8$ of the reference there.
+
+Use the unperturbed quotas of Section~6. On every live shell with
+this retained cube product insert the perturbation by multiplying
+its conditional reference by $1+g$, where $g$ is the relative
+perturbation on the retained product, extended by zero off the
+patch. It has conditional mean zero. The resulting discrepancy
+from the intended perturbed law on normalized characters is
+$O(1/N)$ in addition to the original quota error. Indeed the
+perturbation contributes a single bounded retained integral times
+a product of omitted averages. The summation by parts in Section~6
+applies in the omitted indices since the retained chains are
+singletons, including the initial allocation error. With no omitted
+indices this is just a single quota error. Transfers and the walk
+now give the same $O(1/N)$ moment error, since their estimates
+use the unperturbed bases and the inputs remain positive.
+
+We check the tests even on other sheets and near walls. There are
+$O((1+\log N)^d)$ live shells over all chains by geometric decay,
+where $d$ counts all simple factors. Replacing $N$ times the
+perturbed law by the initial inputs costs $O((1+\log N)^d)$
+in total variation in counts. On live shells use the bounded quota
+errors and the bounded density ratio. On dead shells the total
+missing mass equals the sum of signed quota surpluses on live shells
+in each chain product. Include also the bounded initial allocation.
+
+On every live shell use depth
+$n=\lceil\log_2(1/h)\rceil+C_7$ in the retained coordinates alone.
+The Section~6 cell argument gives error $O((1+n)^C)$ per cylinder
+for the walk relative to its actual input, using the constant
+basis in omitted factors. There are $O_{C_7}(h^{-r})$ cylinders
+per shell. To count only those needed, in the center selection
+above average also against the following probability, separately
+at each scale. Place equal masses at the images under $U$ of
+one representative of each cylinder over all live shells, counting
+multiplicity. The grids and quotas are fixed before center selection.
+Fubini applied to the sum of this probability and Haar gives the
+same choice with both ball bounds, uniformly in $N,C_7$. The sample
+may use its own centers. Cylinders meeting the support of $f_j$ project into
+$|U-t_j|\le 4\ell_j$ by Lipschitz continuity and have total
+reference probability $O(\ell_j^k)$ across all shells. This includes
+boundary contacts with closed cells. By the representative bound
+there are only $O_{C_7}((1+\log N)^d h^{-r}\ell_j^k)$ such cylinders.
+Their total input count is
+$O(N\ell_j^k+(1+\log N)^d)$ by the quota comparison and the
+relative transfer bound. The transfers cost at most $\epsilon$
+times a constant times this bound on the test. Approximate $f_j$
+by cylinder constants with oscillation $O(2^{-C_7})$ there, using
+zero on untouched cylinders. The normalized error compared with
+the intended law is therefore at most
 \[
- \zeta(x)\int |dU_x^*\theta|^2 P(dU_x^*\theta)^2
- \cos(\theta\cdot(U-t_0)/h)\widehat\varphi(\theta)\,d\theta .
+ C(\epsilon+2^{-C_7})\ell_j^k+
+ C_{C_7}\frac{(1+\log N)^C}{N}(1+h^{-r}\ell_j^k).
 \]
-The integral is uniformly positive by the choice of normal and
-small $c'$. Terms with a derivative on a cutoff or a higher
-derivative of $U$ cost $O(h)$ by the product rule. For a unit
-tent on this ball, the inner patch contributes $\gg h^k$ by
-submersion, the rest has the same leading sign, and the integrated
-error is $O(h^{k+1})$. A tent of height $h$ therefore has gap
-$\gg h^{k+1}$ with marginal support masses $O(h^k)$.
-Lemma~\ref{tent} gives $h^{1+k/p}$ for $U$, hence also for $T$.
-Choose the scalar intervals and the entire $S$-projection of this
-patch in separate subintervals. Give each construction half the
-moment budget by reducing amplitudes. The tests then retain their
-gaps and one smooth law works for every order for this fixed $T$.
+The same cylinder counts bound the empirical support mass by
+$O(\ell_j^k)$ plus the last error. Here $n=O(1+\log N)$ and
+\[
+ Nh^r\gg N\eta^{2r/D},\qquad
+ N\ell_j^k\gg N\eta^{2k/(D+k)} .
+\]
+Both powers of $\eta$ have exponent strictly below one since
+$D\ge3r$ and $k\le r$. Thus for $N\ge C_{K,T}/\eta$ the last
+error is $o(\ell_j^k)$ uniformly, even after multiplication by
+any fixed power of $\log N$. Choose $\epsilon$ small and $C_7$
+large relative to the uniform gap, then take $N\eta$ sufficiently
+large for the moment budget. The empirical tests give
+\eqref{imagelower} exactly as before. Projection controls every
+descending moment, and Section~5 gives necessity on the original
+group. For positive-dimensional center the obstruction follows
+from Theorem~\ref{extension}.
 
 \begin{corollary}[A local sufficient condition]\label{localmap}
 At $\alpha=1$ let a smooth invariant $T$ have maximum rank $k>0$.
 Suppose that at a free regular point of rank $k$ a real linear
-coordinate $S$ of $T$ satisfies $P(dS)\ne0$, with $\nabla^2 S$
-definite on $\ker dS$ (vacuously in rank one). Then the three
-orders in Theorem~\ref{images} hold with $D'=D$, $k'=k$.
+coordinate $S$ of $T$ satisfies $dS\ne0$ and $P(dS)\ne0$, with $\nabla^2 S$
+definite on $\ker dS$ (vacuously in rank one). Then the stated
+orders in Theorem~\ref{images} hold for $D\ge2$ with $D'=D$,
+$k'=k$, including the smooth lower tail.
 \end{corollary}
 \begin{proof}
-All these conditions persist on a small patch. The scalar
-construction needs definiteness only on the level tangent space.
-Its restriction to each smaller fiber of $U$ is still definite.
-By Sard and compactness we can choose two separated subintervals
-of the local $S$ range consisting of global regular values, then
-a global regular value of $U$ in the local image above the second
-interval. The finite chart bounds therefore apply to all sheets.
-Use the first interval for Lemma~\ref{phase} and the second for
-localization if $k>1$. Section~7 gives the upper bounds.
+All the local conditions persist on a small patch. The joint
+Hessian argument uses only definiteness on $\ker dU\subset\ker dS$.
+In dimension two the scalar construction may replace $S$ locally
+by $\phi(S)$ with $\phi'>0$ and $\phi''$ sufficiently large in
+magnitude of the appropriate sign. The extra term
+$\phi''dS\otimes dS$ makes the Hessian definite by completing the
+square. Extend $\phi$ smoothly and increasingly on the compact
+range. The ball selection counts all sheets and the two patches
+can still be separated in $S$. Section~7 gives the upper bounds.
 \end{proof}
 For instance the conclusion persists under sufficiently small
 invariant $C^2$ perturbations among smooth maps into $\R^k$ if
@@ -1954,11 +2114,15 @@ A nonzero minor and strict definiteness both persist there.
 \subsection{Single characters}
 A nonconstant real character has maximal rank one. For a single
 non-real-valued character write $T=(S,V)$ with $V$ its imaginary
-part. In rank one Weyl inversion forces reality. For $r\ge2$,
+part. Rank one here means the semisimple rank-one group, where Weyl inversion forces reality. For $r\ge2$,
 if the rank never exceeded one, $dV$ would vanish along all
-regular levels of $S$. Near the unique maximum each sufficiently
-high level is a connected sphere in Morse coordinates, and there
-are no other preimages. Thus $V$ is constant there. Inversion
+regular levels of $S$. Equality in $\Re\operatorname{Tr}U\le\dim U$
+forces every eigenvalue to equal one, so faithfulness gives a unique
+maximum at the identity. On a small ball there the Hessian is
+negative definite. Each ray meets every sufficiently high level
+below the maximum exactly once by strict radial decrease, and
+compactness excludes other preimages. Such a level is therefore
+a connected radial graph over the unit sphere. Thus $V$ is constant there. Inversion
 preserves the level and negates $V$, forcing zero on an open set
 and hence everywhere by analyticity. This contradiction proves
 rank two. The defining character of $\SU(n)$ for $n\ge3$ is
@@ -1966,6 +2130,36 @@ non-real-valued already on scalar matrices. For $\SU(3)$ the trace
 and its conjugate determine the characteristic polynomial. The
 other defining traces in the table are real by orthogonality or
 conjugate pairing. This finishes Theorem~\ref{images}.
+
+\subsection{Traces with a scalar factor}
+At $\alpha=1$ put $d_g=1+g(2g+1)$. The dimensions and total
+ranks follow from \eqref{mixed} as computed in Section~\ref{general}.
+Both defining representations are faithful and their traces take
+non-real values on scalar matrices. For $\mathrm U(n)$ take as
+joint observation the exterior power characters of degrees one
+through $n$. For $S^1\Sp(2g)$ use all exterior powers of its
+defining representation and the character $zA\mapsto z^2$
+for $A\in\Sp(2g)$. This character descends through the order-two
+kernel. The coefficients recover the eigenvalue multiset.
+In the second case choose one square root of the scalar character,
+divide the eigenvalues by it and use symplectic conjugacy.
+Changing the root negates both factors and leaves the class unchanged.
+Thus the joint maps separate and have maximal rank the total rank.
+
+The entries are exponents of $\eta$ for the worst image distance,
+with $n\ge2$, $g\ge1$. At $p=D$ multiply by $L^{1/D}$.
+\begin{equation}\label{centralimages}
+\begin{array}{l|cc|ccc}
+ &D&k&p\le D&D<p<\infty&p=\infty\\ \hline
+ \mathrm U(n),\ \mathrm{tr}&n^2&2&2/n^2&2(1+2/p)/(n^2+2)&2/(n^2+2)\\
+ \mathrm U(n),\ \mathrm{joint}&n^2&n&2/n^2&2(1+n/p)/(n^2+n)&2/(n^2+n)\\
+ S^1\Sp(2g),\ \mathrm{tr}&d_g&2&2/d_g&2(1+2/p)/(d_g+2)&2/(d_g+2)\\
+ S^1\Sp(2g),\ \mathrm{joint}&d_g&g+1&2/d_g&
+ 2(1+(g+1)/p)/(d_g+g+1)&2/(d_g+g+1)
+\end{array}
+\end{equation}
+For instance \eqref{centralimages} gives infinity exponents $2/11$
+and $1/6$ on $\mathrm U(3)$, and $2/13$ and $1/7$ on $S^1\Sp(4)$.
 
 \section{Arithmetic consequences}
 The character inequalities below hold for every nonempty sampling
@@ -2216,23 +2410,14 @@ Here $\#U(\F_q)=q-O(1)$ and the tolerance is $3\sqrt q/\#U(\F_q)$.
 Apply Theorems~\ref{orb} and~\ref{images} with image ranks one and two.
 \end{proof}
 
-\begin{corollary}
-Let $\lambda_X$ be any class law on a fixed compact connected
-semisimple group for which
-$|\lambda_X\chi_\omega|\le C d_\omega X^{-1/2}\log^a(2XF)$ for
-all nontrivial weights with the same $C$, $a\ge0$.
-The distance upper bounds at $\alpha=1$ hold with
-$\eta=C'X^{-1/2}\log^a(2X)$.
-\end{corollary}
-\begin{proof}
-Smooth at radius $X^{-2}$. With $u=F/X^2$ use
-$\log(2XF)\le3\log(2X)+\log^+u$. The multiplier bound
-$C_N(1+u)^{-N}$ absorbs the excess logarithm, giving
-\eqref{moment} for the smoothed law only.
-The additional orbital or fixed Lipschitz image cost is $O(X^{-2})$.
-This deterministic smoothing implication makes no assertion
-that a good-prime law satisfies the input estimate.
-\end{proof}
+\smallskip
+\noindent\emph{Smoothing remark.}
+If $|\lambda_X\chi_\omega|\le C d_\omega X^{-1/2}\log^a(2XF)$
+for all nontrivial weights, $a\ge0$, convolution at radius $X^{-2}$
+gives \eqref{moment} with $\alpha=1$ and
+$\eta=C'X^{-1/2}\log^a(2X)$. Indeed rapid decay absorbs the
+$\log^+(F/X^2)$ in $\log(2XF)\le3\log(2X)+\log^+(F/X^2)$.
+The extra orbital or Lipschitz image cost is $O(X^{-2})$.
 
 \section{Central tori, components and stability}\label{general}
 Throughout this section $K$ may be any nontrivial compact connected
@@ -2372,11 +2557,15 @@ Let $\mathcal T(a)=\sup_\lambda\inf_\gamma\Pr_\gamma(Z>a)$,
 with the same laws as in Theorem~\ref{reductive}, and $\gamma$
 ranging over couplings to Haar. This order of quantifiers matters.
 \begin{theorem}\label{tails}
-For $s\ge2$ or $K$ a circle, use the following profiles.
+Use the following profiles. In the third row $D=3$, $\alpha=0$,
+so $K$ is $\SU(2)$ or $\SO(3)$.
 \begin{equation}\label{tailtable}
 \begin{array}{c|c|c|c}
  &a_-&a_+&P_\eta(a)\\ \hline
  s\ge2&\eta^{2/s}&H&\eta^2a^{-s}\\
+ 1<s<2&\eta^{2/s}&\eta^{2/(3+s)}&\eta^2a^{-s}\\
+ s=1,\ D=3&\eta^2&\sqrt\eta&
+ (\eta^2/a)(1+\log\min\{a/\eta^2,\eta/a^2\})^2\\
  K=S^1&\eta^2&\eta L&(\eta^2/a)(1+\log(a/\eta^2))^2
 \end{array}
 \end{equation}
@@ -2387,8 +2576,13 @@ parameters,
  \mathcal T(a)\ll P_\eta(a)\quad(a_-\le a\le a_+),\qquad
  \mathcal T(Ca_+)=0 .
 \]
-Thus the scale comparisons also cover the saturation and cutoff
-up to constant factors. For $s\ge2$ one smooth example suffices at
+Take $0<b<1$. In particular on $a_-\le a\le b a_+$ we have
+$\mathcal T(a)\asymp P_\eta(a)$, by applying the lower bound at
+$a/b$ (the positive logarithmic factors change by bounded ratios).
+A threshold constant at the cutoff is necessary. Scaling the metric
+by a sufficiently small fixed factor makes $\mathcal T(a_+)=0$
+by the original upper cutoff. The third row switches branches exactly at
+$a=\eta$, where $a/\eta^2=\eta/a^2$. For $s>1$ one smooth example suffices at
 all thresholds. At $s=2$ the sharp simultaneous quadratic estimate is
 \begin{equation}\label{stoploss}
  \E (Z-Ca)_+^2\ll\eta^2(1+\log(H/a)),\qquad
@@ -2408,7 +2602,7 @@ On the circle the corresponding simultaneous estimates are
 \begin{proof}
 The cutoff follows from Theorem~\ref{reductive}. For $s>2$
 use Proposition~\ref{profile}. The moving blocks there still prove
-the lower tail for $s=2$, as their packing, multiplier and test
+the lower tail for $1<s\le2$, as their packing, multiplier and test
 estimates use only $s>0$. For \eqref{stoploss} the upper estimate
 was proved using \eqref{cross}. Integrate the moving lower tail
 on $[2ba,2bH]$ with $2b$ below its threshold constant, adding a
@@ -2447,7 +2641,7 @@ into $E$. Thus by \eqref{dyadic} and \eqref{buffer},
 \]
 For $s>1$ summing below and above $1/a$ gives
 $-M+C\eta a^{-s/2}\sqrt M\ll\eta^2a^{-s}$.
-For the circle and $M>0$, split at $M/a$ and $1/a$. The first
+For $s=1$ and $M>0$, split at $M/a$ and $1/a$. The first
 and last ranges cost $O(\eta\sqrt{M/a})$ each, while each middle
 shell costs that much. Hence the bound is
 \[
@@ -2457,6 +2651,26 @@ For $y=a/\eta^2\ge1$, if $M\ge1/y$ complete the square with
 $\log(1/M)\le\log y$. Otherwise write $M=z/y$ and use boundedness
 of $\sqrt z\log(1/z)$ on $(0,1]$. Either way the result is
 $O((1+\log y)^2/y)$, also valid for $M=0$.
+
+For $D=3$, $s=1$ and $a\ge\eta$ we need a second estimate.
+By symmetry of the kernel the unestimated excess is at most
+$-M+\int g\,d(\lambda-dx)$ with $g=f*k_{a/4}$. Then
+$\norm{\nabla g}_1\ll M/a$ since each differentiated kernel has integral
+zero and $L^1$ norm $O(1/a)$, so subtract $f$ inside the convolution
+and use the translation estimate.
+For the projection $u_R$ of $\lambda-dx$ on a shell,
+$\norm{\nabla(-\Delta)^{-1}u_R}_\infty\ll\eta R$
+by the unsmoothed shell estimate in \eqref{vel}, since $B=2$.
+Integration by parts gives
+$|\int g u_R\,dx|\ll\eta R M/a$. Summing for
+$R\le c a/\eta$ thus costs $C c M\le M/2$, taking $c$ small.
+For $c a/\eta<R\le1/a$ each shell costs $O(\eta\sqrt{M/a})$
+by \eqref{buffer}, and all larger shells together cost the same.
+Since $a\le\sqrt\eta$, completing the square in
+\[
+ -M/2+C\eta\sqrt{M/a}\,(1+\log(\eta/a^2))
+\]
+gives the other branch. This proof uses only \eqref{dyadic}.
 
 For completeness, if every closed-set excess above is at most $q$,
 there is a coupling with $\Pr(Z>a)\le q$. Partition into Borel
@@ -2475,6 +2689,65 @@ pair leftovers arbitrarily. The matched distances are at most
 $a+2\delta$. Take a weak limit as $\delta\downarrow0$, first
 testing open events $Z>a+\epsilon$ and then letting $\epsilon$
 decrease to zero. Projection proves the class assertion.
+
+We first construct the lower bound for $D=3$, $s=1$. Use the
+$\SU(2)$ angle $x$ in a short positive interval near zero,
+where Haar has density $C\sin^2 x$ and characters are
+$\sin(nx)/\sin x$ for positive integers $n$ (only odd $n$ descend
+to $\SO(3)$). Class distance there is proportional to angle distance.
+Put
+\[
+ t=t_*\min(1,\eta/a),\quad Y=t^3a/(t_*^3\eta^2)
+ =\min\{a/\eta^2,\eta/a^2\},\qquad J_1=1+\log Y
+\]
+for fixed small $t_*>0$. Take a power of two
+$k\asymp(\eta J_1/(ta))^2$ by rounding down, possible since
+$ta\le t_*\eta$. Put $k$ equally spaced centers in $[t,2t]$
+at spacing $t/k$, and use at each the scales
+\[
+ h=(t/(32k))4^{-j}\ge c_1\eta/(t\sqrt k),\qquad j\ge0 .
+\]
+Their number is $\asymp J_1$, since the ratio before the constants
+is $t^2/(\eta\sqrt k)\asymp t_*^3Y/J_1$, and
+$1+\log(Y/J_1)\asymp J_1$ on $Y\ge1$. Fix $c_1$ sufficiently
+small, depending on $t_*$, to include the first scale.
+
+We need odd packets with zero sine moment. Choose smooth nonnegative
+unit integrals $p,q$ supported respectively in $(1,5/4)$ and
+$(7/4,2)$. On $y>0$ set
+\[
+ b_h(y)=h^{-1}(p(y/h)-c_h q(y/h)),\qquad
+ c_h=\frac{\int p(u)\sin(hu)\,du}{\int q(u)\sin(hu)\,du},
+\]
+and extend oddly. For small $t_*$, $0<c_h\le4/5$ by the disjoint
+supports and uniform convergence of $\sin(hu)/h$ to $u$.
+The sine moment vanishes by the ratio and the cosine moment by
+oddness. Thus $\int b_h(y)\sin(x_i+y)\,dy=0$, while
+$\int_0^\infty b_h(y)\,dy=1-c_h\ge1/5$. With the length-$k$
+Rudin--Shapiro signs $\epsilon_i$ and centers $x_i$, add to Haar
+\[
+ \epsilon\,\frac{\eta}{\sqrt k}\sin x
+ \sum_i\epsilon_i\sum_h b_h(x-x_i)\,dx .
+\]
+Every translate has zero mass after multiplication by $\sin x$.
+The supports are disjoint and $\sin x\asymp t$ there, so the
+relative perturbation is $O(\epsilon/c_1)$. In a character integral
+the sine denominator cancels. The Fourier transform of each packet
+at $n$ is $O(\min(nh,(nh)^{-1}))$ by oddness and one integration
+by parts, uniformly in $c_h$. The scale sum is bounded, and the
+translation polynomial is $O(\sqrt k)$. Small fixed $\epsilon$
+therefore gives admissibility and relative density in $[1/2,3/2]$.
+
+From each center take the interval of length $t/(4k)$ on the
+side selected by its sign. The signed half-packet integral weighted
+by $\sin x$ is at least $\sin(x_i)/5-O(h)\gg t$ (the error is
+at most $4h$ and $h\le t/32$). The union has excess
+$\gg\eta t\sqrt k J_1\asymp\eta^2 J_1^2/a$.
+Since $ak/t\ll J_1^2/Y\ll1$ with fixed structural constants,
+for sufficiently small $b$ the added strips at radius $ba$
+stay where $\sin^2 x\ll t^2$. Enlargement thus costs $O(bakt^2)$.
+This is $O(b\eta^2 J_1^2/a)$, so the excess forces the lower tail
+for small $b$. Class tests apply also on the group by projection.
 
 It remains to build circle examples. Put $J_0=1+\log y$, and take
 a power of two $k\asymp(\eta J_0/a)^2$, rounding down with a
@@ -2508,7 +2781,9 @@ At $s=2$ no common coupling can give the single-threshold upper
 bound for every law together with the cutoff. Its integrated first
 moment would be $O(\eta)$, contradicting Theorem~\ref{reductive}.
 On the circle the corresponding integral is $O(\eta^2 L^3)$,
-again too small. In both integrals use monotonicity from $a_+$
+again too small. For $D=3$, $1\le s<2$, the integrals are
+$O(\eta^{2/s})$ for $s>1$ and $O(\eta^2 L^3)$ for $s=1$,
+both $o(\eta)$, giving the same obstruction. In all integrals use monotonicity from $a_+$
 to $Ca_+$ and the bound one below $a_-$.
 
 \subsection{Disconnected groups and finite sampling}
@@ -2762,6 +3037,10 @@ congruences, block masses, shell sums, interval packets, component
 budgets and traceless matrix identities. A finite matching test
 compares all subset deficits with optimal permutations. Deliberate
 mutations of the printed formulas must fail verification.
+Additional rational checks compare the two logarithmic ranges,
+packet widths, the delayed two-factor calculation, the joint
+Hessian and scale balances, sampling margins and the trace and
+joint powers in \eqref{centralimages}.
 
 Here are selected exact exponents of $\eta$ from the rational tests.
 The first three columns of powers concern the standard trace and

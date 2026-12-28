@@ -2,17 +2,18 @@
   "title": "Sharp Wasserstein bounds from character moments on compact Lie groups",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "3.0.0",
-  "publication_date": "2026-12-28",
+  "version": "4.0.0",
+  "publication_date": "2026-12-29",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "We determine sharp orbital Wasserstein rates on compact Lie groups under character moment bounds. We include central tori, the circle endpoint and prescribed component masses. We distinguish tails optimized at one threshold from estimates for a common coupling and quantify the independent cost of traceless Fourier errors. For normalized characters on connected semisimple groups, reciprocal tolerance is the sharp sample size for the full profile. A torus in the identity component rules out finite samples at small tolerance. We classify joint character images on connected semisimple groups and give arithmetic applications to hyper-Kloosterman sums and hyperelliptic Jacobians. omoriray is the sole responsible author. Section 1.2 describes assistance from OpenAI and Gemini.",
+  "description": "We determine sharp Wasserstein rates from character moments on compact Lie groups. Single-threshold displacement profiles include a logarithmic switch in rank one. For joint characters of connected groups in effective dimension at least two we identify sharp rates in terms of effective dimension and differential rank. Above dimension two one coupling realizes the upper profile. On connected semisimple groups at normalized tolerance, reciprocal tolerance is the optimal equal-weight sample size for the orbital profile and for each fixed joint character profile. A positive-dimensional central torus of the identity component precludes finite samples at sufficiently small tolerance. We also treat component masses, traceless Fourier errors and arithmetic applications. omoriray is the sole responsible author. Section 1.2 describes assistance from OpenAI and Gemini.",
   "keywords": [
     "Wasserstein distance",
     "compact Lie groups",
+    "joint characters",
     "central tori",
     "Fourier analysis",
     "Sato-Tate law",

@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '3.0.0';
-const pages = 41;
-const date = '2026-12-28';
+const version = '4.0.0';
+const pages = 45;
+const date = '2026-12-29';
 const longDate = new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const release = longDate + ' (v' + version + ')';
 const author = 'omoriray';
@@ -59,7 +59,7 @@ for (const source of [main, submission]) {
   }
   for (const label of labels) assert.ok(refs.includes(label), 'Unused label ' + label);
   for (const key of ['orb', 'profile', 'small', 'op', 'dyadic', 'cross', 'components', 'sample',
-    'walk', 'images', 'localmap', 'joint', 'partial', 'general', 'reductive', 'mixed', 'circle',
+    'walk', 'images', 'imageupper', 'imagelower', 'jointphase', 'jointscale', 'centralimages', 'localmap', 'joint', 'partial', 'general', 'reductive', 'mixed', 'circle',
     'tails', 'tailtable', 'buffer', 'stoploss', 'circleloss', 'extension', 'nosample', 'stability', 'split']) {
     assert.ok(labels.includes(key), 'Missing label ' + key);
   }
@@ -72,6 +72,9 @@ for (const source of [main, submission]) {
   assert.deepEqual(tex.match(/\bpdfauthor\s*=[^}\n]*}/g), ['pdfauthor={' + author + '}']);
   const prose = tex.replace(/\s+/g, ' ');
   assert.doesNotMatch(prose, unfinished);
+  const abstract = prose.split('\\begin{abstract}')[1].split('\\end{abstract}')[0];
+  assert.ok(abstract.includes('A positive-dimensional central torus of the identity component precludes finite samples at sufficiently small tolerance.'));
+  assert.doesNotMatch(abstract, /A torus in the identity component/);
   assert.doesNotMatch(prose, /verify\\?_certificates|(?:scripts|\.github)\/|\.(?:py|mjs)\b|(?<!\bNode)\.js\b/i);
   const statement = tex.slice(disclosure, tex.indexOf('\\section{Geometry and spectral estimates}'));
   assert.ok(statement.includes(author + ' is the sole author'));
@@ -127,4 +130,5 @@ for (const text of [metadata.description, cff, readme]) {
 }
 execFileSync('python', ['-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
 execFileSync('python', ['-B', 'scripts/verify_reductive.py'], { stdio: 'inherit' });
+execFileSync('python', ['-B', 'scripts/verify_v4.py'], { stdio: 'inherit' });
 console.log('PASS ASCII, manuscript sync, labels, citations, release metadata and available logs');

@@ -3,12 +3,12 @@ message: "Please cite the public preprint using this metadata."
 title: "Sharp Wasserstein bounds from character moments on compact Lie groups"
 authors:
   - name: omoriray
-version: 3.0.0
-date-released: 2026-12-28
+version: 4.0.0
+date-released: 2026-12-29
 preferred-citation:
   type: unpublished
   title: "Sharp Wasserstein bounds from character moments on compact Lie groups"
   authors:
     - name: omoriray
   year: 2026
-  notes: "Preprint v3.0.0, December 28, 2026."
+  notes: "Preprint v4.0.0, December 29, 2026."
